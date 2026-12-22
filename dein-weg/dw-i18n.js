@@ -27,12 +27,12 @@ function switcher(){
  box.appendChild(b);box.appendChild(ul);nav.appendChild(box);
 }
 function topLink(){
- var a=D.querySelector("#dw-top a");if(!a)return;a.href="../"+lang+"/index.html";a.lang=lang;a.setAttribute("hreflang",lang);var x=a.querySelector(".t");if(x)x.textContent=UI[lang].back;
+ var a=D.querySelector("#dw-top a");if(!a)return;a.href="../"+lang+"/";a.lang=lang;a.setAttribute("hreflang",lang);var x=a.querySelector(".t");if(x)x.textContent=UI[lang].back;
 }
 function parentLink(){
  var f=D.querySelector("footer")||D.body;if(D.getElementById("dw-parent"))return;
  var p=D.createElement("p");p.id="dw-parent";p.className="dw-parent";
- var a=D.createElement("a");a.href="../"+lang+"/index.html";a.textContent="Adoud Education & Digital";
+ var a=D.createElement("a");a.href="../"+lang+"/";a.textContent="Adoud Education & Digital";
  p.appendChild(D.createTextNode(UI[lang].parent.replace("Adoud Education & Digital","").trim()+" "));p.appendChild(a);
  f.appendChild(p);
 }
