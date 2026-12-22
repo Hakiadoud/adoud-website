@@ -21,14 +21,14 @@ function focusFirst(box){var h=box.querySelector("h2,h3");if(h){h.setAttribute("
  var L=C.L,Q=L.q,R=L.res;
  var FLOW={de:["de_goal","de_level","de_hours","de_time","de_mode"],ki:["ki_exp","ki_goal","ki_field","ki_tools","ki_dig"],dig:["dig_need"],tut:["tut_age","tut_need"]};
  var S={area:null,i:0,a:{}};
- function opts(map,onPick){var w=el("div",{"class":"opts",role:"list"});Object.keys(map).forEach(function(k){var b=el("button",{type:"button","class":"opt",role:"listitem"},map[k]);b.addEventListener("click",function(){onPick(k)});w.appendChild(b)});return w}
+ function opts(map,onPick,cur){var w=el("ul",{"class":"opts"});Object.keys(map).forEach(function(k){var li=el("li"),b=el("button",{type:"button","class":"opt","aria-pressed":cur===k?"true":"false"},map[k]);b.addEventListener("click",function(){onPick(k)});li.appendChild(b);w.appendChild(li)});return w}
  function bar(){var f=S.area?FLOW[S.area]:[],tot=f.length+1,cur=S.area?S.i+1:0;var b=el("div",{"class":"progress-bar","aria-hidden":"true"});var s=el("span");s.style.width=Math.round(cur/tot*100)+"%";b.appendChild(s);return b}
  function nav(){var w=el("div",{"class":"btns"});if(S.area){var bk=el("button",{type:"button","class":"btn btn-ghost"},L.back);bk.addEventListener("click",function(){if(S.i>0)S.i--;else S.area=null;draw()});w.appendChild(bk)}return w}
  function draw(){
   box.textContent="";box.appendChild(bar());
   if(!S.area){add(box,el("h2",null,L.step_area),opts(L.areas,function(k){S.area=k;S.i=0;S.a={};draw()}));focusFirst(box);return}
   var f=FLOW[S.area];
-  if(S.i<f.length){var key=f[S.i];add(box,el("h2",null,Q[key].t),opts(Q[key].o,function(v){S.a[key]=v;S.i++;draw()}),nav());focusFirst(box);return}
+  if(S.i<f.length){var key=f[S.i];add(box,el("h2",null,Q[key].t),opts(Q[key].o,function(v){S.a[key]=v;S.i++;draw()},S.a[key]),nav());focusFirst(box);return}
   result();
  }
  function result(){
@@ -39,7 +39,7 @@ function focusFirst(box){var h=box.querySelector("h2,h3");if(h){h.setAttribute("
    var tgt={fam:1,job:3,care:4,uni:5,daily:3}[a.de_goal];
    if(a.de_mode==="self"){main={t:R.self,u:acad(C.acad,"akademie.html")};why.push(R.why_self)}
    else{var tr=a.de_goal==="fam"&&cur<2?R.fam:a.de_goal==="job"&&cur<4?R.job:a.de_goal==="care"&&cur<5?R.care:a.de_goal==="uni"?R.uni:R.daily;
-    main={t:fmt(R.de_course,{lv:lv})+" · "+tr,u:"contact.html?type=course&service="+encodeURIComponent(fmt(R.de_course,{lv:lv})+" – "+tr)};
+    main={t:fmt(R.de_course,{lv:lv})+" · "+tr,u:"contact.html?type=course&level="+lv+"&service="+encodeURIComponent(fmt(R.de_course,{lv:lv})+" – "+tr)};
     if(a.de_mode==="solo")why.push(R.why_solo)}
    why.unshift(fmt(R.why_goal,{g:q("de_goal")}));why.unshift(fmt(R.why_level,{lv:lv}));
    if(a.de_level==="x")why.push(R.why_test);
@@ -47,7 +47,7 @@ function focusFirst(box){var h=box.querySelector("h2,h3");if(h){h.setAttribute("
    why.push(have<need?fmt(R.tight,{h:180}):R.ok);
    var d={h3:3,h6:5,h10:6}[a.de_hours];
    R.plan_de.forEach(function(p){plan.push(fmt(p,{d:d,m:Math.round(h*60/d/5)*5}))});
-   links=[[acad(C.acad,"dawrat.html#test"),L.test_link],[acad(C.acad,"qamus.html"),"Qamus"],[acad(C.acad,"qawaid.html"),"Grammatik / القواعد / Grammar"],[acad(C.acad,"akademie.html"),R.self]];
+   links=[[acad(C.acad,"dawrat.html#test"),L.test_link],[acad(C.acad,"qamus.html"),(C.nm||{}).dict||"Qamus"],[acad(C.acad,"qawaid.html"),(C.nm||{}).gram||"Grammatik"],[acad(C.acad,"akademie.html"),R.self]];
    if(a.de_mode!=="self")links.unshift([main.u,L.register]);
   }else if(S.area==="ki"){
    var id;
@@ -59,19 +59,19 @@ function focusFirst(box){var h=box.querySelector("h2,h3");if(h){h.setAttribute("
    if(a.ki_tools==="chat"&&a.ki_exp==="reg"&&id!=="automation")also.push("claude");
    if(id!=="verantwortung")also.push("verantwortung");
    plan=R.plan_ki.slice();
-   links=[["contact.html?type=ki&service="+encodeURIComponent(C.courses[id]),L.interest],["ki-lernen.html",L.free_links]];
+   links=[["contact.html?type=ki&service="+encodeURIComponent(id),L.interest],["ki-lernen.html",L.free_links]];
   }else if(S.area==="dig"){
    var n=a.dig_need;
    if(n==="basic"||n==="forms"){main={t:R.dig_basic,u:"integration.html#leistungen"};also.push("ki-grundlagen")}
    else{var id2=n==="office"?"buero":"verantwortung";main={t:C.courses[id2],u:"ki-kurs-"+id2+".html"}}
    why.push(fmt(R.why_dig,{n:q("dig_need")}));plan=R.plan_ki.slice(0,2);
-   links=[["contact.html?type="+(n==="basic"||n==="forms"?"support":"ki")+"&service="+encodeURIComponent(main.t),L.register]];
+   links=[[(n==="basic"||n==="forms")?"contact.html?type=support":"contact.html?type=ki&service="+encodeURIComponent(id2),L.register]];
   }else{
    var tid={de:"german",math:"math",hw:"homework",exam:"exams",read:"reading"}[a.tut_need];
    if(a.tut_age==="ad"&&a.tut_need==="de"){main={t:R.daily,u:acad(C.acad,"index.html")}}
    else{if(!C.tut[tid])tid=Object.keys(C.tut)[0];main={t:C.tut[tid],u:"tutoring-"+tid+".html"}}
    why.push(fmt(R.why_tut,{a:q("tut_age"),n:q("tut_need")}));plan=R.plan_tut.slice();
-   links=[["contact.html?type=tutoring&service="+encodeURIComponent(main.t),L.register]];
+   links=[[tid&&main.u.indexOf("tutoring-")===0?"contact.html?type=tutoring&service="+encodeURIComponent(tid):"contact.html?type=course",L.register]];
   }
   box.textContent="";box.appendChild(bar());
   var rb=el("div",{"class":"res-box"});
@@ -90,23 +90,27 @@ function focusFirst(box){var h=box.querySelector("h2,h3");if(h){h.setAttribute("
 /* ---------- KI-Wissenstest ---------- */
 (function(){
  var box=$("quiz"),C=data("quiz-data");if(!box||!C)return;
- var L=C.L,i=-1,score=0,picked=null;
+ var L=C.L,i=-1,score=0,picked=null,wrong={};
  /* Antwortreihenfolge mischen, damit die richtige Antwort nicht immer an derselben Stelle steht */
- var Q=C.q.map(function(q){var idx=q.o.map(function(_,j){return j});for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=idx[k];idx[k]=idx[r];idx[r]=t}
-  return{q:q.q,e:q.e,o:idx.map(function(j){return q.o[j]}),a:idx.indexOf(q.a)}});
+ var Q=C.q.map(function(q,n){var idx=q.o.map(function(_,j){return j});for(var k=idx.length-1;k>0;k--){var r=Math.floor(Math.random()*(k+1)),t=idx[k];idx[k]=idx[r];idx[r]=t}
+  return{q:q.q,e:q.e,o:idx.map(function(j){return q.o[j]}),a:idx.indexOf(q.a),tp:(C.map||[])[n]}});
  function draw(){
   box.textContent="";
-  if(i<0){add(box,el("h2",null,L.h1),el("p",null,L.lead));var s=el("button",{type:"button","class":"btn btn-gold"},L.start);s.addEventListener("click",function(){i=0;score=0;draw()});box.appendChild(s);return}
+  if(i<0){var X=C.X||{},fl=el("ul",{"class":"quiz-facts"});(X.qz_facts||[]).forEach(function(f){fl.appendChild(el("li",null,fmt(f,{n:Q.length})))});box.appendChild(fl);var s=el("button",{type:"button","class":"btn btn-gold"},L.start);s.addEventListener("click",function(){i=0;score=0;wrong={};draw()});box.appendChild(s);return}
   if(i>=Q.length){var r=score<5?"r0":score<8?"r1":"r2",rec={r0:["ki-grundlagen","verantwortung"],r1:["chatgpt","buero"],r2:["automation","web-apps"]}[r];
-   var rb=el("div",{"class":"res-box"});add(rb,el("h2",null,fmt(L.result,{s:score,n:Q.length})),el("p",null,L[r]));box.appendChild(rb);
+   var X=C.X||{},T=X.qz_topics||{},rb=el("div",{"class":"res-box"});add(rb,el("h2",null,fmt(L.result,{s:score,n:Q.length})));
+   if(X.qz_lv)rb.appendChild(el("p",{"class":"meta"},X.qz_level+": "+X.qz_lv[{r0:0,r1:1,r2:2}[r]]));rb.appendChild(el("p",null,L[r]));box.appendChild(rb);
+   var seen={},strong=[],rev=[];Q.forEach(function(x){if(!x.tp||seen[x.tp])return;seen[x.tp]=1;(wrong[x.tp]?rev:strong).push(T[x.tp]||x.tp)});
+   if(strong.length){add(box,el("h3",{style:"margin-top:16px"},X.qz_strong));var u1=el("ul",{"class":"checks"});strong.forEach(function(x){u1.appendChild(el("li",null,"✓ "+x))});box.appendChild(u1)}
+   if(rev.length){add(box,el("h3",{style:"margin-top:12px"},X.qz_review));var u2=el("ul");rev.forEach(function(x){u2.appendChild(el("li",null,x))});box.appendChild(u2)}
    add(box,el("h3",{style:"margin-top:16px"},L.rec));var bw=el("div",{"class":"btns"});rec.forEach(function(id,j){bw.appendChild(link("ki-kurs-"+id+".html",C.courses[id],j?"btn btn-ghost":"btn btn-gold"))});
-   var ag=el("button",{type:"button","class":"btn btn-ghost"},L.again);ag.addEventListener("click",function(){i=0;score=0;draw()});bw.appendChild(ag);box.appendChild(bw);focusFirst(box);return}
+   if(X.qz_free)bw.appendChild(link("ki-lernen.html",X.qz_free,"btn btn-ghost"));var ag=el("button",{type:"button","class":"btn btn-ghost"},L.again);ag.addEventListener("click",function(){i=0;score=0;wrong={};draw()});bw.appendChild(ag);box.appendChild(bw);focusFirst(box);return}
   var q=Q[i];picked=null;
   var b=el("div",{"class":"progress-bar","aria-hidden":"true"}),sp=el("span");sp.style.width=Math.round(i/Q.length*100)+"%";b.appendChild(sp);
   add(box,b,el("p",{"class":"meta"},fmt(L.q_of,{i:i+1,n:Q.length})),el("h2",null,q.q));
   var w=el("div",{"class":"opts"});q.o.forEach(function(o,j){var ob=el("button",{type:"button","class":"opt","aria-pressed":"false"},o);ob.addEventListener("click",function(){if(fb.textContent)return;picked=j;w.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed","false")});ob.setAttribute("aria-pressed","true");chk.disabled=false});w.appendChild(ob)});
   var fb=el("p",{role:"status"}),chk=el("button",{type:"button","class":"btn btn-petrol",disabled:"disabled"},L.check);
-  chk.addEventListener("click",function(){if(picked==null)return;if(fb.textContent){i++;draw();return}var ok=picked===q.a;if(ok)score++;
+  chk.addEventListener("click",function(){if(picked==null)return;if(fb.textContent){i++;draw();return}var ok=picked===q.a;if(ok)score++;else if(q.tp)wrong[q.tp]=1;
    w.querySelectorAll(".opt").forEach(function(x,j){if(j===q.a)x.classList.add("ok");else if(j===picked)x.classList.add("no")});
    fb.textContent=(ok?L.right:L.wrong)+" "+q.e;chk.textContent=L.next;chk.focus()});
   add(box,w,fb,chk);focusFirst(box);

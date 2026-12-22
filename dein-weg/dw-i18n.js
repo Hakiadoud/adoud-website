@@ -32,6 +32,22 @@ function switcher(){
 function topLink(){
  var a=D.querySelector("#dw-top a");if(!a)return;a.href=(lang=="de"?"../":"../"+lang+"/");a.lang=lang;a.setAttribute("hreflang",lang);var x=a.querySelector(".t");if(x)x.textContent=UI[lang].back;
 }
+var LEGAL={
+ ar:["معلومات قانونية",["imprint","بيانات الناشر (Impressum)"],["privacy","حماية البيانات"],["terms","الشروط العامة"],["withdrawal","حق الانسحاب"],["cookies","الكوكيز والتخزين المحلي"],["credits","مصادر الصور"],["ai","ملاحظات الذكاء الاصطناعي"]],
+ de:["Rechtliches",["imprint","Impressum"],["privacy","Datenschutz"],["terms","AGB"],["withdrawal","Widerrufsbelehrung"],["cookies","Cookies und lokale Speicherung"],["credits","Bildnachweise"],["ai","KI-Hinweise"]],
+ en:["Legal",["imprint","Legal notice (Impressum)"],["privacy","Privacy"],["terms","Terms"],["withdrawal","Right of withdrawal"],["cookies","Cookies and local storage"],["credits","Image credits"],["ai","AI notice"]],
+ tr:["Yasal bilgiler",["imprint","Künye (Impressum)"],["privacy","Gizlilik"],["terms","Genel koşullar"],["withdrawal","Cayma hakkı"],["cookies","Çerezler ve yerel depolama"],["credits","Görsel kaynakları"],["ai","Yapay zekâ notu"]],
+ fr:["Informations légales",["imprint","Mentions légales (Impressum)"],["privacy","Confidentialité"],["terms","CGV"],["withdrawal","Droit de rétractation"],["cookies","Cookies et stockage local"],["credits","Crédits images"],["ai","Note sur l'IA"]],
+ ku:["Agahiyên hiqûqî",["imprint","Agahiyên weşanê (Impressum)"],["privacy","Parastina daneyan"],["terms","Şertên giştî"],["withdrawal","Mafê vegerê"],["cookies","Cookie û hilanîna herêmî"],["credits","Çavkaniyên wêneyan"],["ai","Têbiniya AI"]]
+};
+function legalLinks(){
+ var f=D.querySelector("footer");if(!f||D.getElementById("dw-legal"))return;
+ var L=LEGAL[lang]||LEGAL.de,base=(lang=="de"?"../":"../"+lang+"/");
+ var n=D.createElement("nav");n.id="dw-legal";n.className="dw-legal";n.setAttribute("aria-label",L[0]);n.lang=lang;n.dir=(lang=="ar"?"rtl":"ltr");
+ var h=D.createElement("b");h.textContent=L[0];n.appendChild(h);
+ L.slice(1).forEach(function(x){var a=D.createElement("a");a.href=base+"legal-"+x[0]+".html";a.textContent=x[1];n.appendChild(a)});
+ f.appendChild(n);
+}
 function parentLink(){
  var f=D.querySelector("footer")||D.body;if(D.getElementById("dw-parent"))return;
  var p=D.createElement("p");p.id="dw-parent";p.className="dw-parent";
@@ -77,7 +93,7 @@ function apply(){
 }
 function done(){H.classList.remove("dw-i18n-wait")}
 function init(){
- topLink();switcher();parentLink();
+ topLink();switcher();legalLinks();parentLink();
  if(lang==="ar"){done();return}
  var s=D.createElement("script");s.src="dw-i18n-"+lang+".js";
  s.onload=function(){DICT=window.DW_I18N||{};try{apply()}catch(e){}done()};
