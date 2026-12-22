@@ -269,6 +269,8 @@ p,li{text-wrap:pretty}
 .portal .btn{margin-top:auto;align-self:flex-start}
 .mini{margin:4px 0 10px;padding-inline-start:1.1em;color:var(--ink-2);font-size:.95rem;display:grid;gap:3px}
 .mini li::marker{color:var(--gold-700)}
+.mini.links a{color:var(--petrol-700);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.mini.links a:hover{color:var(--petrol-900,#073B40);text-decoration-thickness:2px}
 .acads{align-items:stretch}
 .acad{border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
 .acad .media{border-radius:0}
