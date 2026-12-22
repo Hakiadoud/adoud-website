@@ -21,7 +21,7 @@ if(mb&&mn){mb.addEventListener("click",function(){var o=!mn.classList.contains("
 var hint=D.getElementById("lang-hint");
 if(hint&&!sessionStorage.getItem("adoud-hint")){
  var nav=(navigator.languages||[navigator.language||""]).map(function(x){return String(x).slice(0,2)});
- var pick=null;for(var i=0;i<nav.length;i++){if(nav[i]==="de")break;if(nav[i]==="ar"||nav[i]==="en"){pick=nav[i];break}}
+ var pick=null;for(var i=0;i<nav.length;i++){if(nav[i]==="de")break;if(nav[i]==="kmr")nav[i]="ku";if(["ar","en","tr","fr","ku"].indexOf(nav[i])>=0){pick=nav[i];break}}
  if(pick&&pick!==LANG&&hint.querySelector('[data-for="'+pick+'"]')){hint.hidden=false;hint.querySelectorAll("[data-for]").forEach(function(p){p.hidden=p.dataset.for!==pick})}
  hint.querySelectorAll(".x").forEach(function(x){x.addEventListener("click",function(){hint.hidden=true;try{sessionStorage.setItem("adoud-hint","1")}catch(e){}})});
 }

@@ -4,23 +4,26 @@
    Learning progress (keys "dwnd-*") is never touched. */
 (function(){
 "use strict";
-var D=document,H=D.documentElement,KEY="adoud-lang",LANGS={ar:"العربية",de:"Deutsch",en:"English"};
+var D=document,H=D.documentElement,KEY="adoud-lang",LANGS={ar:"العربية",de:"Deutsch",en:"English",tr:"Türkçe",fr:"Français",ku:"Kurdî (Kurmancî)"},ORDER=["de","ar","en","tr","fr","ku"];
 function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
-var m=location.search.match(/[?&]lang=(ar|de|en)\b/);if(m)set(m[1]);
+var m=location.search.match(/[?&]lang=(ar|de|en|tr|fr|ku)\b/);if(m)set(m[1]);
 var lang=(m&&m[1])||get();if(!LANGS[lang])lang="ar";
 var UI={
  ar:{label:"اختر اللغة",parent:"علامة تابعة لـ Adoud Education & Digital",back:"الصفحة الرئيسية",note:""},
  de:{label:"Sprache wählen",parent:"Eine Marke von Adoud Education & Digital",back:"Startseite",note:"Erklärungen und Übungsanleitungen sind derzeit überwiegend auf Arabisch."},
- en:{label:"Choose language",parent:"A brand of Adoud Education & Digital",back:"Home",note:"Explanations and exercise instructions are currently mostly in Arabic."}
+ en:{label:"Choose language",parent:"A brand of Adoud Education & Digital",back:"Home",note:"Explanations and exercise instructions are currently mostly in Arabic."},
+ tr:{label:"Dil seçin",parent:"Adoud Education & Digital markasıdır",back:"Ana sayfa",note:"Açıklamalar ve alıştırma yönergeleri şu anda çoğunlukla Arapçadır."},
+ fr:{label:"Choisir la langue",parent:"Une marque d'Adoud Education & Digital",back:"Accueil",note:"Les explications et les consignes des exercices sont actuellement surtout en arabe."},
+ ku:{label:"Zimên hilbijêre",parent:"Markeyeke Adoud Education & Digital",back:"Destpêk",note:"Ravekirin û rêwerzên xebatan niha bi piranî bi erebî ne."}
 };
 function switcher(){
  var nav=D.querySelector("nav .w")||D.querySelector("nav");if(!nav||D.getElementById("dw-lang"))return;
  var box=D.createElement("div");box.id="dw-lang";box.className="dw-lang";
  var b=D.createElement("button");b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","dw-lang-menu");
- b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span aria-hidden="true">'+["de","ar","en"].map(function(l){return '<b'+(l===lang?' class="cur"':'')+'>'+l.toUpperCase()+'</b>'}).join("")+'</span>';b.setAttribute("aria-label","DE AR EN – "+UI[lang].label+" ("+LANGS[lang]+")");
+ b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span aria-hidden="true">'+'<b class="cur">'+lang.toUpperCase()+'</b>'+'</span>';b.setAttribute("aria-label","DE AR EN TR FR KU – "+UI[lang].label+" ("+LANGS[lang]+")");
  var ul=D.createElement("ul");ul.id="dw-lang-menu";ul.hidden=true;
- ["de","ar","en"].forEach(function(l){var li=D.createElement("li"),a=D.createElement("a");a.href=location.pathname+"?lang="+l+location.hash;a.lang=l;a.hreflang=l;a.textContent=LANGS[l];if(l===lang)a.setAttribute("aria-current","true");a.addEventListener("click",function(){set(l)});li.appendChild(a);ul.appendChild(li)});
+ ORDER.forEach(function(l){var li=D.createElement("li"),a=D.createElement("a");a.href=location.pathname+"?lang="+l+location.hash;a.lang=l;a.hreflang=l;a.textContent=LANGS[l];if(l===lang)a.setAttribute("aria-current","true");a.addEventListener("click",function(){set(l)});li.appendChild(a);ul.appendChild(li)});
  b.addEventListener("click",function(e){e.stopPropagation();var o=ul.hidden;ul.hidden=!o;b.setAttribute("aria-expanded",String(o))});
  D.addEventListener("click",function(){ul.hidden=true;b.setAttribute("aria-expanded","false")});
  box.addEventListener("keydown",function(e){if(e.key==="Escape"){ul.hidden=true;b.setAttribute("aria-expanded","false");b.focus()}});
@@ -33,7 +36,7 @@ function parentLink(){
  var f=D.querySelector("footer")||D.body;if(D.getElementById("dw-parent"))return;
  var p=D.createElement("p");p.id="dw-parent";p.className="dw-parent";
  var a=D.createElement("a");a.href=(lang=="de"?"../":"../"+lang+"/");a.textContent="Adoud Education & Digital";
- p.appendChild(D.createTextNode(UI[lang].parent.replace("Adoud Education & Digital","").trim()+" "));p.appendChild(a);
+ var parts=UI[lang].parent.split("Adoud Education & Digital");if(parts[0].trim())p.appendChild(D.createTextNode(parts[0].trim()+" "));p.appendChild(a);if(parts[1]&&parts[1].trim())p.appendChild(D.createTextNode(" "+parts[1].trim()));
  f.appendChild(p);
 }
 var DICT=null,AR=/[\u0600-\u06FF]/;
