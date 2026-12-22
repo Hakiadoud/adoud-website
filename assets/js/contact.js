@@ -18,6 +18,9 @@ var FIELDS={
  coop:{type:"select",label:L.f_coop,options:[L.f_coop_single,L.f_coop_frame,L.f_coop_hours,L.f_coop_project]},
  name:{type:"text",label:L.f_name,req:true,auto:"name"},
  contact:{type:"text",label:L.f_contact,req:true,auto:"tel"},
+ goal:{type:"text",label:L.f_goal},
+ budget:{type:"text",label:L.f_budget,hint:L.f_budget_hint},
+ timeline:{type:"select",label:L.f_timeline,options:[L.f_tl_1,L.f_tl_2,L.f_tl_3,L.f_tl_4]},
  message:{type:"textarea",label:L.f_message,req:true,hint:L.f_message_hint}
 };
 var TYPES={
@@ -26,7 +29,11 @@ var TYPES={
  interpreting:["service","language","mode","times","location","name","contact","message"],
  institution:["org","org_type","service","coop","participants","times","location","name","contact","message"],
  quote:["service","participants","mode","location","name","contact","message"],
- software:["service","name","contact","message"],
+ software:["service","goal","budget","timeline","name","contact","message"],
+ ki:["service","mode","times","name","contact","message"],
+ support:["service","language","times","location","name","contact","message"],
+ books:["service","language","name","contact","message"],
+ media:["service","goal","timeline","name","contact","message"],
  general:["name","contact","message"]
 };
 var keep={};
@@ -52,7 +59,7 @@ function render(type){
   if(f.hint)w.insertBefore(inp,w.querySelector(".hint"));else w.appendChild(inp);
   w.appendChild(er);box.appendChild(w);
  });
- var pre=cfg.preset||{};if(pre.service){var s=box.querySelector("[name=service]");if(s&&[].some.call(s.options,function(o){return o.value===pre.service})){s.value=pre.service}}
+ var pre=cfg.preset||{};if(pre.service){var s=box.querySelector("[name=service]");if(s&&[].some.call(s.options,function(o){return o.value===pre.service})){s.value=pre.service}else{var m0=box.querySelector("[name=message]");if(m0&&!m0.value){m0.value=String(pre.service).slice(0,120)+": "}}}
 }
 var radios=form.querySelectorAll("input[name=type]");
 var params=new URLSearchParams(location.search),t0=params.get("type");
