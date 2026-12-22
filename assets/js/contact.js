@@ -1,0 +1,84 @@
+/* Contact centre: builds a message locally. Nothing is stored or sent by this website.
+   The visitor reviews the text and sends it personally via WhatsApp or e-mail. */
+(function(){
+"use strict";
+var D=document,cfg=JSON.parse(D.getElementById("form-config").textContent),L=cfg.labels;
+var form=D.getElementById("contact-form"),box=D.getElementById("fields"),ready=D.getElementById("ready"),sum=D.getElementById("err-summary");
+var FIELDS={
+ service:{type:"select",label:L.f_service,req:true},
+ level:{type:"select",label:L.f_level,req:true,options:["A0","A1","A2","B1","B2","C1",L.f_level_unknown]},
+ language:{type:"select",label:L.f_language,req:true},
+ mode:{type:"select",label:L.f_mode,options:[L.f_mode_video,L.f_mode_phone,L.f_mode_open]},
+ participants:{type:"number",label:L.f_participants},
+ age:{type:"text",label:L.f_age},
+ times:{type:"text",label:L.f_times,hint:L.f_times_hint},
+ location:{type:"text",label:L.f_location},
+ org:{type:"text",label:L.f_org,req:true,auto:"organization"},
+ org_type:{type:"select",label:L.f_org_type},
+ coop:{type:"select",label:L.f_coop,options:[L.f_coop_single,L.f_coop_frame,L.f_coop_hours,L.f_coop_project]},
+ name:{type:"text",label:L.f_name,req:true,auto:"name"},
+ contact:{type:"text",label:L.f_contact,req:true,auto:"tel"},
+ message:{type:"textarea",label:L.f_message,req:true,hint:L.f_message_hint}
+};
+var TYPES={
+ course:["level","times","location","name","contact","message"],
+ tutoring:["service","age","language","times","location","name","contact","message"],
+ interpreting:["service","language","mode","times","location","name","contact","message"],
+ institution:["org","org_type","service","coop","participants","times","location","name","contact","message"],
+ quote:["service","participants","mode","location","name","contact","message"],
+ software:["service","name","contact","message"],
+ general:["name","contact","message"]
+};
+var keep={};
+function opts(type,key){var f=FIELDS[key];if(key==="service")return cfg.services[type]||[];if(key==="language")return cfg.languages[type]||cfg.languages.default;if(key==="org_type")return cfg.orgTypes;return f.options||[]}
+function el(t,a,txt){var e=D.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function render(type){
+ box.querySelectorAll("input,select,textarea").forEach(function(i){keep[i.name]=i.value});
+ box.innerHTML="";
+ TYPES[type].forEach(function(key){
+  var f=FIELDS[key],id="f-"+key,w=el("div",{"class":"field"}),lab=el("label",{"for":id},f.label);
+  if(f.req){var r=el("span",{"class":"req","aria-hidden":"true"}," *");lab.appendChild(r)}else{lab.appendChild(el("span",{"class":"opt"}," ("+L.optional+")"))}
+  w.appendChild(lab);
+  var inp;
+  if(f.type==="select"){inp=el("select",{id:id,name:key});inp.appendChild(el("option",{value:""},L.select));opts(type,key).forEach(function(o){inp.appendChild(el("option",{value:o},o))})}
+  else if(f.type==="textarea"){inp=el("textarea",{id:id,name:key,maxlength:"800",rows:"5"})}
+  else{inp=el("input",{id:id,name:key,type:f.type==="number"?"number":"text"});if(f.type==="number"){inp.min="1";inp.max="500";inp.inputMode="numeric"}if(f.auto)inp.setAttribute("autocomplete",f.auto)}
+  if(f.req){inp.required=true;inp.setAttribute("aria-required","true")}
+  var describedBy=[];
+  if(f.hint){var h=el("div",{"class":"hint",id:id+"-hint"},f.hint);w.appendChild(h);describedBy.push(id+"-hint")}
+  var er=el("div",{"class":"err",id:id+"-err"});describedBy.push(id+"-err");
+  inp.setAttribute("aria-describedby",describedBy.join(" "));
+  if(keep[key]){inp.value=keep[key]}
+  if(f.hint)w.insertBefore(inp,w.querySelector(".hint"));else w.appendChild(inp);
+  w.appendChild(er);box.appendChild(w);
+ });
+ var pre=cfg.preset||{};if(pre.service){var s=box.querySelector("[name=service]");if(s&&[].some.call(s.options,function(o){return o.value===pre.service})){s.value=pre.service}}
+}
+var radios=form.querySelectorAll("input[name=type]");
+var params=new URLSearchParams(location.search),t0=params.get("type");
+cfg.preset={service:params.get("service")};
+if(t0&&TYPES[t0]){form.querySelector("input[name=type][value="+t0+"]").checked=true}
+function cur(){var c=form.querySelector("input[name=type]:checked");return c?c.value:"general"}
+radios.forEach(function(r){r.addEventListener("change",function(){render(cur());ready.hidden=true})});
+render(cur());
+(function(){var n=params.get("note"),m=box.querySelector("[name=message]");if(n&&m&&!m.value){m.value=n.slice(0,400)}})();
+function setErr(inp,msg){inp.setAttribute("aria-invalid",msg?"true":"false");var e=D.getElementById(inp.id+"-err");if(e)e.textContent=msg||""}
+form.addEventListener("submit",function(e){
+ e.preventDefault();var bad=[];
+ box.querySelectorAll("input,select,textarea").forEach(function(i){var v=i.value.trim(),m="";
+  if(i.required&&!v)m=L.err_required;else if(i.type==="number"&&v&&(+v<1||+v>500))m=L.err_number;else if(i.id==="f-contact"&&v&&!(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^\+?[0-9 ()\/.-]{6,22}$/.test(v)&&v.replace(/\D/g,"").length>=6))m=L.err_contact;setErr(i,m);if(m)bad.push(i)});
+ var pv=D.getElementById("privacy"),pe=D.getElementById("privacy-err");
+ if(!pv.checked){pe.textContent=L.err_privacy;pv.setAttribute("aria-invalid","true");bad.push(pv)}else{pe.textContent="";pv.removeAttribute("aria-invalid")}
+ if(bad.length){sum.textContent=L.err_summary;sum.hidden=false;bad[0].focus();return}
+ sum.hidden=true;
+ var lines=[L.msg_intro,"",cfg.typeLabels[cur()]];
+ box.querySelectorAll("input,select,textarea").forEach(function(i){var v=i.value.trim();if(v)lines.push((FIELDS[i.name].label)+": "+v)});
+ var text=lines.join("\n");
+ D.getElementById("ready-text").textContent=text;
+ D.getElementById("wa-link").href="https://wa.me/"+cfg.whatsapp+"?text="+encodeURIComponent(text);
+ var ml=D.getElementById("mail-link");if(cfg.email){ml.hidden=false;ml.href="mailto:"+cfg.email+"?subject="+encodeURIComponent(cfg.typeLabels[cur()])+"&body="+encodeURIComponent(text)}else{ml.hidden=true}
+ ready.hidden=false;D.getElementById("ready-title").focus();
+});
+D.getElementById("copy-btn").addEventListener("click",function(){var b=this,t=D.getElementById("ready-text").textContent;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent=L.copied})}});
+D.getElementById("edit-btn").addEventListener("click",function(){ready.hidden=true;var f=box.querySelector("input,select,textarea");if(f)f.focus()});
+})();
