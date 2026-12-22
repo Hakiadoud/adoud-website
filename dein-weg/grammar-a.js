@@ -1,0 +1,147 @@
+/* Grammar lessons A1–A2. Fields: id, l(level), t(Arabic title), d(German term), x(explanation HTML), tb(table rows, first = header), ex(examples "de|ar"), q(exercises [sentence, options (first correct), explanation]) */
+window.GR=(window.GR||[]).concat([
+{id:"a1-sein-haben",l:"A1",t:"الضمائر والفعلان sein وhaben",d:"Personalpronomen, sein, haben",
+x:`<p>الفعل <b class="de">sein</b> يعني «يكون»، والفعل <b class="de">haben</b> يعني «يملك / عنده». هما أهم فعلين في الألمانية، ويُصرَّفان بشكل شاذ فاحفظهما.</p><p>انتبه: <b class="de">Sie</b> بحرف كبير هي صيغة الاحترام للمخاطب (حضرتك / حضرتكم)، وتُصرَّف مثل الجمع.</p>`,
+tb:[["الضمير","المعنى","sein","haben"],["ich","أنا","bin","habe"],["du","أنتَ / أنتِ","bist","hast"],["er / sie / es","هو / هي / للمحايد","ist","hat"],["wir","نحن","sind","haben"],["ihr","أنتم","seid","habt"],["sie / Sie","هم / حضرتك","sind","haben"]],
+ex:["Ich bin Lehrer.|أنا معلّم.","Du bist sehr nett.|أنت لطيف جداً.","Wir haben zwei Kinder.|عندنا ولدان.","Hast du Zeit?|هل عندك وقت؟"],
+q:[["Ich ___ aus Syrien.",["bin","bist","ist"],"ich bin."],["Er ___ ein Auto.",["hat","habt","haben"],"er hat."],["Ihr ___ müde.",["seid","sind","ist"],"ihr seid."],["___ Sie Kinder?",["Haben","Hat","Habt"],"Sie (الاحترام) مثل الجمع: haben."]]},
+
+{id:"a1-praesens",l:"A1",t:"المضارع للأفعال المنتظمة",d:"Präsens (regelmäßige Verben)",
+x:`<p>نحذف <b class="de">-en</b> من المصدر فيبقى الجذر، ثم نضيف النهاية حسب الضمير. مثال: <b class="de">lernen → lern-</b>.</p><p>إذا انتهى الجذر بـ <b class="de">-t</b> أو <b class="de">-d</b> نضيف <b class="de">e</b> قبل النهاية لتسهيل النطق: <b class="de">du arbeitest، er arbeitet</b>.</p><p>المضارع الألماني يُستعمل للحاضر وللمستقبل القريب أيضاً: <b class="de">Morgen fahre ich nach Berlin</b>.</p>`,
+tb:[["الضمير","النهاية","lernen","arbeiten"],["ich","-e","lerne","arbeite"],["du","-st","lernst","arbeitest"],["er/sie/es","-t","lernt","arbeitet"],["wir","-en","lernen","arbeiten"],["ihr","-t","lernt","arbeitet"],["sie/Sie","-en","lernen","arbeiten"]],
+ex:["Ich wohne in Homs.|أسكن في حمص.","Was machst du?|ماذا تفعل؟","Sie arbeitet im Krankenhaus.|هي تعمل في المستشفى."],
+q:[["Du ___ Deutsch.",["lernst","lernt","lerne"],"du + ‎-st‎."],["Er ___ in Aleppo.",["wohnt","wohnst","wohnen"],"er + ‎-t‎."],["Sie (هي) ___ viel.",["arbeitet","arbeitt","arbeiten"],"الجذر ينتهي بـ t فنضيف e: arbeitet."],["Wir ___ Fußball.",["spielen","spielt","spiele"],"wir + ‎-en‎."]]},
+
+{id:"a1-unregelmaessig",l:"A1",t:"أفعال يتغيّر حرفها الصوتي",d:"Verben mit Vokalwechsel",
+x:`<p>بعض الأفعال يتغيّر فيها الحرف الصوتي مع <b class="de">du</b> و<b class="de">er/sie/es</b> فقط. أشهر الأنواع:</p><p><b class="de">e → i</b>: sprechen، essen، geben، helfen، nehmen. <b class="de">e → ie</b>: lesen، sehen. <b class="de">a → ä</b>: fahren، schlafen، tragen، waschen. <b class="de">au → äu</b>: laufen.</p>`,
+tb:[["المصدر","ich","du","er/sie/es"],["sprechen","spreche","sprichst","spricht"],["lesen","lese","liest","liest"],["fahren","fahre","fährst","fährt"],["nehmen","nehme","nimmst","nimmt"],["wissen","weiß","weißt","weiß"]],
+ex:["Sprichst du Arabisch?|هل تتكلّم العربية؟","Er fährt nach Hamburg.|هو مسافر إلى هامبورغ.","Sie liest ein Buch.|هي تقرأ كتاباً."],
+q:[["Er ___ Deutsch.",["spricht","sprecht","sprechen"],"e → i مع er."],["Du ___ zu schnell.",["fährst","fahrst","fährt"],"a → ä مع du."],["___ du die Zeitung?",["Liest","Lest","Lies"],"e → ie: du liest."],["Ich ___ das nicht.",["weiß","weißt","wisse"],"wissen: ich weiß (بلا نهاية)."]]},
+
+{id:"a1-artikel",l:"A1",t:"أدوات التعريف والتنكير",d:"Artikel: der, die, das / ein, eine",
+x:`<p>لكل اسم ألماني جنس: مذكر <b class="de">der</b>، مؤنث <b class="de">die</b>، محايد <b class="de">das</b>. والجمع دائماً <b class="de">die</b>. احفظ الاسم مع أداته دائماً.</p><p>أداة التنكير: <b class="de">ein</b> للمذكر والمحايد، <b class="de">eine</b> للمؤنث، ولا توجد في الجمع.</p><p>الأسماء تُكتب دائماً بحرف أول كبير.</p>`,
+tb:[["","مذكر","مؤنث","محايد","جمع"],["معرفة","der Tisch","die Lampe","das Buch","die Bücher"],["نكرة","ein Tisch","eine Lampe","ein Buch","Bücher"]],
+ex:["Das ist ein Stuhl. Der Stuhl ist neu.|هذا كرسي. الكرسي جديد.","Das ist eine Tasche.|هذه حقيبة."],
+q:[["Das ist ___ Lampe.",["eine","ein","einen"],"die Lampe → eine."],["___ Kind spielt.",["Das","Der","Die"],"das Kind."],["___ Bücher sind neu.",["Die","Das","Der"],"الجمع دائماً die."]]},
+
+{id:"a1-akkusativ",l:"A1",t:"حالة المفعول به",d:"Akkusativ",
+x:`<p>المفعول به المباشر يكون في حالة <b class="de">Akkusativ</b>. التغيير يحدث في <b>المذكر فقط</b>: <b class="de">der → den</b>، <b class="de">ein → einen</b>. المؤنث والمحايد والجمع لا تتغير.</p><p>أفعال كثيرة تأخذ Akkusativ: haben، brauchen، kaufen، sehen، suchen، essen، trinken. والتعبير <b class="de">es gibt</b> (يوجد) يأخذ Akkusativ أيضاً.</p>`,
+tb:[["","مذكر","مؤنث","محايد","جمع"],["Nominativ","der / ein","die / eine","das / ein","die / –"],["Akkusativ","den / einen","die / eine","das / ein","die / –"]],
+ex:["Ich kaufe einen Apfel.|أشتري تفاحة.","Ich sehe den Mann.|أرى الرجل.","Es gibt einen Supermarkt hier.|يوجد سوبرماركت هنا."],
+q:[["Ich brauche ___ Stuhl.",["einen","ein","eine"],"der Stuhl في Akkusativ: einen."],["Ich suche ___ Bahnhof.",["den","der","dem"],"der → den."],["Er kauft ___ Brot.",["ein","einen","eine"],"المحايد لا يتغير: ein."],["Hier gibt es ___ Park.",["einen","ein","der"],"es gibt + Akkusativ."]]},
+
+{id:"a1-negation",l:"A1",t:"النفي بـ nicht وkein",d:"Negation: nicht / kein",
+x:`<p><b class="de">kein</b> ينفي الاسم النكرة (مع ein أو بلا أداة)، ويُصرَّف مثل ein: kein، keine، keinen.</p><p><b class="de">nicht</b> ينفي الفعل أو الصفة أو الاسم المعرّف أو الجملة كلها. يأتي غالباً في آخر الجملة، أو قبل الصفة والمكان.</p>`,
+tb:[["الجملة الإيجابية","النفي"],["Ich habe ein Auto.","Ich habe kein Auto."],["Ich habe Zeit.","Ich habe keine Zeit."],["Das Essen ist gut.","Das Essen ist nicht gut."],["Ich komme heute.","Ich komme heute nicht."]],
+ex:["Ich spreche kein Englisch.|لا أتكلم الإنجليزية.","Er wohnt nicht in Berlin.|هو لا يسكن في برلين."],
+q:[["Ich habe ___ Bruder.",["keinen","nicht","kein"],"اسم نكرة مذكر في Akkusativ: keinen."],["Das ist ___ teuer.",["nicht","kein","keine"],"نفي صفة: nicht."],["Wir haben ___ Kinder.",["keine","kein","nicht"],"جمع: keine."],["Ich kenne den Mann ___ .",["nicht","kein","keinen"],"اسم معرّف: nicht."]]},
+
+{id:"a1-satzbau",l:"A1",t:"ترتيب الجملة والأسئلة",d:"Satzbau, W-Fragen, Ja/Nein-Fragen",
+x:`<p>القاعدة الذهبية: <b>الفعل في المكان الثاني</b> في الجملة الخبرية. إذا بدأنا بكلمة أخرى غير الفاعل (وقت أو مكان) ينتقل الفاعل بعد الفعل: <b class="de">Heute lerne ich Deutsch.</b></p><p>أسئلة الكلمة الاستفهامية (W-Fragen): الكلمة الاستفهامية أولاً ثم الفعل. أسئلة نعم أو لا: الفعل أولاً.</p><p>كلمات الاستفهام: wer (من)، was (ماذا)، wo (أين)، woher (من أين)، wohin (إلى أين)، wann (متى)، wie (كيف)، warum (لماذا)، wie viel (كم).</p>`,
+tb:[["المكان 1","المكان 2 (الفعل)","البقية"],["Ich","lerne","heute Deutsch."],["Heute","lerne","ich Deutsch."],["Was","lernst","du heute?"],["—","Lernst","du heute Deutsch?"]],
+ex:["Woher kommst du?|من أين أنت؟","Am Montag arbeite ich.|يوم الاثنين أعمل.","Wohnst du in Damaskus?|هل تسكن في دمشق؟"],
+q:[["Morgen ___ nach Berlin.",["fahre ich","ich fahre","fahre"],"بدأنا بالوقت فيأتي الفعل ثانياً ثم الفاعل."],["___ kommst du? – Aus Syrien.",["Woher","Wohin","Wo"],"من أين = woher."],["___ du Kaffee?",["Trinkst","Du trinkst","Trinken"],"سؤال نعم/لا يبدأ بالفعل."]]},
+
+{id:"a1-modalverben",l:"A1",t:"الأفعال المساعدة (الوجهية)",d:"Modalverben",
+x:`<p>الأفعال المساعدة تأتي في المكان الثاني، والفعل الأساسي يذهب <b>بصيغة المصدر إلى آخر الجملة</b>.</p><p>المعاني: <b class="de">können</b> يستطيع، <b class="de">müssen</b> يجب، <b class="de">dürfen</b> يُسمح له، <b class="de">sollen</b> ينبغي (بطلب من غيره)، <b class="de">wollen</b> يريد، <b class="de">möchten</b> يرغب (بأدب).</p><p>انتبه: ich وer لهما الصيغة نفسها وبلا نهاية: ich kann، er kann.</p>`,
+tb:[["","können","müssen","dürfen","wollen","möchten"],["ich","kann","muss","darf","will","möchte"],["du","kannst","musst","darfst","willst","möchtest"],["er/sie/es","kann","muss","darf","will","möchte"],["wir","können","müssen","dürfen","wollen","möchten"],["ihr","könnt","müsst","dürft","wollt","möchtet"],["sie/Sie","können","müssen","dürfen","wollen","möchten"]],
+ex:["Ich kann gut kochen.|أستطيع الطبخ جيداً.","Du musst heute lernen.|يجب أن تدرس اليوم.","Hier darf man nicht parken.|لا يُسمح بالوقوف هنا."],
+q:[["Er ___ schwimmen.",["kann","kannst","können"],"er kann."],["Wir ___ morgen arbeiten.",["müssen","muss","müsst"],"wir müssen."],["Ich möchte einen Kaffee ___ .",["trinken","trinke","trinkt"],"الفعل الثاني مصدر في آخر الجملة."]]},
+
+{id:"a1-trennbar",l:"A1",t:"الأفعال القابلة للفصل",d:"Trennbare Verben",
+x:`<p>بعض الأفعال لها بادئة تنفصل في المضارع وتذهب إلى آخر الجملة: <b class="de">aufstehen → Ich stehe um 7 Uhr auf.</b></p><p>بادئات تنفصل: an، auf، aus، ein، mit، zu، ab، vor، fern، zurück. بادئات لا تنفصل أبداً: be، ver، er، ent، ge، zer، emp، miss.</p><p>مع الفعل المساعد يبقى الفعل متصلاً في آخر الجملة: <b class="de">Ich muss früh aufstehen.</b></p>`,
+tb:[["المصدر","الجملة"],["anrufen","Ich rufe dich morgen an."],["einkaufen","Wir kaufen am Samstag ein."],["fernsehen","Er sieht jeden Abend fern."],["mitkommen","Kommst du mit?"]],
+ex:["Der Zug fährt um acht Uhr ab.|القطار يغادر الساعة الثامنة.","Machst du bitte das Fenster zu?|هل تغلق النافذة من فضلك؟"],
+q:[["Ich ___ dich heute Abend ___ .",["rufe … an","anrufe … –","rufe … auf"],"anrufen: rufe … an."],["Wann ___ du ___ ?",["stehst … auf","aufstehst … –","stehst … an"],"aufstehen ينفصل."],["Ich muss heute ___ .",["einkaufen","kaufe ein","ein kaufen"],"مع الفعل المساعد يبقى متصلاً."]]},
+
+{id:"a1-possessiv",l:"A1",t:"ضمائر الملكية",d:"Possessivartikel",
+x:`<p>ضمائر الملكية تُصرَّف مثل <b class="de">ein / kein</b>: نضيف <b class="de">-e</b> للمؤنث والجمع، و<b class="de">-en</b> للمذكر في Akkusativ.</p>`,
+tb:[["الضمير","الملكية","مثال"],["ich","mein","mein Vater, meine Mutter"],["du","dein","dein Bruder, deine Schwester"],["er / es","sein","sein Auto"],["sie (هي)","ihr","ihr Sohn"],["wir","unser","unsere Wohnung"],["ihr","euer","eure Kinder"],["sie / Sie","ihr / Ihr","Ihr Pass, bitte!"]],
+ex:["Das ist meine Frau.|هذه زوجتي.","Ich suche meinen Schlüssel.|أبحث عن مفتاحي.","Wie ist Ihr Name?|ما اسم حضرتك؟"],
+q:[["Das ist ___ Mutter. (أنا)",["meine","mein","meinen"],"مؤنث: meine."],["Ich besuche ___ Bruder. (أنا)",["meinen","mein","meine"],"مذكر في Akkusativ: meinen."],["Sara und ___ Mann wohnen in Hama.",["ihr","sein","ihre"],"زوجها (هي): ihr Mann."]]},
+
+{id:"a1-imperativ",l:"A1",t:"صيغة الأمر",d:"Imperativ",
+x:`<p>لـ <b class="de">du</b>: نأخذ صيغة du ونحذف ‎-st‎ والضمير: du kommst → <b class="de">Komm!</b> وتبقى تغييرات e → i: <b class="de">Nimm! Lies! Sprich!</b> لكن a → ä لا تبقى: <b class="de">Fahr!</b></p><p>لـ <b class="de">ihr</b>: صيغة ihr بلا ضمير: <b class="de">Kommt!</b> ولـ <b class="de">Sie</b>: الفعل ثم Sie: <b class="de">Kommen Sie!</b> كلمة <b class="de">bitte</b> تجعل الأمر لطيفاً.</p>`,
+tb:[["المصدر","du","ihr","Sie"],["kommen","Komm!","Kommt!","Kommen Sie!"],["lesen","Lies!","Lest!","Lesen Sie!"],["fahren","Fahr!","Fahrt!","Fahren Sie!"],["sein","Sei!","Seid!","Seien Sie!"]],
+ex:["Mach bitte das Fenster auf!|افتح النافذة من فضلك!","Seien Sie bitte pünktlich!|كونوا في الموعد من فضلكم!"],
+q:[["___ bitte langsam! (du, sprechen)",["Sprich","Sprech","Sprichst"],"e → i تبقى: Sprich."],["___ bitte leise! (ihr, sein)",["Seid","Sind","Sei"],"ihr: Seid."],["___ Sie bitte hier! (warten)",["Warten","Wartet","Warte"],"Sie: Warten Sie."]]},
+
+{id:"a1-zeit-praep",l:"A1",t:"حروف الجر للوقت",d:"Temporale Präpositionen: am, um, im, von … bis",
+x:`<p><b class="de">um</b> للساعة. <b class="de">am</b> للأيام وأجزاء اليوم والتاريخ (ما عدا in der Nacht). <b class="de">im</b> للأشهر والفصول. <b class="de">von … bis</b> من … إلى. <b class="de">vor / nach</b> قبل / بعد.</p>`,
+tb:[["الحرف","الاستعمال","مثال"],["um","الساعة","um 9 Uhr"],["am","الأيام وأجزاء اليوم","am Montag, am Abend, am 5. Mai"],["im","الأشهر والفصول","im Juli, im Winter"],["in der","الليل","in der Nacht"],["von … bis","مدة","von 8 bis 12 Uhr"]],
+ex:["Der Kurs ist am Dienstag um 18 Uhr.|الدرس يوم الثلاثاء الساعة 18.","Im August fahre ich nach Deutschland.|في آب أسافر إلى ألمانيا."],
+q:[["Ich komme ___ Freitag.",["am","um","im"],"يوم: am."],["Wir essen ___ 13 Uhr.",["um","am","im"],"ساعة: um."],["___ Winter ist es kalt.",["Im","Am","Um"],"فصل: im."]]},
+
+{id:"a1-plural",l:"A1",t:"جمع الأسماء",d:"Pluralbildung",
+x:`<p>الجمع الألماني له عدة أشكال، فاحفظ الجمع مع كل اسم. أنماط شائعة:</p><p><b class="de">-e</b> (كثير من المذكر): der Tag → die Tage. <b class="de">-(e)n</b> (أغلب المؤنث): die Frau → die Frauen. <b class="de">-er</b> مع Umlaut غالباً: das Kind → die Kinder، das Buch → die Bücher. <b class="de">-s</b> (كلمات أجنبية): das Auto → die Autos. <b class="de">بلا نهاية</b> (‎-er، ‎-el، ‎-en‎): der Lehrer → die Lehrer.</p>`,
+tb:[["المفرد","الجمع"],["der Freund","die Freunde"],["die Schule","die Schulen"],["das Haus","die Häuser"],["das Handy","die Handys"],["der Apfel","die Äpfel"]],
+ex:["Ich habe drei Kinder.|عندي ثلاثة أطفال.","Die Zimmer sind groß.|الغرف كبيرة."],
+q:[["eine Frau, zwei ___",["Frauen","Fraue","Frau"],"أغلب المؤنث: ‎-en‎."],["ein Buch, zwei ___",["Bücher","Buchs","Buche"],"‎-er‎ مع Umlaut."],["ein Hotel, zwei ___",["Hotels","Hotele","Hoteln"],"كلمة أجنبية: ‎-s‎."]]},
+
+/* ===== A2 ===== */
+{id:"a2-dativ",l:"A2",t:"حالة المفعول غير المباشر",d:"Dativ",
+x:`<p>الـ <b class="de">Dativ</b> يجيب عن السؤال <b class="de">Wem?</b> (لمن؟). يأتي بعد أفعال مثل geben، schenken، helfen، danken، gefallen، gehören، antworten، وبعد حروف جر معينة.</p><p>في الجمع نضيف <b class="de">-n</b> إلى الاسم: <b class="de">mit den Kindern</b>.</p><p>ضمائر Dativ: <b class="de">mir، dir، ihm، ihr، ihm، uns، euch، ihnen، Ihnen</b>.</p>`,
+tb:[["","مذكر","مؤنث","محايد","جمع"],["Nominativ","der / ein","die / eine","das / ein","die"],["Dativ","dem / einem","der / einer","dem / einem","den + ‎-n‎"]],
+ex:["Ich gebe dem Kind ein Buch.|أعطي الطفل كتاباً.","Kannst du mir helfen?|هل تستطيع مساعدتي؟","Das Kleid gefällt meiner Frau.|الفستان يعجب زوجتي."],
+q:[["Ich helfe ___ Mann.",["dem","den","der"],"helfen + Dativ، مذكر: dem."],["Das Buch gehört ___ .",["mir","mich","ich"],"gehören + Dativ: mir."],["Ich schenke ___ Mutter Blumen.",["meiner","meine","meinen"],"مؤنث في Dativ: meiner."],["Ich spiele mit den ___ .",["Kindern","Kinder","Kindes"],"Dativ جمع + ‎-n‎."]]},
+
+{id:"a2-praep-dat-akk",l:"A2",t:"حروف الجر مع Dativ ومع Akkusativ",d:"Präpositionen mit Dativ / Akkusativ",
+x:`<p>حروف تأخذ <b>Dativ دائماً</b>: <b class="de">aus، bei، mit، nach، seit، von، zu، gegenüber</b>.</p><p>حروف تأخذ <b>Akkusativ دائماً</b>: <b class="de">durch، für، gegen، ohne، um</b>.</p><p>اختصارات: zu dem = <b class="de">zum</b>، zu der = <b class="de">zur</b>، bei dem = <b class="de">beim</b>، von dem = <b class="de">vom</b>.</p>`,
+tb:[["Dativ","مثال","Akkusativ","مثال"],["mit","mit dem Bus","für","für meinen Sohn"],["bei","beim Arzt","ohne","ohne dich"],["seit","seit einem Jahr","durch","durch die Stadt"],["zu","zur Schule","gegen","gegen den Krieg"]],
+ex:["Ich wohne seit zwei Jahren in Deutschland.|أسكن في ألمانيا منذ سنتين.","Das Geschenk ist für dich.|الهدية لك."],
+q:[["Ich fahre mit ___ Zug.",["dem","den","der"],"mit + Dativ."],["Das ist für ___ Vater.",["meinen","meinem","mein"],"für + Akkusativ."],["Ich gehe ___ Arzt.",["zum","zur","zu den"],"zu dem Arzt = zum Arzt."],["Ich lerne ___ einem Jahr Deutsch.",["seit","für","vor"],"المدة المستمرة حتى الآن: seit."]]},
+
+{id:"a2-wechsel",l:"A2",t:"حروف الجر ذات الحالتين",d:"Wechselpräpositionen",
+x:`<p>تسعة حروف: <b class="de">in، an، auf، über، unter، vor، hinter، neben، zwischen</b>.</p><p>السؤال <b class="de">Wo?</b> (أين؟ مكان ثابت) → <b>Dativ</b>. السؤال <b class="de">Wohin?</b> (إلى أين؟ حركة نحو مكان) → <b>Akkusativ</b>.</p><p>أزواج أفعال مهمة: stellen (Akk) / stehen (Dat)، legen / liegen، setzen / sitzen، hängen / hängen.</p>`,
+tb:[["Wohin? (Akkusativ)","Wo? (Dativ)"],["Ich lege das Handy auf den Tisch.","Das Handy liegt auf dem Tisch."],["Ich gehe in die Schule.","Ich bin in der Schule."],["Er hängt das Bild an die Wand.","Das Bild hängt an der Wand."]],
+ex:["Ich stelle die Flasche in den Kühlschrank.|أضع الزجاجة في البراد.","Die Flasche steht im Kühlschrank.|الزجاجة في البراد."],
+q:[["Ich setze mich auf ___ Stuhl.",["den","dem","der"],"حركة: Akkusativ."],["Die Katze schläft unter ___ Bett.",["dem","das","den"],"مكان ثابت: Dativ."],["Wir fahren in ___ Stadt.",["die","der","den"],"حركة نحو: Akkusativ."],["Das Auto steht vor ___ Haus.",["dem","das","den"],"ثبات: Dativ."]]},
+
+{id:"a2-perfekt",l:"A2",t:"الماضي التام",d:"Perfekt",
+x:`<p>الـ <b class="de">Perfekt</b> هو الماضي المستعمل في الكلام. يتكوّن من <b class="de">haben / sein</b> في المكان الثاني + <b class="de">Partizip II</b> في آخر الجملة.</p><p><b class="de">sein</b> مع أفعال الحركة من مكان إلى مكان (gehen، fahren، kommen، fliegen) وتغيّر الحال (aufstehen، einschlafen، werden، sterben)، ومع sein وbleiben. والباقي مع <b class="de">haben</b>.</p><p>صياغة Partizip II: المنتظم <b class="de">ge-…-t</b> (gemacht)، الشاذ <b class="de">ge-…-en</b> (geschrieben). القابل للفصل: ein<b>ge</b>kauft. الأفعال بـ be/ver/er وبـ ‎-ieren‎ بلا ge: besucht، studiert.</p>`,
+tb:[["المصدر","Perfekt"],["machen","ich habe gemacht"],["schreiben","ich habe geschrieben"],["fahren","ich bin gefahren"],["einkaufen","ich habe eingekauft"],["besuchen","ich habe besucht"],["studieren","ich habe studiert"]],
+ex:["Gestern habe ich viel gearbeitet.|أمس عملت كثيراً.","Wir sind nach Beirut gefahren.|سافرنا إلى بيروت.","Hast du schon gegessen?|هل أكلت؟"],
+q:[["Ich ___ um 7 Uhr aufgestanden.",["bin","habe","hat"],"تغيّر الحال: sein."],["Er hat ein Buch ___ .",["gelesen","gelest","lesen"],"lesen → gelesen."],["Wir haben gestern ___ .",["eingekauft","geeinkauft","einkaufen"],"القابل للفصل: ein-ge-kauft."],["Sie hat Medizin ___ .",["studiert","gestudiert","studieren"],"‎-ieren‎ بلا ge."]]},
+
+{id:"a2-praeteritum-basis",l:"A2",t:"الماضي البسيط لـ sein وhaben والأفعال المساعدة",d:"Präteritum: sein, haben, Modalverben",
+x:`<p>في الكلام نستعمل Perfekt، لكن مع <b class="de">sein</b> و<b class="de">haben</b> والأفعال المساعدة نستعمل عادة <b class="de">Präteritum</b> لأنه أقصر.</p><p>الأفعال المساعدة تفقد الـ Umlaut: können → konnte، müssen → musste، dürfen → durfte.</p>`,
+tb:[["","sein","haben","können","müssen","wollen"],["ich","war","hatte","konnte","musste","wollte"],["du","warst","hattest","konntest","musstest","wolltest"],["er/sie/es","war","hatte","konnte","musste","wollte"],["wir","waren","hatten","konnten","mussten","wollten"],["ihr","wart","hattet","konntet","musstet","wolltet"],["sie/Sie","waren","hatten","konnten","mussten","wollten"]],
+ex:["Gestern war ich krank.|أمس كنت مريضاً.","Ich hatte keine Zeit.|لم يكن عندي وقت.","Wir mussten lange warten.|اضطررنا للانتظار طويلاً."],
+q:[["Wo ___ du gestern?",["warst","war","wart"],"du warst."],["Wir ___ viel Spaß.",["hatten","hattet","hatte"],"wir hatten."],["Er ___ nicht kommen.",["konnte","konnten","kann"],"er konnte."]]},
+
+{id:"a2-reflexiv",l:"A2",t:"الأفعال الانعكاسية",d:"Reflexive Verben",
+x:`<p>الفعل الانعكاسي يرجع فعله على الفاعل نفسه، ويأتي مع ضمير انعكاسي. أفعال شائعة: sich freuen، sich waschen، sich anziehen، sich beeilen، sich treffen، sich interessieren، sich vorstellen.</p><p>إذا كان في الجملة مفعول آخر يصبح الضمير في <b class="de">Dativ</b>: Ich wasche <b class="de">mir</b> die Hände.</p>`,
+tb:[["الضمير","Akkusativ","Dativ"],["ich","mich","mir"],["du","dich","dir"],["er/sie/es","sich","sich"],["wir","uns","uns"],["ihr","euch","euch"],["sie/Sie","sich","sich"]],
+ex:["Ich freue mich auf das Wochenende.|أتطلّع إلى نهاية الأسبوع.","Zieh dich schnell an!|البس بسرعة!","Ich putze mir die Zähne.|أنظّف أسناني."],
+q:[["Du musst ___ beeilen.",["dich","dir","sich"],"du → dich."],["Wir treffen ___ im Café.",["uns","euch","sich"],"wir → uns."],["Ich kaufe ___ ein neues Handy.",["mir","mich","sich"],"يوجد مفعول آخر: Dativ mir."]]},
+
+{id:"a2-adjektiv",l:"A2",t:"تصريف الصفات",d:"Adjektivdeklination",
+x:`<p>الصفة قبل الاسم تأخذ نهاية. القاعدة المختصرة:</p><p><b>بعد der/die/das</b>: النهاية ‎-e‎ في Nominativ المفرد وAkkusativ المؤنث والمحايد، وفي كل الباقي ‎-en‎.</p><p><b>بعد ein/kein/mein</b>: الصفة «تُظهر» الجنس إذا لم تظهره الأداة: ein gut<b>er</b> Mann، ein gut<b>es</b> Kind. وبعد ذلك غالباً ‎-en‎.</p><p><b>بلا أداة</b>: الصفة تأخذ نهاية der/die/das نفسها: kalt<b>es</b> Wasser، heiß<b>er</b> Tee.</p>`,
+tb:[["","مذكر","مؤنث","محايد","جمع"],["Nom. (der)","der neue Tisch","die neue Lampe","das neue Buch","die neuen Bücher"],["Akk. (der)","den neuen Tisch","die neue Lampe","das neue Buch","die neuen Bücher"],["Dat. (der)","dem neuen Tisch","der neuen Lampe","dem neuen Buch","den neuen Büchern"],["Nom. (ein)","ein neuer Tisch","eine neue Lampe","ein neues Buch","keine neuen Bücher"],["Akk. (ein)","einen neuen Tisch","eine neue Lampe","ein neues Buch","keine neuen Bücher"]],
+ex:["Ich habe eine große Familie.|عندي عائلة كبيرة.","Er trinkt gern kalten Saft.|يحب العصير البارد.","Mit dem alten Auto fahre ich nicht.|لا أسافر بالسيارة القديمة."],
+q:[["Das ist ein ___ Haus.",["schönes","schöne","schönen"],"ein + محايد: ‎-es‎."],["Ich kaufe den ___ Pullover.",["roten","rote","roter"],"Akk مذكر بعد den: ‎-en‎."],["Er hat ___ Hunger.",["großen","großer","großes"],"بلا أداة، der Hunger في Akk: ‎-en‎."],["Mit meiner ___ Schwester.",["kleinen","kleine","kleiner"],"Dativ: ‎-en‎."]]},
+
+{id:"a2-komparativ",l:"A2",t:"المقارنة والتفضيل",d:"Komparativ und Superlativ",
+x:`<p>المقارنة: الصفة + <b class="de">-er</b> + <b class="de">als</b>: schneller als. التساوي: <b class="de">so … wie</b>: so groß wie.</p><p>التفضيل: <b class="de">am … -sten</b>: am schnellsten. أو قبل الاسم: der schnellste Zug.</p><p>كثير من الصفات القصيرة تأخذ Umlaut: alt → älter، groß → größer، jung → jünger. وشواذ مهمة في الجدول.</p>`,
+tb:[["الصفة","المقارنة","التفضيل"],["gut","besser","am besten"],["viel","mehr","am meisten"],["gern","lieber","am liebsten"],["hoch","höher","am höchsten"],["nah","näher","am nächsten"]],
+ex:["Damaskus ist älter als Berlin.|دمشق أقدم من برلين.","Ich trinke lieber Tee als Kaffee.|أفضّل الشاي على القهوة.","Er ist so alt wie ich.|هو بعمري."],
+q:[["Der Zug ist ___ als der Bus.",["schneller","schnell","am schnellsten"],"مقارنة: ‎-er‎ + als."],["Am ___ esse ich Falafel.",["liebsten","besten","meisten"],"gern → am liebsten."],["Mein Bruder ist ___ als ich.",["älter","alter","älterer"],"alt → älter."],["Sie spricht so gut ___ ihr Lehrer.",["wie","als","dann"],"التساوي: so … wie."]]},
+
+{id:"a2-nebensatz",l:"A2",t:"الجمل الفرعية: weil، dass، wenn",d:"Nebensätze mit weil, dass, wenn",
+x:`<p>في الجملة الفرعية يذهب <b>الفعل المصرَّف إلى آخر الجملة</b>، ونضع فاصلة قبلها.</p><p><b class="de">weil</b> لأن. <b class="de">dass</b> أنّ. <b class="de">wenn</b> إذا / كلما / عندما (في الحاضر والمستقبل).</p><p>إذا بدأنا بالجملة الفرعية يأتي فعل الجملة الرئيسية مباشرة بعد الفاصلة: <b class="de">Wenn ich Zeit habe, komme ich.</b></p>`,
+tb:[["الجملة الرئيسية","الجملة الفرعية"],["Ich lerne Deutsch,","weil ich in Deutschland studieren möchte."],["Ich glaube,","dass der Kurs gut ist."],["Ich rufe dich an,","wenn ich zu Hause bin."]],
+ex:["Ich bin müde, weil ich wenig geschlafen habe.|أنا متعب لأني نمت قليلاً.","Ich hoffe, dass du kommst.|آمل أن تأتي."],
+q:[["Ich komme nicht, weil ich krank ___ .",["bin","ich bin","bin ich"],"الفعل في آخر الجملة."],["Er sagt, ___ er keine Zeit hat.",["dass","weil","wenn"],"نقل قول: dass."],["Wenn es regnet, ___ zu Hause.",["bleibe ich","ich bleibe","bleiben"],"بعد الجملة الفرعية يأتي الفعل أولاً."]]},
+
+{id:"a2-konnektoren",l:"A2",t:"أدوات الربط بين جملتين رئيسيتين",d:"Konnektoren: und, aber, denn, deshalb, trotzdem",
+x:`<p><b>أدوات في «المكان صفر»</b> لا تغيّر الترتيب: <b class="de">und، aber، oder، denn، sondern</b> (تذكّر: «ADUSO»).</p><p><b>ظروف في المكان الأول</b> يأتي بعدها الفعل مباشرة: <b class="de">deshalb</b> (لذلك)، <b class="de">trotzdem</b> (مع ذلك)، <b class="de">dann</b> (ثم)، <b class="de">danach</b> (بعد ذلك)، <b class="de">sonst</b> (وإلا).</p>`,
+tb:[["الأداة","مثال"],["denn","Ich bleibe zu Hause, denn ich bin krank."],["deshalb","Ich bin krank, deshalb bleibe ich zu Hause."],["trotzdem","Ich bin krank, trotzdem gehe ich zur Arbeit."],["sondern","Ich trinke nicht Tee, sondern Kaffee."]],
+ex:["Es regnet, aber wir gehen spazieren.|إنها تمطر، لكننا نتمشى.","Beeil dich, sonst verpasst du den Bus!|أسرع، وإلا فاتك الباص!"],
+q:[["Ich habe Hunger, deshalb ___ ich etwas.",["esse","ich esse","essen"],"بعد deshalb: الفعل مباشرة."],["Er ist nicht dumm, ___ faul.",["sondern","aber","denn"],"نفي ثم تصحيح: sondern."],["Ich lerne viel, denn ich ___ die Prüfung bestehen.",["will","will ich","wollen"],"denn لا يغيّر الترتيب."]]},
+
+{id:"a2-verb-praep",l:"A2",t:"أفعال مع حروف جر ثابتة",d:"Verben mit Präpositionen",
+x:`<p>أفعال كثيرة تأتي مع حرف جر ثابت يجب حفظه معها. للسؤال عن شيء نستعمل <b class="de">wo(r)- + الحرف</b>: Worauf wartest du? وللإشارة إليه <b class="de">da(r)- + الحرف</b>: Ich warte darauf. وللسؤال عن شخص: Auf wen wartest du?</p>`,
+tb:[["الفعل","الحرف والحالة","المعنى"],["warten","auf + Akk","ينتظر"],["denken","an + Akk","يفكر في"],["sich freuen","auf + Akk / über + Akk","يتطلّع إلى / يفرح بـ"],["sich interessieren","für + Akk","يهتم بـ"],["Angst haben","vor + Dat","يخاف من"],["sprechen","mit + Dat / über + Akk","يتكلم مع / عن"],["teilnehmen","an + Dat","يشارك في"]],
+ex:["Ich warte auf den Bus.|أنتظر الباص.","Woran denkst du? – An meine Familie.|بماذا تفكر؟ بعائلتي.","Ich interessiere mich dafür.|أنا مهتم بذلك."],
+q:[["Ich denke oft ___ meine Mutter.",["an","auf","über"],"denken an."],["Hast du Angst ___ der Prüfung?",["vor","für","an"],"Angst vor + Dativ."],["___ wartest du? – Auf den Zug.",["Worauf","Wofür","Woran"],"warten auf → worauf."]]}
+]);

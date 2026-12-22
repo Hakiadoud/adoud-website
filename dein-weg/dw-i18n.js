@@ -1,0 +1,85 @@
+/* Dein Weg nach Deutschland – interface languages (AR default, DE, EN).
+   Translates the static interface text; German learning content and Arabic explanations stay unchanged.
+   Shares the language choice with Adoud Education & Digital (localStorage key "adoud-lang").
+   Learning progress (keys "dwnd-*") is never touched. */
+(function(){
+"use strict";
+var D=document,H=D.documentElement,KEY="adoud-lang",LANGS={ar:"العربية",de:"Deutsch",en:"English"};
+function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+var m=location.search.match(/[?&]lang=(ar|de|en)\b/);if(m)set(m[1]);
+var lang=(m&&m[1])||get();if(!LANGS[lang])lang="ar";
+var UI={
+ ar:{label:"اختر اللغة",parent:"علامة تابعة لـ Adoud Education & Digital",back:"الصفحة الرئيسية",note:""},
+ de:{label:"Sprache wählen",parent:"Eine Marke von Adoud Education & Digital",back:"Startseite",note:"Erklärungen und Übungsanleitungen sind derzeit überwiegend auf Arabisch."},
+ en:{label:"Choose language",parent:"A brand of Adoud Education & Digital",back:"Home",note:"Explanations and exercise instructions are currently mostly in Arabic."}
+};
+function switcher(){
+ var nav=D.querySelector("nav .w")||D.querySelector("nav");if(!nav||D.getElementById("dw-lang"))return;
+ var box=D.createElement("div");box.id="dw-lang";box.className="dw-lang";
+ var b=D.createElement("button");b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","dw-lang-menu");
+ b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span aria-hidden="true">'+["de","ar","en"].map(function(l){return '<b'+(l===lang?' class="cur"':'')+'>'+l.toUpperCase()+'</b>'}).join("")+'</span>';b.setAttribute("aria-label","DE AR EN – "+UI[lang].label+" ("+LANGS[lang]+")");
+ var ul=D.createElement("ul");ul.id="dw-lang-menu";ul.hidden=true;
+ ["de","ar","en"].forEach(function(l){var li=D.createElement("li"),a=D.createElement("a");a.href=location.pathname+"?lang="+l+location.hash;a.lang=l;a.hreflang=l;a.textContent=LANGS[l];if(l===lang)a.setAttribute("aria-current","true");a.addEventListener("click",function(){set(l)});li.appendChild(a);ul.appendChild(li)});
+ b.addEventListener("click",function(e){e.stopPropagation();var o=ul.hidden;ul.hidden=!o;b.setAttribute("aria-expanded",String(o))});
+ D.addEventListener("click",function(){ul.hidden=true;b.setAttribute("aria-expanded","false")});
+ box.addEventListener("keydown",function(e){if(e.key==="Escape"){ul.hidden=true;b.setAttribute("aria-expanded","false");b.focus()}});
+ box.appendChild(b);box.appendChild(ul);nav.appendChild(box);
+}
+function topLink(){
+ var a=D.querySelector("#dw-top a");if(!a)return;a.href="../"+lang+"/index.html";a.lang=lang;a.setAttribute("hreflang",lang);var x=a.querySelector(".t");if(x)x.textContent=UI[lang].back;
+}
+function parentLink(){
+ var f=D.querySelector("footer")||D.body;if(D.getElementById("dw-parent"))return;
+ var p=D.createElement("p");p.id="dw-parent";p.className="dw-parent";
+ var a=D.createElement("a");a.href="../"+lang+"/index.html";a.textContent="Adoud Education & Digital";
+ p.appendChild(D.createTextNode(UI[lang].parent.replace("Adoud Education & Digital","").trim()+" "));p.appendChild(a);
+ f.appendChild(p);
+}
+var DICT=null,AR=/[\u0600-\u06FF]/;
+var PAT=null;
+function rx(s){return s.replace(/[.*+?^$()|[\]\\]/g,"\\$&")}
+function compile(){PAT=(window.DW_I18N_PAT||[]).map(function(p){var kinds=[];var src="^"+rx(p[0]).replace(/\{([tr]?)(\d)\}/g,function(_,k,d){kinds.push([k,d]);return k===""?"([0-9\u0660-\u0669]+(?:[.,][0-9]+)?|[ABC][12])":"(.+?)"})+"$";return [new RegExp(src),p[1],kinds]})}
+function look(k){
+ var v=DICT[k];if(v!=null)return v;
+ var m=k.match(/^([\s·,،:.()←→✓★☆▶]*)(.*?)([\s·,،:.()←→✓★☆▶]*)$/);
+ if(m&&m[2]!==k&&m[2]&&DICT[m[2]]!=null)return m[1]+DICT[m[2]]+m[3];
+ if(!PAT)compile();
+ outer:for(var i=0;i<PAT.length;i++){var r=k.match(PAT[i][0]);if(!r)continue;var o=PAT[i][1],kinds=PAT[i][2];
+  for(var j=1;j<r.length;j++){var kd=kinds[j-1],g=r[j],gt=DICT[g.trim()];
+   if(kd[0]==="t"){if(gt==null)continue outer;g=gt}
+   o=o.split("{"+kd[0]+kd[1]+"}").join(g)}
+  return o}
+ return null}
+function trText(n){
+ var raw=n.nodeValue;if(!AR.test(raw))return;
+ var k=raw.replace(/\s+/g," ").trim(),v=look(k);
+ if(v!=null){var lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0];n.nodeValue=lead+v+tail}
+ else{var el=n.parentNode;if(el&&el.nodeType===1&&!el.hasAttribute("dir")&&el!==D.body)el.setAttribute("dir","auto")}
+}
+function walk(root){
+ if(root.nodeType===3){trText(root);return}
+ if(root.nodeType!==1||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(root.nodeName))return;
+ ["placeholder","aria-label","title","alt"].forEach(function(a){var v=root.getAttribute&&root.getAttribute(a);if(v&&AR.test(v)){var t=look(v.replace(/\s+/g," ").trim());if(t!=null)root.setAttribute(a,t)}});
+ var w=D.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,null),n;
+ var list=[];while((n=w.nextNode()))list.push(n);
+ list.forEach(function(x){if(x.nodeType===3){var p=x.parentNode;if(p&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName))trText(x)}else{["placeholder","aria-label","title","alt"].forEach(function(a){var v=x.getAttribute(a);if(v&&AR.test(v)){var t=look(v.replace(/\s+/g," ").trim());if(t!=null)x.setAttribute(a,t)}})}});
+}
+function apply(){
+ H.lang=lang;H.dir="ltr";H.classList.add("dw-ltr");
+ if(DICT[D.title.trim()])D.title=DICT[D.title.trim()];
+ walk(D.body);
+ if(UI[lang].note){var n=D.createElement("p");n.className="dw-i18n-note";n.textContent=UI[lang].note;var main=D.querySelector("main")||D.body;var first=main.querySelector("h1");(first&&first.parentNode||main).insertBefore(n,first?first.nextSibling:main.firstChild)}
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){walk(x)});if(m.type==="characterData")trText(m.target)})}).observe(D.body,{childList:true,subtree:true});
+}
+function done(){H.classList.remove("dw-i18n-wait")}
+function init(){
+ topLink();switcher();parentLink();
+ if(lang==="ar"){done();return}
+ var s=D.createElement("script");s.src="dw-i18n-"+lang+".js";
+ s.onload=function(){DICT=window.DW_I18N||{};try{apply()}catch(e){}done()};
+ s.onerror=done;D.head.appendChild(s);
+ setTimeout(done,2500);
+}
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",init);else init();
+})();

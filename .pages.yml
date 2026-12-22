@@ -1,0 +1,45 @@
+# لوحة تحكم Pages CMS (app.pagescms.org) لموقع «طريقك إلى ألمانيا»
+content:
+  - name: dein-weg-settings
+    label: إعدادات الموقع (طريقك إلى ألمانيا)
+    type: file
+    path: dein-weg/settings.json
+    icon: Settings01
+    operations: false
+    fields:
+      - name: notice
+        label: إعلان أعلى الصفحة الرئيسية
+        type: string
+        description: يظهر في شريط أصفر أعلى الصفحة الرئيسية. اتركه فارغاً لإخفاء الشريط.
+      - name: start_date
+        label: موعد بدء المجموعة القادمة
+        type: string
+        description: 'مثال: الإثنين 11.1.2027. اتركه فارغاً إن لم يتحدد.'
+      - name: whatsapp
+        label: رقم واتساب التسجيل
+        type: string
+        required: true
+        description: أرقام فقط مع رمز الدولة، بلا + وبلا مسافات. مثال 491795944229
+        pattern:
+          regex: '^[0-9]{8,15}$'
+          message: أرقام فقط، من 8 إلى 15 رقماً
+      - name: price_a1
+        label: سعر A1 بالدولار شهرياً
+        type: number
+        required: true
+      - name: price_a2
+        label: سعر A2 بالدولار شهرياً
+        type: number
+        required: true
+      - name: price_b1
+        label: سعر B1 بالدولار شهرياً
+        type: number
+        required: true
+      - name: price_b2
+        label: سعر B2 بالدولار شهرياً
+        type: number
+        required: true
+      - name: price_c1
+        label: سعر C1 بالدولار شهرياً
+        type: number
+        required: true
