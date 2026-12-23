@@ -17,11 +17,11 @@ D.querySelectorAll("[data-setlang]").forEach(function(a){var q=location.search.r
 // Mobile menu
 var mb=D.querySelector(".menu-btn"),mn=D.getElementById("mnav");
 if(mb&&mn){mb.addEventListener("click",function(){var o=!mn.classList.contains("open");mn.classList.toggle("open",o);mb.setAttribute("aria-expanded",String(o));mb.setAttribute("aria-label",o?mb.dataset.close:mb.dataset.open);mb.innerHTML=o?mb.dataset.iconClose:mb.dataset.iconOpen})}
-// Suggest another language (only on German pages for first-time visitors whose browser prefers ar/en)
+// Suggest another language (only on German pages for first-time visitors whose browser prefers another site language)
 var hint=D.getElementById("lang-hint");
 if(hint&&!sessionStorage.getItem("adoud-hint")){
  var nav=(navigator.languages||[navigator.language||""]).map(function(x){return String(x).slice(0,2)});
- var pick=null;for(var i=0;i<nav.length;i++){if(nav[i]==="de")break;if(nav[i]==="kmr")nav[i]="ku";if(["ar","en","tr","fr","ku"].indexOf(nav[i])>=0){pick=nav[i];break}}
+ var pick=null;for(var i=0;i<nav.length;i++){if(nav[i]==="de")break;if(nav[i]==="kmr")nav[i]="ku";if(["ar","en","tr","fr","ku","uk","fa"].indexOf(nav[i])>=0){pick=nav[i];break}}
  if(pick&&pick!==LANG&&hint.querySelector('[data-for="'+pick+'"]')){hint.hidden=false;hint.querySelectorAll("[data-for]").forEach(function(p){p.hidden=p.dataset.for!==pick})}
  hint.querySelectorAll(".x").forEach(function(x){x.addEventListener("click",function(){hint.hidden=true;try{sessionStorage.setItem("adoud-hint","1")}catch(e){}})});
 }
@@ -29,12 +29,14 @@ if(hint&&!sessionStorage.getItem("adoud-hint")){
 D.querySelectorAll("[data-year]").forEach(function(el){el.textContent=el.textContent.replace(/\{year\}|\b20\d\d\b/,new Date().getFullYear())});
 // Clear stored language (cookie page)
 D.querySelectorAll("[data-clear-storage]").forEach(function(b){b.addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}var s=b.parentNode.querySelector(".clear-status");if(s)s.textContent="✓"})});
+// Plural forms "one||few||many" (Ukrainian); other languages use a single form
+function plural(s,n){var f=s.split("||");if(f.length<2)return s;var c="other";try{c=new Intl.PluralRules(LANG).select(n)}catch(e){}return f[c==="one"?0:c==="few"?1:f.length-1]}
 // Site search
 var sf=D.getElementById("site-search");
 if(sf){var q=sf.querySelector("input"),out=D.getElementById("results"),cnt=D.getElementById("count"),idx=null;
- var norm=function(s){return String(s).replace(/\u0640/g,"").toLowerCase().replace(/ß/g,"ss").replace(/ı/g,"i").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0300-\u036f]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[’'`´]/g,"'").replace(/\s+/g," ")};
+ var norm=function(s){return String(s).replace(/\u0640/g,"").toLowerCase().replace(/ß/g,"ss").replace(/ı/g,"i").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0300-\u036f]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ة/g,"ه").replace(/[ىی]/g,"ي").replace(/ک/g,"ك").replace(/\u200c/g," ").replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[’'`´ʼ‘]/g,"'").replace(/\s+/g," ")};
  function run(){var t=norm(q.value.trim());out.innerHTML="";cnt.textContent="";if(!t||!idx)return;var terms=t.split(/\s+/);
-  var bare=function(w){return w.length>4?w.replace(/^ال/,""):w},has=function(h,w){w=bare(w);var u=w.replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u");if(u!==w&&w.length>3&&h.indexOf(u)>-1)return true;if(w.length>3)return h.indexOf(w)>-1;return new RegExp("(^|[^\\p{L}])(?:وال|بال|لل|ال|و|ب|ل)?"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}])","u").test(h)};
+  var bare=function(w){return LANG!=="fa"&&w.length>4?w.replace(/^ال/,""):w},has=function(h,w){w=bare(w);var u=w.replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u");if(u!==w&&w.length>3&&h.indexOf(u)>-1)return true;if(w.length>3)return h.indexOf(w)>-1;return new RegExp("(^|[^\\p{L}])(?:وال|بال|لل|ال|و|ب|ل)?"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}])","u").test(h)};
   // Rangfolge (Audit 12/2026): exakter Titel/Bereichsname > Titel > Marken-/Schlagwort > Zwischenüberschrift > Beschreibung > Text; Startseite ohne Vorrang
   var exact=function(x){return x.split(/\s*[·–|]\s*/).some(function(y){return bare(y)===bare(t)})},sc=function(p){var T=norm(p.t),W=norm(p.w||""),Hh=norm(p.h||""),Dd=norm(p.d),s=0;
    if(exact(T)||exact(W))s+=200;else if(has(T,t))s+=80;else if(has(W,t))s+=60;else if(exact(Hh))s+=20;
@@ -42,12 +44,14 @@ if(sf){var q=sf.querySelector("input"),out=D.getElementById("results"),cnt=D.get
    // Absicht: Rechtsseiten nur vorn, wenn gezielt danach gesucht wird; sonst Bereich > Kurs > Werkzeug > Artikel
    if(p.c==="legal"){if(!(exact(W)||has(W,t)))s-=120}else s+=({service:14,course:10,tool:3,article:1,info:0}[p.c]||0);return s};
   // «الخصوصية» وحدها = Datenschutz؛ «الدروس الخصوصية» صفة لا تُحتسب تطابقاً إلا إذا كتب المستخدم «دروس/حصص» أيضاً
-  var COL=/(^|\s)(?:وال|بال|لل|ال|و|ب|ل)?(?:دروس|حصص|دوره|دورات|معلم|مدرس)\s+(?:ال)?خصوصي[هة]?/g,col=!/(دروس|حصص|دوره|دورات|معلم|مدرس)/.test(t);
+  var COL=/(^|\s)(?:وال|بال|لل|ال|و|ب|ل)?(?:دروس|حصص|دوره|دورات|معلم|مدرس)\s+(?:ال)?خصوصي[هة]?/g,col=LANG!=="fa"&&!/(دروس|حصص|دوره|دورات|معلم|مدرس)/.test(t);
   var hits=idx.filter(function(p){var h=norm(p.t+" "+p.d+" "+p.k+" "+(p.w||"")+" "+(p.h||""));if(col)h=h.replace(COL," ");return terms.every(function(w){return has(h,w)})}).map(function(p,i){return [sc(p),i,p]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]}).map(function(x){return x[2]}).filter(function(p,i,A){return A.findIndex(function(o){return o.u===p.u})===i});
-  cnt.textContent=hits.length?sf.dataset.count.replace("{n}",new Intl.NumberFormat(root.lang).format(hits.length)):sf.dataset.none;
+  // Persisch: ohne Halbabstand zusammengeschriebene Wörter (نرمافزار) ebenfalls finden
+  if(LANG==="fa"&&!hits.length&&t.length>4){var tj=t.replace(/ /g,"");hits=idx.filter(function(p){return norm(p.t+" "+p.d+" "+(p.w||"")+" "+(p.h||"")).replace(/ /g,"").indexOf(tj)>-1})}
+  cnt.textContent=hits.length?plural(sf.dataset.count,hits.length).replace("{n}",new Intl.NumberFormat(LANG==="fa"?"fa-u-nu-latn":LANG).format(hits.length)):sf.dataset.none;
   if(!hits.length&&sf.dataset.sugg){sf.dataset.sugg.split(";").forEach(function(x){var p=x.split("|"),li=D.createElement("li"),a=D.createElement("a"),s=D.createElement("strong");a.href=p[1];s.textContent=p[0];a.appendChild(s);li.className="sugg";li.appendChild(a);out.appendChild(li)})}
   hits.forEach(function(p){var li=D.createElement("li"),a=D.createElement("a"),s=D.createElement("strong"),sp=D.createElement("span");a.href=p.u;s.textContent=p.t;sp.textContent=p.d;a.appendChild(s);a.appendChild(sp);li.appendChild(a);out.appendChild(li)});
-  if(sf.dataset.dict&&/^(?:[A-Za-zÄÖÜäöüß\-]{2,30}|[\u0600-\u06FF]{2,30})(?: (?:[A-Za-zÄÖÜäöüß\-]{1,30}|[\u0600-\u06FF]{1,30})){0,2}$/.test(q.value.trim())){var dl=D.createElement("li"),da=D.createElement("a"),ds=D.createElement("strong");da.href=sf.dataset.dict+encodeURIComponent(q.value.trim());ds.textContent=sf.dataset.dtxt.replace("{q}",q.value.trim());da.appendChild(ds);dl.className="dict-hit";dl.appendChild(da);if(hits.length<=3)out.insertBefore(dl,out.firstChild);else out.appendChild(dl)}
+  if(sf.dataset.dict&&!(LANG==="fa"&&/[\u0600-\u06FF]/.test(q.value))&&/^(?:[A-Za-zÄÖÜäöüß\-]{2,30}|[\u0600-\u06FF]{2,30})(?: (?:[A-Za-zÄÖÜäöüß\-]{1,30}|[\u0600-\u06FF]{1,30})){0,2}$/.test(q.value.trim())){var dl=D.createElement("li"),da=D.createElement("a"),ds=D.createElement("strong");da.href=sf.dataset.dict+encodeURIComponent(q.value.trim());ds.textContent=sf.dataset.dtxt.replace("{q}",q.value.trim());da.appendChild(ds);dl.className="dict-hit";dl.appendChild(da);if(hits.length<=3)out.insertBefore(dl,out.firstChild);else out.appendChild(dl)}
  }
  fetch(sf.dataset.index).then(function(r){return r.json()}).then(function(j){idx=j;var m=location.search.match(/[?&]q=([^&]*)/);if(m){q.value=decodeURIComponent(m[1].replace(/\+/g," "))}run()}).catch(function(){});
  sf.addEventListener("submit",function(e){e.preventDefault();run();history.replaceState(null,"","?q="+encodeURIComponent(q.value))});

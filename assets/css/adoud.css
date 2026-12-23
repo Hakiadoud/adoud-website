@@ -1,5 +1,6 @@
 /* Adoud Education & Digital – Design System v1 (mobile first, LTR/RTL via logical properties) */
 @font-face{font-family:"Inter";src:url(../fonts/inter-la.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(../fonts/inter-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Plex Arabic";src:url(../fonts/plex-ar-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Arabic";src:url(../fonts/plex-ar-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
 @font-face{font-family:"Alexandria";src:url(../fonts/alexandria-ar.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -10,17 +11,17 @@
  --r-s:8px;--r:14px;--r-l:22px;--shadow:0 1px 2px rgba(7,59,64,.06),0 8px 24px rgba(7,59,64,.07);
  --wrap:1200px;--gap:clamp(16px,3vw,28px);--sec:clamp(48px,8vw,96px)
 }
-html:lang(ar){--font:"Plex Arabic","Inter",system-ui,sans-serif;--font-h:"Alexandria","Plex Arabic",system-ui,sans-serif}
+html:is(:lang(ar),:lang(fa)){--font:"Plex Arabic","Inter",system-ui,sans-serif;--font-h:"Alexandria","Plex Arabic",system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;font:400 1.0625rem/1.65 var(--font);color:var(--ink);background:var(--white);overflow-x:hidden}
-html:lang(ar) body{line-height:1.85}
+html:is(:lang(ar),:lang(fa)) body{line-height:1.85}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--petrol-700);text-underline-offset:.18em}
 a:hover{color:var(--petrol-900)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
 h1,h2,h3{font-family:var(--font-h);line-height:1.2;color:var(--petrol-900);margin:0 0 .5em;letter-spacing:-.01em}
-html:lang(ar) h1,html:lang(ar) h2,html:lang(ar) h3{letter-spacing:0;line-height:1.45}
+html:is(:lang(ar),:lang(fa)) h1,html:is(:lang(ar),:lang(fa)) h2,html:is(:lang(ar),:lang(fa)) h3{letter-spacing:0;line-height:1.45}
 h1{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:750}
 h2{font-size:clamp(1.55rem,3.4vw,2.35rem);font-weight:700}
 h3{font-size:1.15rem;font-weight:650}
@@ -89,7 +90,7 @@ html[dir=rtl] .flip{transform:scaleX(-1)}
 .hero .wrap{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
 @media (min-width:900px){.hero .wrap{grid-template-columns:1.05fr 1fr}}
 .kicker{display:inline-block;font:650 .8rem/1.3 "Inter",var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--petrol-600);margin-bottom:14px}
-html:lang(ar) .kicker{letter-spacing:0;text-transform:none;font-size:.92rem}
+html:is(:lang(ar),:lang(fa)) .kicker{letter-spacing:0;text-transform:none;font-size:.92rem}
 .lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--ink-2);max-width:60ch}
 .media{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--beige);aspect-ratio:3/2}
 .media img{width:100%;height:100%;object-fit:cover}
@@ -277,7 +278,7 @@ p,li{text-wrap:pretty}
 .acad .body{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:10px;flex:1}
 .acad .body .btns{margin-top:auto}
 .acad .brand{font:700 .78rem/1.2 "Inter",var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-700)}
-html:lang(ar) .acad .brand{letter-spacing:0;text-transform:none;font-size:.95rem}
+html:is(:lang(ar),:lang(fa)) .acad .brand{letter-spacing:0;text-transform:none;font-size:.95rem}
 .acad h3{font-size:clamp(1.3rem,2.2vw,1.6rem)}
 .acad-ki{background:var(--petrol-900);border-color:var(--petrol-900);color:#dce8e4}
 .acad-ki h3{color:#fff}.acad-ki .brand{color:var(--gold)}
@@ -369,3 +370,6 @@ ul.opts{list-style:none;padding:0}ul.opts li{margin:0}ul.opts .opt{width:100%}
 .quiz-facts{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}.quiz-facts li{background:var(--sage,#EEF3EF);border-radius:999px;padding:6px 14px;font-size:.95rem}
 .teach-note{color:var(--petrol,#0B4F53)}
 .live-note{margin:14px 0 0;padding:12px 16px;border-inline-start:4px solid var(--petrol,#0B4F53);background:rgba(11,79,83,.06);border-radius:8px}.live-note p{margin:6px 0 0}.live-short{color:var(--petrol,#0B4F53);font-weight:600}
+/* Persisch: verbundene Schrift ohne Sperrung und Großschreibung; Ukrainisch: lange Wörter umbrechen */
+html:lang(fa) .area .brand,html:lang(fa) .ftr h2{letter-spacing:0;text-transform:none}
+html:lang(uk) :is(h1,h2,h3,.btn,.brand,.kicker){overflow-wrap:break-word}

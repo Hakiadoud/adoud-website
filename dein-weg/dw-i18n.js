@@ -1,13 +1,13 @@
-/* Dein Weg nach Deutschland – interface languages (AR default, DE, EN).
+/* Dein Weg nach Deutschland – interface languages (AR default, DE, EN, TR, FR, KU, UK, FA).
    Translates the static interface text; German learning content and Arabic explanations stay unchanged.
    Shares the language choice with Adoud Education & Digital (localStorage key "adoud-lang").
    Learning progress (keys "dwnd-*") is never touched. */
 (function(){
 "use strict";
-var D=document,H=D.documentElement,KEY="adoud-lang",LANGS={ar:"العربية",de:"Deutsch",en:"English",tr:"Türkçe",fr:"Français",ku:"Kurdî (Kurmancî)"},ORDER=["de","ar","en","tr","fr","ku"];
+var D=document,H=D.documentElement,KEY="adoud-lang",LANGS={ar:"العربية",de:"Deutsch",en:"English",tr:"Türkçe",fr:"Français",ku:"Kurdî (Kurmancî)",uk:"Українська",fa:"فارسی"},ORDER=["de","ar","en","tr","fr","ku","uk","fa"],RTL=/^(ar|fa)$/;
 function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
-var m=location.search.match(/[?&]lang=(ar|de|en|tr|fr|ku)\b/);if(m)set(m[1]);
+var m=location.search.match(/[?&]lang=(ar|de|en|tr|fr|ku|uk|fa)\b/);if(m)set(m[1]);
 var lang=(m&&m[1])||get();if(!LANGS[lang])lang="ar";
 var UI={
  ar:{label:"اختر اللغة",parent:"علامة تابعة لـ Adoud Education & Digital",back:"الصفحة الرئيسية",note:""},
@@ -15,13 +15,15 @@ var UI={
  en:{label:"Choose language",parent:"A brand of Adoud Education & Digital",back:"Home",note:"Explanations and exercise instructions are currently mostly in Arabic."},
  tr:{label:"Dil seçin",parent:"Adoud Education & Digital markasıdır",back:"Ana sayfa",note:"Açıklamalar ve alıştırma yönergeleri şu anda çoğunlukla Arapçadır."},
  fr:{label:"Choisir la langue",parent:"Une marque d'Adoud Education & Digital",back:"Accueil",note:"Les explications et les consignes des exercices sont actuellement surtout en arabe."},
- ku:{label:"Zimên hilbijêre",parent:"Markeyeke Adoud Education & Digital",back:"Destpêk",note:"Ravekirin û rêwerzên xebatan niha bi piranî bi erebî ne."}
+ ku:{label:"Zimên hilbijêre",parent:"Markeyeke Adoud Education & Digital",back:"Destpêk",note:"Ravekirin û rêwerzên xebatan niha bi piranî bi erebî ne."},
+ uk:{label:"Виберіть мову",parent:"Бренд Adoud Education & Digital",back:"Головна",note:"Ця програма вивчення німецької мови розроблена спеціально для арабомовних учнів. Інтерфейс доступний українською мовою, однак навчальні матеріали та пояснення подано переважно німецькою й арабською мовами."},
+ fa:{label:"انتخاب زبان",parent:"برندی از Adoud Education & Digital",back:"صفحه اصلی",note:"این برنامه آموزش زبان آلمانی به‌طور ویژه برای زبان‌آموزان عرب‌زبان طراحی شده است. رابط کاربری به زبان فارسی در دسترس است، اما محتوای آموزشی و توضیحات عمدتاً به زبان‌های آلمانی و عربی ارائه می‌شوند."}
 };
 function switcher(){
  var nav=D.querySelector("nav .w")||D.querySelector("nav");if(!nav||D.getElementById("dw-lang"))return;
  var box=D.createElement("div");box.id="dw-lang";box.className="dw-lang";
  var b=D.createElement("button");b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","dw-lang-menu");
- b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span aria-hidden="true">'+'<b class="cur">'+lang.toUpperCase()+'</b>'+'</span>';b.setAttribute("aria-label","DE AR EN TR FR KU – "+UI[lang].label+" ("+LANGS[lang]+")");
+ b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span aria-hidden="true">'+'<b class="cur">'+lang.toUpperCase()+'</b>'+'</span>';b.setAttribute("aria-label","DE AR EN TR FR KU UK FA – "+UI[lang].label+" ("+LANGS[lang]+")");
  var ul=D.createElement("ul");ul.id="dw-lang-menu";ul.hidden=true;
  ORDER.forEach(function(l){var li=D.createElement("li"),a=D.createElement("a");a.href=location.pathname+"?lang="+l+location.hash;a.lang=l;a.hreflang=l;a.textContent=LANGS[l];if(l===lang)a.setAttribute("aria-current","true");a.addEventListener("click",function(){set(l)});li.appendChild(a);ul.appendChild(li)});
  b.addEventListener("click",function(e){e.stopPropagation();var o=ul.hidden;ul.hidden=!o;b.setAttribute("aria-expanded",String(o))});
@@ -38,12 +40,14 @@ var LEGAL={
  en:["Legal",["imprint","Legal notice (Impressum)"],["privacy","Privacy"],["terms","Terms"],["withdrawal","Right of withdrawal"],["cookies","Cookies and local storage"],["credits","Image credits"],["ai","AI notice"]],
  tr:["Yasal bilgiler",["imprint","Künye (Impressum)"],["privacy","Gizlilik"],["terms","Genel koşullar"],["withdrawal","Cayma hakkı"],["cookies","Çerezler ve yerel depolama"],["credits","Görsel kaynakları"],["ai","Yapay zekâ notu"]],
  fr:["Informations légales",["imprint","Mentions légales (Impressum)"],["privacy","Confidentialité"],["terms","CGV"],["withdrawal","Droit de rétractation"],["cookies","Cookies et stockage local"],["credits","Crédits images"],["ai","Note sur l'IA"]],
- ku:["Agahiyên hiqûqî",["imprint","Agahiyên weşanê (Impressum)"],["privacy","Parastina daneyan"],["terms","Şertên giştî"],["withdrawal","Mafê vegerê"],["cookies","Cookie û hilanîna herêmî"],["credits","Çavkaniyên wêneyan"],["ai","Têbiniya AI"]]
+ ku:["Agahiyên hiqûqî",["imprint","Agahiyên weşanê (Impressum)"],["privacy","Parastina daneyan"],["terms","Şertên giştî"],["withdrawal","Mafê vegerê"],["cookies","Cookie û hilanîna herêmî"],["credits","Çavkaniyên wêneyan"],["ai","Têbiniya AI"]],
+ uk:["Правова інформація",["imprint","Вихідні дані (Impressum)"],["privacy","Конфіденційність"],["terms","Загальні умови"],["withdrawal","Право на відмову"],["cookies","Cookie та локальне зберігання"],["credits","Джерела зображень"],["ai","Примітка щодо ШІ"]],
+ fa:["اطلاعات حقوقی",["imprint","مشخصات قانونی (Impressum)"],["privacy","حریم خصوصی"],["terms","شرایط عمومی"],["withdrawal","حق انصراف"],["cookies","کوکی و ذخیره محلی"],["credits","منابع تصویر"],["ai","توضیح هوش مصنوعی"]]
 };
 function legalLinks(){
  var f=D.querySelector("footer");if(!f||D.getElementById("dw-legal"))return;
  var L=LEGAL[lang]||LEGAL.de,base=(lang=="de"?"../":"../"+lang+"/");
- var n=D.createElement("nav");n.id="dw-legal";n.className="dw-legal";n.setAttribute("aria-label",L[0]);n.lang=lang;n.dir=(lang=="ar"?"rtl":"ltr");
+ var n=D.createElement("nav");n.id="dw-legal";n.className="dw-legal";n.setAttribute("aria-label",L[0]);n.lang=lang;n.dir=(RTL.test(lang)?"rtl":"ltr");
  var h=D.createElement("b");h.textContent=L[0];n.appendChild(h);
  L.slice(1).forEach(function(x){var a=D.createElement("a");a.href=base+"legal-"+x[0]+".html";a.textContent=x[1];n.appendChild(a)});
  f.appendChild(n);
@@ -62,18 +66,19 @@ function compile(){PAT=(window.DW_I18N_PAT||[]).map(function(p){var kinds=[];var
 function look(k){
  var v=DICT[k];if(v!=null)return v;
  var m=k.match(/^([\s·,،:.()←→✓★☆▶]*)(.*?)([\s·,،:.()←→✓★☆▶]*)$/);
- if(m&&m[2]!==k&&m[2]&&DICT[m[2]]!=null)return m[1]+DICT[m[2]]+m[3];
+ if(m&&m[2]!==k&&m[2]&&DICT[m[2]]!=null){var o0=m[1]+DICT[m[2]]+m[3];return RTL.test(lang)?o0:o0.replace(/،/g,",")};
  if(!PAT)compile();
  outer:for(var i=0;i<PAT.length;i++){var r=k.match(PAT[i][0]);if(!r)continue;var o=PAT[i][1],kinds=PAT[i][2];
   for(var j=1;j<r.length;j++){var kd=kinds[j-1],g=r[j],gt=DICT[g.trim()];
    if(kd[0]==="t"){if(gt==null)continue outer;g=gt}
+   else if(kd[0]==="r"&&gt!=null&&(lang==="uk"||lang==="fa"))g=gt;
    o=o.split("{"+kd[0]+kd[1]+"}").join(g)}
   return o}
  return null}
 function trText(n){
  var raw=n.nodeValue;if(!AR.test(raw))return;
  var k=raw.replace(/\s+/g," ").trim(),v=look(k);
- if(v!=null){var lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0];n.nodeValue=lead+v+tail}
+ if(v!=null){var lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0];if(!tail&&n.nextSibling&&n.nextSibling.nodeType===1&&(/[,;:،؛]$/.test(v)||/[\s،]و$/.test(raw)))tail=" ";if(/^\s*[,.;:،؛؟!](\s|$)/.test(v)){lead="";v=v.replace(/^\s+/,"")}n.nodeValue=lead+v+tail}
  else{var el=n.parentNode;if(el&&el.nodeType===1&&!el.hasAttribute("dir")&&el!==D.body)el.setAttribute("dir","auto")}
 }
 function walk(root){
@@ -85,7 +90,7 @@ function walk(root){
  list.forEach(function(x){if(x.nodeType===3){var p=x.parentNode;if(p&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName))trText(x)}else{["placeholder","aria-label","title","alt"].forEach(function(a){var v=x.getAttribute(a);if(v&&AR.test(v)){var t=look(v.replace(/\s+/g," ").trim());if(t!=null)x.setAttribute(a,t)}})}});
 }
 function apply(){
- H.lang=lang;H.dir="ltr";H.classList.add("dw-ltr");
+ H.lang=lang;H.dir=RTL.test(lang)?"rtl":"ltr";if(H.dir==="ltr")H.classList.add("dw-ltr");
  if(DICT[D.title.trim()])D.title=DICT[D.title.trim()];
  walk(D.body);
  if(UI[lang].note){var n=D.createElement("p");n.className="dw-i18n-note";n.textContent=UI[lang].note;var main=D.querySelector("main")||D.body;var first=main.querySelector("h1");(first&&first.parentNode||main).insertBefore(n,first?first.nextSibling:main.firstChild)}
