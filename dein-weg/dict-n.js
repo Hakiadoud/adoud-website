@@ -869,7 +869,7 @@ Wohnort;m;Wohnorte;مكان السكن
 Wohnung;f;Wohnungen;الشقة
 Wohnzimmer;n;Wohnzimmer;غرفة الجلوس
 Wolke;f;Wolken;الغيمة
-Wort;n;Wörter;الكلمة
+Wort;n;Wörter;الكلمة (Wörter: كلمات منفردة؛ Worte: كلام وأقوال)
 Wörterbuch;n;Wörterbücher;القاموس
 Wunde;f;Wunden;الجرح
 Wunsch;m;Wünsche;الأمنية، الرغبة

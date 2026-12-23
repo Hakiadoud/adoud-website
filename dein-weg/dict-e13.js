@@ -114,7 +114,7 @@ Lagerfeuer;n;Lagerfeuer;نار المخيم
 Degen;m;Degen;سيف المبارزة
 Punk;m;Punks;موسيقى البانك
 Gegengift;n;Gegengifte;ترياق
-Strauß;m;Sträuße;باقة؛ نعامة
+Strauß;m;Sträuße;باقة (زهور)؛ أما النعامة فجمعها Strauße
 Aspekt;m;Aspekte;جانب
 Rückzieher;m;Rückzieher;تراجع
 Piepton;m;Pieptöne;صوت صفير

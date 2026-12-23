@@ -76,7 +76,7 @@ Flamingo;m;Flamingos;نحام (فلامنغو)
 Eisberg;m;Eisberge;جبل جليدي
 Adverb;n;Adverbien;ظرف (في النحو);B1
 Quantität;f;Quantitäten;كمية
-Ton;m;Tone;طين، صلصال؛ نغمة، صوت
+Ton;m;Tone;طين، صلصال؛ أما بمعنى نغمة أو صوت فالجمع Töne
 Deklination;f;Deklinationen;تصريف الأسماء
 Alphabet;n;Alphabete;الأبجدية;A1
 Ideologie;f;Ideologien;أيديولوجيا، عقيدة فكرية
