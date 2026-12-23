@@ -34,9 +34,15 @@ var sf=D.getElementById("site-search");
 if(sf){var q=sf.querySelector("input"),out=D.getElementById("results"),cnt=D.getElementById("count"),idx=null;
  var norm=function(s){return String(s).toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0300-\u036f]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")};
  function run(){var t=norm(q.value.trim());out.innerHTML="";cnt.textContent="";if(!t||!idx)return;var terms=t.split(/\s+/);
-  var hits=idx.filter(function(p){var h=norm(p.t+" "+p.d+" "+p.k);return terms.every(function(w){return h.indexOf(w)>-1})});
+  var bare=function(w){return w.length>4?w.replace(/^ال/,""):w},has=function(h,w){w=bare(w);if(w.length>3)return h.indexOf(w)>-1;return new RegExp("(^|[^\\p{L}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}])","u").test(h)};
+  // Rangfolge (Audit 12/2026): exakter Titel/Bereichsname > Titel > Marken-/Schlagwort > Zwischenüberschrift > Beschreibung > Text; Startseite ohne Vorrang
+  var exact=function(x){return x.split(/\s*[·–|]\s*/).some(function(y){return bare(y)===bare(t)})},sc=function(p){var T=norm(p.t),W=norm(p.w||""),Hh=norm(p.h||""),Dd=norm(p.d),s=0;
+   if(exact(T)||exact(W))s+=200;else if(has(T,t))s+=80;else if(has(W,t))s+=60;
+   terms.forEach(function(w){s+=has(T,w)?12:has(W,w)?10:has(Hh,w)?6:has(Dd,w)?4:1});if(p.home)s-=30;return s};
+  var hits=idx.filter(function(p){var h=norm(p.t+" "+p.d+" "+p.k+" "+(p.w||"")+" "+(p.h||""));return terms.every(function(w){return has(h,w)})}).map(function(p,i){return [sc(p),i,p]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]}).map(function(x){return x[2]});
   cnt.textContent=hits.length?sf.dataset.count.replace("{n}",new Intl.NumberFormat(root.lang).format(hits.length)):sf.dataset.none;
   hits.slice(0,40).forEach(function(p){var li=D.createElement("li"),a=D.createElement("a"),s=D.createElement("strong"),sp=D.createElement("span");a.href=p.u;s.textContent=p.t;sp.textContent=p.d;a.appendChild(s);a.appendChild(sp);li.appendChild(a);out.appendChild(li)});
+  if(sf.dataset.dict&&/^(?:[A-Za-zÄÖÜäöüß\-]{2,30}|[\u0600-\u06FF]{2,30})(?: (?:[A-Za-zÄÖÜäöüß\-]{1,30}|[\u0600-\u06FF]{1,30})){0,2}$/.test(q.value.trim())){var dl=D.createElement("li"),da=D.createElement("a"),ds=D.createElement("strong");da.href=sf.dataset.dict+encodeURIComponent(q.value.trim());ds.textContent=sf.dataset.dtxt.replace("{q}",q.value.trim());da.appendChild(ds);dl.className="dict-hit";dl.appendChild(da);if(hits.length<=3)out.insertBefore(dl,out.firstChild);else out.appendChild(dl)}
  }
  fetch(sf.dataset.index).then(function(r){return r.json()}).then(function(j){idx=j;var m=location.search.match(/[?&]q=([^&]*)/);if(m){q.value=decodeURIComponent(m[1].replace(/\+/g," "))}run()}).catch(function(){});
  sf.addEventListener("submit",function(e){e.preventDefault();run();history.replaceState(null,"","?q="+encodeURIComponent(q.value))});

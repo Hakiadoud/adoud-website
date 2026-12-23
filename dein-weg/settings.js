@@ -12,7 +12,9 @@
    if(!(v>0&&v<1000))return;
    document.querySelectorAll('#pr .price').forEach(function(c){
     var h=c.querySelector('h3 .de');
-    if(h&&h.textContent.trim()===l){var n=c.querySelector('.n');if(n)n.textContent=v+' $'}
+    if(h&&h.textContent.trim()===l){var n=c.querySelector('.n');if(n)n.textContent=v+' $';
+     /* السعر الإجمالي: يظهر فقط إذا أدخلته الإدارة في لوحة التحكم (total_a1…)، ولا يُحسب تلقائياً */
+     var tv=Number(s['total_'+l.toLowerCase()]),tp=c.querySelector('.tot');if(tp&&tv>0&&tv<10000){tp.querySelector('b').textContent=tv;tp.hidden=false}}
    });
   });
   var box=document.getElementById('notice');

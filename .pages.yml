@@ -43,3 +43,23 @@ content:
         label: سعر C1 بالدولار شهرياً
         type: number
         required: true
+      - name: total_a1
+        label: السعر الإجمالي لمستوى A1 بالدولار (اختياري، يظهر فقط إن أُدخل)
+        type: number
+        required: false
+      - name: total_a2
+        label: السعر الإجمالي لمستوى A2 بالدولار (اختياري، يظهر فقط إن أُدخل)
+        type: number
+        required: false
+      - name: total_b1
+        label: السعر الإجمالي لمستوى B1 بالدولار (اختياري، يظهر فقط إن أُدخل)
+        type: number
+        required: false
+      - name: total_b2
+        label: السعر الإجمالي لمستوى B2 بالدولار (اختياري، يظهر فقط إن أُدخل)
+        type: number
+        required: false
+      - name: total_c1
+        label: السعر الإجمالي لمستوى C1 بالدولار (اختياري، يظهر فقط إن أُدخل)
+        type: number
+        required: false

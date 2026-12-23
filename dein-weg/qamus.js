@@ -42,7 +42,7 @@ ingest();
 /* ---- render ---- */
 const FIL=[['all','الكل'],['n','أسماء'],['v','أفعال'],['adj','صفات'],['adv','ظروف'],['präp','حروف جر'],['konj','روابط'],['phr','عبارات']];
 let q=store.get('dq',''),f=store.get('df','all'),L=store.get('dl','all'),lim=60,fav=store.get('dfav',[]);
-$('dm').innerHTML=`<div class="box" style="margin-bottom:16px"><label for="dq" class="prog">ابحث بالألمانية أو بالعربية</label><input id="dq" type="search" dir="auto" placeholder="مثل: طلب أو Antrag" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:20px;padding:14px;border:2px solid var(--edge);border-radius:12px;margin-top:6px"><p class="prog" style="margin:8px 0 0"><span id="dcount">${E.length}</span> كلمة وعبارة. يمكنك الكتابة دون ä ö ü ß، مثلاً «fuer» بدل «für».</p></div>
+$('dm').innerHTML=`<div class="box" style="margin-bottom:16px"><label for="dq" class="prog">ابحث بالألمانية أو بالعربية</label><input id="dq" type="search" dir="auto" placeholder="مثل: طلب أو Antrag" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:20px;padding:14px;border:2px solid var(--edge);border-radius:12px;margin-top:6px"><p class="prog" style="margin:8px 0 0"><span id="dcount">${E.length}</span> كلمة وعبارة. <span id="dload" role="status" aria-live="polite"></span> يمكنك الكتابة دون ä ö ü ß، مثلاً «fuer» بدل «für».</p></div>
 <div class="tabs" id="df">${FIL.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===f}">${l}</button>`).join('')}<button data-f="fav" aria-pressed="${f==='fav'}">★ محفوظة</button></div>
 <div class="tabs" id="dlv" aria-label="المستوى">${[["all","كل المستويات"],["A1","A1"],["A2","A2"],["B1","B1"],["B2","B2"],["C1","C1"]].map(([k,l])=>`<button data-l="${k}" aria-pressed="${k===L}">${l}</button>`).join('')}</div>
 <p class="prog" style="margin:-4px 0 12px">المستوى تقريبي: يبيّن متى يحتاج المتعلم الكلمة عادةً.</p>
@@ -63,7 +63,7 @@ const draw=()=>{
  let R=E.filter(e=>L==='all'||e.lv===L).filter(e=>f==='all'||(f==='fav'?fav.includes(e.w+'|'+e.t):f==='adj'?e.t.startsWith('adj'):f==='adv'?e.t==='adv'||e.t==='adj/adv':e.t===f));
  if(raw){R=R.map(e=>[rank(e,qq,qa,isAr),e]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].k.length-b[1].k.length).map(x=>x[1])}
  const n=R.length;
- $('dr').innerHTML=(n?`<p class="prog">${n} نتيجة</p>`:`<div class="box"><p>لم نجد هذه الكلمة في القاموس بعد.${raw?` جرّب كتابتها دون أداة التعريف، أو بصيغة المصدر للفعل.`:''}</p><p class="prog">القاموس يكبر باستمرار. إن كنت طالباً عندنا فاسأل الأستاذ حقي في المجموعة.</p></div>`)+R.slice(0,lim).map(card).join('')+(n>lim?`<button class="btn nx" id="dmore" style="width:100%">اعرض المزيد (${n-lim})</button>`:'');
+ $('dr').innerHTML=(n?`<p class="prog">${n} نتيجة</p>`:`<div class="box"><p>لم نجد هذه الكلمة في القاموس بعد.${raw?` جرّب كتابتها دون أداة التعريف، أو بصيغة المصدر للفعل.`:''}${raw&&window.DICT_LOADING&&window.DICT_LOADING()?` <b>ما زال القاموس يُحمَّل، فقد تظهر الكلمة بعد لحظات.</b>`:''}</p><p class="prog">القاموس يكبر باستمرار. إن كنت طالباً عندنا فاسأل الأستاذ حقي في المجموعة.</p></div>`)+R.slice(0,lim).map(card).join('')+(n>lim?`<button class="btn nx" id="dmore" style="width:100%">اعرض المزيد (${n-lim})</button>`:'');
 };
 let tmr;$('dq').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>{q=e.target.value;lim=60;store.set('dq',q);draw()},120)});
 $('dlv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;L=b.dataset.l;lim=60;store.set('dl',L);$('dlv').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
@@ -75,6 +75,15 @@ const h=decodeURIComponent(location.hash.slice(1));if(h){q=h;$('dq').value=h}
 draw();
 window.DICT_ALL=E;
 const MORE=window.DICT_MORE||[];
-const loadNext=i=>{if(i>=MORE.length){window.DICT_READY=true;return}const sc=document.createElement('script');sc.src=MORE[i];sc.onload=()=>{if(ingest()){const c=$('dcount');if(c)c.textContent=E.length;draw()}loadNext(i+1)};sc.onerror=()=>loadNext(i+1);document.body.appendChild(sc)};
-setTimeout(()=>loadNext(0),300);
+let FAIL=[];
+const dl=()=>$('dload');
+const showLoad=i=>{const d=dl();if(!d)return;if(i<MORE.length){d.textContent=`جارٍ تحميل بقية القاموس: ${i} من ${MORE.length}`;return}
+ if(FAIL.length){d.innerHTML='<span>تعذّر تحميل جزء من القاموس.</span> <button type="button" id="dretry" class="btn" style="min-height:36px;padding:4px 12px">أعد المحاولة</button>';$('dretry').onclick=()=>{const f=FAIL;FAIL=[];loadList(f,0)};return}
+ d.textContent='اكتمل تحميل القاموس.'};
+const loadList=(L2,i)=>{if(L2===MORE)showLoad(i);else if(dl())dl().textContent='جارٍ إعادة المحاولة…';if(i>=L2.length){window.DICT_READY=!FAIL.length;showLoad(MORE.length);draw();return}
+ const sc=document.createElement('script');sc.src=L2[i];
+ sc.onload=()=>{if(ingest()){const c=$('dcount');if(c)c.textContent=E.length;draw()}loadList(L2,i+1)};
+ sc.onerror=()=>{FAIL.push(L2[i]);sc.remove();loadList(L2,i+1)};document.body.appendChild(sc)};
+window.DICT_LOADING=()=>!window.DICT_READY&&!FAIL.length&&MORE.length>0;
+setTimeout(()=>loadList(MORE,0),300);
 }

@@ -134,7 +134,7 @@ function focusFirst(box){var h=box.querySelector("h2,h3");if(h){h.setAttribute("
   c.appendChild(pre);
   if(it.example){var ex=el("p",{"class":"small"});add(ex,el("b",null,L.example+": "),it.example);c.appendChild(ex)}
   var acts=el("div",{"class":"acts"}),cp=el("button",{type:"button","class":"btn btn-petrol"},L.copy);
-  cp.addEventListener("click",function(){var t=pre.textContent;var done=function(){cp.textContent=L.copied;setTimeout(function(){cp.textContent=L.copy},1800)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){});else{var r=D.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r)}});
+  cp.addEventListener("click",function(){var t=pre.textContent;var done=function(){cp.textContent=L.copied;setTimeout(function(){cp.textContent=L.copy},1800)};var sel=function(){var r=D.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,sel);else sel()});
   var on=F.indexOf(it.id)>-1,fv=el("button",{type:"button","class":"btn btn-ghost","aria-pressed":String(on)},on?"★ "+L.fav_remove:"☆ "+L.fav_add);
   fv.addEventListener("click",function(){var k=F.indexOf(it.id);if(k>-1)F.splice(k,1);else F.push(it.id);store("adoud-pfav",F);var o=F.indexOf(it.id)>-1;fv.setAttribute("aria-pressed",String(o));fv.textContent=o?"★ "+L.fav_remove:"☆ "+L.fav_add;if(fav.checked)run()});
   add(acts,cp,fv);c.appendChild(acts);return c}

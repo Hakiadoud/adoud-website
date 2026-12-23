@@ -368,3 +368,4 @@ label.btn{cursor:pointer}
 ul.opts{list-style:none;padding:0}ul.opts li{margin:0}ul.opts .opt{width:100%}
 .quiz-facts{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}.quiz-facts li{background:var(--sage,#EEF3EF);border-radius:999px;padding:6px 14px;font-size:.95rem}
 .teach-note{color:var(--petrol,#0B4F53)}
+.live-note{margin:14px 0 0;padding:12px 16px;border-inline-start:4px solid var(--petrol,#0B4F53);background:rgba(11,79,83,.06);border-radius:8px}.live-note p{margin:6px 0 0}.live-short{color:var(--petrol,#0B4F53);font-weight:600}

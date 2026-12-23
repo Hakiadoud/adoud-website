@@ -91,7 +91,7 @@ function apply(){
  if(UI[lang].note){var n=D.createElement("p");n.className="dw-i18n-note";n.textContent=UI[lang].note;var main=D.querySelector("main")||D.body;var first=main.querySelector("h1");(first&&first.parentNode||main).insertBefore(n,first?first.nextSibling:main.firstChild)}
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){walk(x)});if(m.type==="characterData")trText(m.target)})}).observe(D.body,{childList:true,subtree:true});
 }
-function done(){H.classList.remove("dw-i18n-wait")}
+function done(){try{D.querySelectorAll(".de:not([lang])").forEach(function(e){e.lang="de"})}catch(e){}H.classList.remove("dw-i18n-wait")}
 function init(){
  topLink();switcher();legalLinks();parentLink();
  if(lang==="ar"){done();return}
