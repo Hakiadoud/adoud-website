@@ -18,7 +18,7 @@ Nostalgie;f;Nostalgien;حنين إلى الماضي
 Rugby;n;;رغبي
 Bürgerwehr;f;Bürgerwehren;حرس أهلي
 Gefängnisstrafe;f;Gefängnisstrafen;عقوبة السجن
-Meisterstück;n;Meisterstücke;تحفة؛ قطعة الماجستير الحرفية
+Meisterstück;n;Meisterstücke;تحفة؛ العمل الذي يُقدَّم في امتحان المعلّم الحِرفي (Meister)
 Polster;n;Polster;وسادة، حشوة
 Militärdienst;m;Militärdienste;الخدمة العسكرية;B1
 Nichtraucher;m;Nichtraucher;غير مدخّن;A2
@@ -29,7 +29,7 @@ Gefährt;n;Gefährte;مركبة
 Beatmungsgerät;n;Beatmungsgeräte;جهاز تنفس اصطناعي
 Allgemeinheit;f;Allgemeinheiten;العموم
 Blickfeld;n;Blickfelder;مجال الرؤية
-Fink;m;Finken;عصفور الدوري (الشرشور)
+Fink;m;Finken;الشرشور (طائر من فصيلة العصفوريات؛ أما عصفور الدوري فهو der Spatz)
 Hotline;f;Hotlines;خط ساخن
 Zugführer;m;Zugführer;قائد القطار
 Optimist;m;Optimisten;متفائل
@@ -90,7 +90,7 @@ Geheimpolizei;f;Geheimpolizeien;الشرطة السرية
 Gaskammer;f;Gaskammern;غرفة غاز
 Gutachter;m;Gutachter;خبير مقيّم
 Einigkeit;f;;وحدة، اتفاق
-Boxershorts;f;Boxershorts;سروال قصير داخلي
+Boxershorts;pl;;سروال قصير داخلي
 Retterin;f;Retterinnen;منقذة
 Flosse;f;Flossen;زعنفة
 Schlitzohr;n;Schlitzohren;ماكر
@@ -1014,7 +1014,7 @@ Maiskolben;m;Maiskolben;كوز ذرة
 Freiheitskämpfer;m;Freiheitskämpfer;مناضل من أجل الحرية
 Geflügel;n;Geflügel;دواجن;B1
 Suchmeldung;f;Suchmeldungen;إعلان بحث
-Toilettenspülung;f;Toilettenspülungen;طرّاد المرحاض
+Toilettenspülung;f;Toilettenspülungen;سيفون المرحاض (شطف الماء)
 Requisite;f;Requisiten;أداة مسرحية
 Familienbesitz;m;Familienbesitze;ملك العائلة
 Labrador;m;Labradore;كلب لابرادور

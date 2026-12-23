@@ -19,7 +19,7 @@ Wilderer;m;Wilderer;صيّاد غير شرعي
 Mappe;f;Mappen;ملف، حافظة أوراق;B1
 Redner;m;Redner;خطيب، متحدث
 Wortwahl;f;;اختيار الكلمات
-Pointe;f;Pointen;مغزى النكتة
+Pointe;f;Pointen;قفلة النكتة (العبارة المضحكة في آخرها)
 Knappe;m;Knappen;خادم الفارس
 Lieblingsfarbe;f;Lieblingsfarben;اللون المفضل;A1
 Arrangement;n;Arrangements;ترتيب، تنسيق
@@ -332,7 +332,7 @@ Missgeschick;n;Missgeschicke;سوء حظ، حادث صغير
 Irrenanstalt;f;Irrenanstalten;مستشفى المجانين
 Goldmine;f;Goldminen;منجم ذهب
 Arthritis;f;Arthritiden;التهاب المفاصل
-Mandarin;m;Mandarine;اللغة الصينية الفصحى؛ يوسفي
+Mandarin;m;Mandarine;موظف رفيع في الصين الإمبراطورية (أما اللغة فهي das Mandarin، واليوسفي die Mandarine)
 Trinkwasser;n;Trinkwasser;مياه الشرب;B1
 Absage;f;Absagen;رفض، إلغاء;B1
 Mundgeruch;m;Mundgerüche;رائحة الفم الكريهة
@@ -503,7 +503,7 @@ Regent;m;Regenten;حاكم
 Matsch;m;;وحل
 Hybrid;n;Hybride;هجين
 Format;n;Formate;صيغة، حجم
-Lebzeiten;m;Lebzeiten;مدة الحياة (zu Lebzeiten)
+Lebzeiten;pl;;مدة الحياة (zu Lebzeiten: في أثناء الحياة)
 Frust;m;;إحباط (عامية)
 Entertainment;n;Entertainments;ترفيه
 Delegation;f;Delegationen;وفد
@@ -606,7 +606,7 @@ Sättigung;f;Sättigungen;شبع، تشبّع
 Verstärker;m;Verstärker;مكبّر صوت
 Aufsichtsrat;m;Aufsichtsräte;مجلس الرقابة
 Salzwasser;n;Salzwasser;ماء مالح
-Trikot;m;Trikots;قميص رياضي
+Trikot;n;Trikots;قميص رياضي
 Triebwerk;n;Triebwerke;محرّك (طائرة)
 Sold;m;Solde;راتب الجندي
 Faulpelz;m;Faulpelze;كسول
@@ -943,7 +943,7 @@ Weltrekord;m;Weltrekorde;رقم قياسي عالمي
 Norweger;m;Norweger;نرويجي
 Polier;m;Poliere;رئيس عمال بناء
 Polizeiauto;n;Polizeiautos;سيارة شرطة;A2
-Meeresfrüchte;f;Meeresfrüchte;ثمار البحر;B1
+Meeresfrüchte;pl;;ثمار البحر;B1
 Schauer;m;Schauer;زخّة مطر؛ قشعريرة
 Jetlag;m;Jetlags;اضطراب الرحلات الطويلة
 Verwüstung;f;Verwüstungen;خراب

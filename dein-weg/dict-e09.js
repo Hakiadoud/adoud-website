@@ -128,7 +128,7 @@ Glatze;f;Glatzen;صلع
 Schnurrbart;m;Schnurrbärte;شارب
 Zopf;m;Zöpfe;ضفيرة
 Locke;f;Locken;خصلة مجعدة
-Pony;m;Ponys;غرّة الشعر
+Pony;m;Ponys;غرّة الشعر؛ أما das Pony فهو المهر القزم
 Anlagenmechaniker;m;Anlagenmechaniker;ميكانيكي منشآت;B2
 Augenoptiker;m;Augenoptiker;فني نظارات
 Bankkaufmann;m;Bankkaufleute;موظف بنك

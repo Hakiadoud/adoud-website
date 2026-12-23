@@ -153,7 +153,7 @@ Sekretariat;n;Sekretariate;سكرتارية
 Smaragd;m;Smaragde;زمرّد
 Feldherr;m;Feldherren;قائد عسكري
 Dominanz;f;Dominanzen;هيمنة
-Pfeifton;n;Pfeiftöne;صوت صفير
+Pfeifton;m;Pfeiftöne;صوت صفير
 Sklavenhändler;m;Sklavenhändler;تاجر عبيد
 Haarausfall;m;Haarausfälle;تساقط الشعر
 Paradoxon;n;Paradoxa;مفارقة
@@ -543,7 +543,7 @@ Receiver;m;Receiver;جهاز استقبال
 Magenverstimmung;f;Magenverstimmungen;اضطراب المعدة
 Suggestion;f;Suggestionen;إيحاء
 Herzenswunsch;m;Herzenswünsche;أمنية من القلب
-Latex;n;Latizes;لاتكس
+Latex;m;Latizes;لاتكس
 Gleiter;m;Gleiter;طائرة شراعية
 Abbau;m;Abbaue;تفكيك؛ تقليص
 Anstandsdame;f;Anstandsdamen;مرافقة (حارسة الآداب)

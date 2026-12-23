@@ -19,10 +19,10 @@ Sonde;f;Sonden;المسبار، الأنبوب
 Spritzenpumpe;f;Spritzenpumpen;مضخة الحقن
 Tablettenbox;f;Tablettenboxen;علبة توزيع الحبوب
 Medikamentenplan;m;Medikamentenpläne;جدول الأدوية
-Wechselwirkung;f;Wechselwirkungen;التفاعل الدوائي
+Wechselwirkung;f;Wechselwirkungen;تفاعل متبادل؛ وفي الطب: تداخل دوائي
 Unverträglichkeit;f;Unverträglichkeiten;عدم التحمّل
 Dekubitus;m;;قرحة الفراش
-Mobilisation;f;;تحريك المريض
+Mobilisation;f;;تعبئة، حشد؛ وفي التمريض: تحريك المريض
 Sturzgefahr;f;;خطر السقوط
 Inkontinenz;f;;سلس البول
 Ausscheidung;f;Ausscheidungen;الإخراج
@@ -136,7 +136,7 @@ Zerrung;f;Zerrungen;الشدّ العضلي
 Verbrennung;f;Verbrennungen;الحرق
 Erfrierung;f;Erfrierungen;قضمة الصقيع
 Sonnenstich;m;;ضربة الشمس
-Kreislaufkollaps;m;;الانهيار الدوري
+Kreislaufkollaps;m;;انهيار الدورة الدموية (هبوط مفاجئ وإغماء)
 Burnout;n;;الاحتراق النفسي
 Posttraumatische Belastungsstörung;f;;اضطراب ما بعد الصدمة
 Essstörung;f;Essstörungen;اضطراب الأكل

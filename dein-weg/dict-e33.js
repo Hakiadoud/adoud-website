@@ -132,7 +132,7 @@ Kaffeefilter;m;Kaffeefilter;فلتر القهوة
 Filterkaffee;m;Filterkaffees;قهوة مفلترة
 Briefmarkenalbum;n;Briefmarkenalben;ألبوم طوابع
 Staatsangehörige;f;;مواطنة (حاملة الجنسية)
-Familienangehörige;f;;فرد من العائلة;B1
+Familienangehörige;m/f;Familienangehörigen;فرد من العائلة;B1
 Durchgangsstraße;f;Durchgangsstraßen;طريق عبور
 Durchgangslager;n;Durchgangslager;مخيم عبور
 Terrormiliz;f;Terrormilizen;ميليشيا إرهابية

@@ -174,7 +174,7 @@ Radieschen;n;Radieschen;الفجل الأحمر
 Rote Bete;f;;الشمندر
 Sellerie;m;;الكرفس
 Kraut;n;Kräuter;العشبة؛ الأعشاب
-Kümmel;m;;الكمّون (الكراوية)
+Kümmel;m;;الكراوية (أما الكمّون فهو Kreuzkümmel)
 Kreuzkümmel;m;;الكمّون
 Ingwer;m;;الزنجبيل
 Kurkuma;f;;الكركم
@@ -458,7 +458,7 @@ Stamm;m;Stämme;الجذع؛ القبيلة
 Samen;m;Samen;البذرة
 Blüte;f;Blüten;الزهرة المتفتحة
 Rose;f;Rosen;الوردة
-Tulpe;f;Tulpen;الخزامى
+Tulpe;f;Tulpen;زهرة التوليب (الخزامى)
 Sonnenblume;f;Sonnenblumen;دوار الشمس
 Kaktus;m;Kakteen;الصبار
 Palme;f;Palmen;النخلة
@@ -534,7 +534,7 @@ Wachmann;m;Wachmänner;الحارس
 Sicherheitsmitarbeiter;m;Sicherheitsmitarbeiter;موظف الأمن
 Feuerwehrmann;m;Feuerwehrmänner;رجل الإطفاء
 Polizistin;f;Polizistinnen;الشرطية;A2
-Beamter;m;Beamte;الموظف الحكومي
+Beamter;m;Beamte;الموظف الحكومي (der Beamte / ein Beamter)
 Beamtin;f;Beamtinnen;الموظفة الحكومية
 Arbeiter;m;Arbeiter;العامل;A2
 Arbeiterin;f;Arbeiterinnen;العاملة;A2
@@ -674,7 +674,7 @@ Hallenbad;n;Hallenbäder;المسبح المغلق
 Freibad;n;Freibäder;المسبح المكشوف
 Einkaufsstraße;f;Einkaufsstraßen;شارع التسوق
 Drogerie;f;Drogerien;متجر مواد التجميل والنظافة;A2
-Optiker;m;Optiker;محل النظارات
+Optiker;m;Optiker;أخصائي النظارات (beim Optiker: عند محل النظارات)
 Reinigungsfirma;f;Reinigungsfirmen;شركة التنظيف
 Waschsalon;m;Waschsalons;مغسلة الملابس العامة
 Copyshop;m;Copyshops;محل التصوير والطباعة

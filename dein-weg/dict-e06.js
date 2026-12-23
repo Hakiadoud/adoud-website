@@ -30,7 +30,7 @@ Schutzbrille;f;Schutzbrillen;نظارة واقية
 Arbeitshandschuh;m;Arbeitshandschuhe;قفاز عمل
 Sicherheitsschuh;m;Sicherheitsschuhe;حذاء سلامة
 Gesellenbrief;m;Gesellenbriefe;شهادة إتمام التدريب المهني;B2
-Meisterbrief;m;Meisterbriefe;شهادة الماستر الحِرفية;B2
+Meisterbrief;m;Meisterbriefe;شهادة المعلّم الحِرفي (Meister)، وليست شهادة ماستر جامعية;B2
 Berichtsheft;n;Berichtshefte;دفتر تقارير التدريب;B2
 Abschlussprüfung;f;Abschlussprüfungen;الامتحان النهائي
 Winterreifen;m;Winterreifen;إطار شتوي

@@ -123,7 +123,7 @@ Wiedervereinigung;f;;إعادة توحيد ألمانيا
 Besatzung;f;Besatzungen;احتلال
 Kolonialismus;m;;الاستعمار
 Osmanisches Reich;n;;الدولة العثمانية
-Mandatszeit;f;;فترة الانتداب
+Mandatszeit;f;;فترة الولاية النيابية
 Zeitzeuge;m;Zeitzeugen;شاهد عصر
 Gedenkstätte;f;Gedenkstätten;موقع تذكاري
 Ausgrabung;f;Ausgrabungen;تنقيب أثري
@@ -144,7 +144,7 @@ Leinwand;f;Leinwände;قماش الرسم؛ شاشة عرض
 Porträt;n;Porträts;صورة شخصية
 Landschaftsmalerei;f;;رسم المناظر الطبيعية
 Stillleben;n;Stillleben;طبيعة صامتة
-Kalligrafie;f;;خط عربي، فن الخط
+Kalligrafie;f;;فن الخط (ومنه الخط العربي)
 Mosaik;n;Mosaike;فسيفساء
 Keramik;f;Keramiken;خزف
 Töpferei;f;Töpfereien;فخار، ورشة فخار

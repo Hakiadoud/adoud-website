@@ -124,7 +124,7 @@ Entsorgung;f;Entsorgungen;التخلص من النفايات
 Schlummertrunk;m;Schlummertrünke;مشروب قبل النوم
 Schwärmerei;f;Schwärmereien;هيام
 Bogenschütze;m;Bogenschützen;رامي سهام
-Kronzeuge;m;Kronzeugen;شاهد رئيسي
+Kronzeuge;m;Kronzeugen;شاهد الملك (متهم يشهد ضد شركائه مقابل تخفيف عقوبته)
 Wahrzeichen;n;Wahrzeichen;معلم مميز;B1
 Polizeigewahrsam;m;;حجز الشرطة
 Entbindungsstation;f;Entbindungsstationen;قسم الولادة
@@ -289,7 +289,7 @@ Schrägstrich;m;Schrägstriche;خط مائل
 Ritus;m;Riten;طقس
 Klavierspieler;m;Klavierspieler;عازف بيانو
 Lebensaufgabe;f;Lebensaufgaben;رسالة الحياة
-Sänfte;f;Sänften;هودج
+Sänfte;f;Sänften;محفّة (كرسي يُحمل على الأكتاف)
 Analogie;f;Analogien;قياس، تشابه
 Legierung;f;Legierungen;سبيكة
 Zivilistin;f;Zivilistinnen;مدنية

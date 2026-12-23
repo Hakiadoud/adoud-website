@@ -206,7 +206,7 @@ Küstenstreifen;m;Küstenstreifen;شريط ساحلي
 Grenzstreifen;m;Grenzstreifen;شريط حدودي
 Gehaltsstreifen;m;Gehaltsstreifen;قسيمة الراتب
 Zettelkasten;m;Zettelkästen;صندوق البطاقات
-Radkasten;m;Radkästen;غطاء العجلة
+Radkasten;m;Radkästen;تجويف العجلة (قوس الرفرف فوق العجلة)
 Holzkasten;m;Holzkästen;صندوق خشبي
 Hauswirt;m;Hauswirte;صاحب البيت (المؤجّر)
 Brustkasten;m;Brustkästen;القفص الصدري

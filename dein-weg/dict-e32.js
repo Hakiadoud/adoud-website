@@ -14,7 +14,7 @@ Gottesdienstbesuch;m;Gottesdienstbesuche;حضور القداس
 Betonwand;f;Betonwände;جدار خرساني
 Betonplatte;f;Betonplatten;لوح خرساني
 Betongebäude;n;Betongebäude;مبنى خرساني
-Betondecke;m;Betondecken;سقف خرساني
+Betondecke;f;Betondecken;سقف خرساني
 Schenkelhals;m;Schenkelhälse;عنق الفخذ
 Hähnchenschenkel;m;Hähnchenschenkel;فخذ دجاج
 Platzreservierung;f;Platzreservierungen;حجز مقعد

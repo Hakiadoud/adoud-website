@@ -16,7 +16,7 @@ Geographie;f;Geographien;جغرافيا
 Geologie;f;;علم الأرض (جيولوجيا)
 Lexikon;n;Lexika;موسوعة، معجم
 Biochemie;f;;كيمياء حيوية;C1
-Milbe;f;Milben;سوسة، عثّة
+Milbe;f;Milben;عُثّ (حَلَم دقيق، مثل عثّ الغبار)
 Zitronensäure;f;;حمض الليمون
 Achat;m;Achate;عقيق
 Algebra;f;Algebren;جبر
@@ -132,7 +132,7 @@ Hafer;m;Hafer;شوفان
 Gänsehaut;f;;قشعريرة
 Alge;f;Algen;طحلب بحري
 Regenwurm;m;Regenwürmer;دودة الأرض
-Sense;f;Sensen;منجل
+Sense;f;Sensen;منجل كبير بمقبض طويل (حاصدة يدوية)
 Referendum;n;Referenden;استفتاء
 Tabak;m;Tabake;تبغ
 Huf;m;Hufe;حافر

@@ -723,7 +723,7 @@ Sieg;m;Siege;الفوز
 Niederlage;f;Niederlagen;الهزيمة
 Unentschieden;n;;التعادل
 Punktestand;m;;النتيجة (النقاط)
-Spielstand;m;;نتيجة المباراة
+Spielstand;m;Spielstände;نتيجة المباراة
 Halbzeit;f;Halbzeiten;الشوط
 Elfmeter;m;Elfmeter;ضربة الجزاء
 Torwart;m;Torwarte;حارس المرمى

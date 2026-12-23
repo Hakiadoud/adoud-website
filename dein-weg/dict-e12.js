@@ -110,7 +110,7 @@ vietnamesisch;adj;;فيتنامي;B1
 rosa;adj;;زهري، وردي;A1
 `});
 window.DADD=window.DADD||[];window.DADD.push({t:"n",lv:"B2",d:`
-Gedanken;m;Gedanken;فكرة، خاطرة;B1
+Gedanken;m;Gedanken;فكرة، خاطرة (الصيغة المعتادة للمفرد: der Gedanke);B1
 Drink;m;Drinks;مشروب (كحولي غالباً)
 Maul;n;Mäuler;فم الحيوان، خطم
 Hintern;m;Hintern;مؤخرة (عامية)
@@ -145,7 +145,7 @@ Football;m;Footballs;كرة القدم الأمريكية
 Whisky;m;Whiskys;ويسكي
 Heroin;n;;هيروين
 Single;m;Singles;أعزب (der)؛ أما الأغنية المنفردة فهي die Single;B1
-Socken;m;Socken;جوارب (جمع نادر)
+Socken;m;Socken;جورب (صيغة مفرد في جنوب ألمانيا والنمسا؛ والمعتاد die Socke، وجمعهما Socken)
 Drama;n;Dramen;دراما;B1
 Gangster;m;Gangster;رجل عصابة
 Cowboy;m;Cowboys;راعي بقر
@@ -487,7 +487,7 @@ Prophet;m;Propheten;نبي
 Handwerk;n;Handwerke;حرفة;B1
 Truhe;f;Truhen;صندوق خشبي
 Blondine;f;Blondinen;شقراء
-Jura;m;;علم الحقوق;B1
+Jura;m;;علم الحقوق (يُستعمل بلا أداة: Jura studieren)؛ أما der Jura فهو سلسلة جبلية;B1
 Perle;f;Perlen;لؤلؤة
 Polizeichef;m;Polizeichefs;رئيس الشرطة
 Heuchler;m;Heuchler;منافق

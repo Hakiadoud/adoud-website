@@ -68,7 +68,7 @@ Wadenkrampf;m;Wadenkrämpfe;تشنّج عضلة الساق
 Schulturnhalle;f;Schulturnhallen;صالة رياضة المدرسة
 Bauchkrampf;m;Bauchkrämpfe;تشنج في البطن
 Weinessig;m;;خل النبيذ
-Tätigkeitsfeld;m;Tätigkeitsfelder;مجال النشاط
+Tätigkeitsfeld;n;Tätigkeitsfelder;مجال النشاط
 Lehrtätigkeit;f;Lehrtätigkeiten;نشاط تدريسي
 Kunstdünger;m;Kunstdünger;سماد كيميائي
 Hausbesitzerin;f;Hausbesitzerinnen;صاحبة البيت

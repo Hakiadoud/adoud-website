@@ -407,7 +407,7 @@ Tastatur;f;Tastaturen;لوحة المفاتيح
 Drucker;m;Drucker;الطابعة
 Datei;f;Dateien;الملف (حاسوب)
 Ordner;m;Ordner;المجلد، الملف
-Nachrichtendienst;m;;خدمة الرسائل
+Nachrichtendienst;m;;جهاز الاستخبارات؛ وكالة أو خدمة إخبارية
 Datenschutz;m;;حماية البيانات
 Benutzerkonto;n;Benutzerkonten;حساب المستخدم
 Ladegerät;n;Ladegeräte;الشاحن

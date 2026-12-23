@@ -280,7 +280,7 @@ Zeitungsbericht;m;Zeitungsberichte;تقرير صحفي
 Elterngespräch;n;Elterngespräche;لقاء أولياء الأمور
 Taxistand;m;Taxistände;موقف تكسي
 Seereise;f;Seereisen;رحلة بحرية
-Seeblick;m;Seeblicke;إطلالة على البحر
+Seeblick;m;Seeblicke;إطلالة على البحيرة أو البحر
 Windpark;m;Windparks;مزرعة رياح
 Rückenwind;m;;ريح مواتية؛ دعم
 Seitenwind;m;Seitenwinde;ريح جانبية

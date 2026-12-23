@@ -207,7 +207,7 @@ Brocken;m;Brocken;قطعة كبيرة
 Großmaul;n;Großmäuler;متبجّح
 Beleuchtung;f;Beleuchtungen;إضاءة
 Salami;f;Salami;سلامي;A2
-Mitgift;f;Mitgiften;مهر العروس (جهاز)
+Mitgift;f;Mitgiften;البائنة (ما تحمله العروس من مال أو جهاز من أهلها)
 Aktentasche;f;Aktentaschen;حقيبة أوراق
 Tresorraum;m;Tresorräume;غرفة الخزائن
 Ventil;n;Ventile;صمام
@@ -250,7 +250,7 @@ Signatur;f;Signaturen;توقيع
 Hinterzimmer;n;Hinterzimmer;غرفة خلفية
 Skala;f;Skalen;مقياس
 Röhre;f;Röhren;أنبوب
-Totschlag;m;;قتل غير عمد
+Totschlag;m;;القتل العمد من غير ظروف Mord المشدّدة (أما القتل غير العمد فهو fahrlässige Tötung)
 Aufschub;m;Aufschübe;تأجيل
 Anhalter;m;Anhalter;مسافر بالأوتوستوب
 Zuhörer;m;Zuhörer;مستمع

@@ -57,7 +57,7 @@ Nilpferd;n;Nilpferde;فرس النهر
 Nashorn;n;Nashörner;وحيد القرن
 Muschel;f;Muscheln;صدفة، محار
 Qualle;f;Quallen;قنديل البحر
-Tintenfisch;m;Tintenfische;أخطبوط، حبّار
+Tintenfisch;m;Tintenfische;حبّار (ويُطلق عامّةً على الأخطبوط أيضاً)
 Forelle;f;Forellen;سمك السلمون المرقط
 Heuschrecke;f;Heuschrecken;جرادة
 Skorpion;m;Skorpione;عقرب

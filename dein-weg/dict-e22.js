@@ -185,7 +185,7 @@ Liebschaft;f;Liebschaften;علاقة غرامية
 Samenspender;m;Samenspender;متبرع بالحيوانات المنوية
 Revers;n;Revers;طية السترة
 Bagatelle;f;Bagatellen;أمر تافه
-Heizer;m;Heizer;موقد (عامل)
+Heizer;m;Heizer;وقّاد (عامل يشعل نار الفرن أو المرجل)
 Meridian;m;Meridiane;خط الطول
 Backgammon;n;;طاولة الزهر
 Glashaus;n;Glashäuser;بيت زجاجي
@@ -415,7 +415,7 @@ Einnahmequelle;f;Einnahmequellen;مصدر دخل
 Gehirnblutung;f;Gehirnblutungen;نزيف في الدماغ
 Aktienkurs;m;Aktienkurse;سعر السهم
 Schlachtruf;m;Schlachtrufe;صرخة حرب
-Rinnstein;m;Rinnsteine;مزراب الرصيف
+Rinnstein;m;Rinnsteine;مجرى الماء بجانب الرصيف
 Zentrifuge;f;Zentrifugen;جهاز طرد مركزي
 Klientel;f;Klientelen;زبائن
 Beschlagnahmung;f;Beschlagnahmungen;مصادرة
