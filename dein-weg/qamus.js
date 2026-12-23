@@ -76,13 +76,16 @@ const draw=()=>{
  const ld=window.DICT_LOADING?window.DICT_LOADING():((window.DICT_MORE||[]).length>0&&!window.DICT_READY);$('dr').setAttribute('aria-busy',ld?'true':'false');
  $('dr').innerHTML=(n?`<p class="prog">${n} نتيجة</p>`:(raw&&ld?`<div class="box"><p>ما زال القاموس يُحمَّل، وستظهر النتائج هنا تلقائياً عند وصولها.</p></div>`:`<div class="box"><p>لم نجد هذه الكلمة في القاموس بعد.${raw?` جرّب كتابتها دون أداة التعريف، أو بصيغة المصدر للفعل.`:''}${raw&&window.DICT_LOADING&&window.DICT_LOADING()?` <b>ما زال القاموس يُحمَّل، فقد تظهر الكلمة بعد لحظات.</b>`:''}</p><p class="prog">القاموس يكبر باستمرار. إن كنت طالباً عندنا فاسأل الأستاذ حقي في المجموعة.</p></div>`))+R.slice(0,lim).map(card).join('')+(n>lim?`<button class="btn nx" id="dmore" style="width:100%">اعرض المزيد (${n-lim})</button>`:'');
 };
-let tmr;$('dq').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>{q=e.target.value;lim=60;store.set('dq',q);draw()},120)});
+let tmr;$('dq').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>{q=e.target.value;lim=60;store.set('dq',q);keepQ();draw()},120)});
 $('dlv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;L=b.dataset.l;lim=60;store.set('dl',L);$('dlv').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
 $('df').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;lim=60;store.set('df',f);$('df').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
 $('dr').onclick=e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}
  const v=e.target.closest('[data-fav]');if(v){const k=v.dataset.fav;fav=fav.includes(k)?fav.filter(x=>x!==k):fav.concat(k);store.set('dfav',fav);draw();return}
  if(e.target.id==='dmore'){lim+=60;draw()}};
 const h=decodeURIComponent(location.hash.slice(1));if(h){q=h;$('dq').value=h}
+/* كلمة البحث تبقى في الرابط، فلا تضيع عند تبديل اللغة ولا يغيّرها تبويب آخر */
+function keepQ(){const w=q.trim();history.replaceState(history.state,'',location.pathname+location.search+(w?'#'+encodeURIComponent(w):''))}
+keepQ();
 draw();
 window.DICT_ALL=E;
 const MORE=window.DICT_MORE||[];
