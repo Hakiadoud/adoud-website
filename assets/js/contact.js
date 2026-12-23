@@ -8,7 +8,7 @@ var FIELDS={
  service:{type:"select",label:L.f_service,req:true},
  level:{type:"select",label:L.f_level,req:true,options:["A0","A1","A2","B1","B2","C1",L.f_level_unknown]},
  language:{type:"select",label:L.f_language,req:true},
- teach:{type:"select",label:cfg.teachLabel},
+ teach:{type:"select",label:cfg.teachLabel,hint:cfg.teachHint},
  mode:{type:"select",label:L.f_mode,options:[L.f_mode_video,L.f_mode_phone,L.f_mode_open]},
  participants:{type:"number",label:L.f_participants},
  age:{type:"text",label:L.f_age},
@@ -38,10 +38,10 @@ var TYPES={
  general:["name","contact","message"]
 };
 var keep={};
-function opts(type,key){var f=FIELDS[key];if(key==="service")return cfg.services[type]||[];if(key==="language")return cfg.languages[type]||cfg.languages.default;if(key==="org_type")return cfg.orgTypes;if(key==="teach")return cfg.teach;return f.options||[]}
+function opts(type,key){var f=FIELDS[key];if(key==="service")return cfg.services[type]||[];if(key==="language")return cfg.languages[type]||cfg.languages.default;if(key==="org_type")return cfg.orgTypes;if(key==="teach")return Array.isArray(cfg.teach)?cfg.teach:(cfg.teach[type]||cfg.teach.default);return f.options||[]}
 function el(t,a,txt){var e=D.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function render(type){
- box.querySelectorAll("input,select,textarea").forEach(function(i){keep[i.name]=i.tagName==="SELECT"?{ix:i.selectedIndex,v:i.value}:i.value});
+ box.querySelectorAll("input,select,textarea").forEach(function(i){if(i.name==="teach"&&!i.value&&keep.teach&&keep.teach.v&&!has(i,keep.teach.v))return;keep[i.name]=i.tagName==="SELECT"?{ix:i.selectedIndex,v:i.value}:i.value});
  box.innerHTML="";
  TYPES[type].forEach(function(key){
   var f=FIELDS[key],id="f-"+key,w=el("div",{"class":"field"}),lab=el("label",{"for":id},f.label);
@@ -56,7 +56,7 @@ function render(type){
   if(f.hint){var h=el("div",{"class":"hint",id:id+"-hint"},f.hint);w.appendChild(h);describedBy.push(id+"-hint")}
   var er=el("div",{"class":"err",id:id+"-err"});describedBy.push(id+"-err");
   inp.setAttribute("aria-describedby",describedBy.join(" "));
-  var kv=keep[key];if(kv!=null&&kv!==""){if(f.type==="select"){if(key==="service"&&kv.v){inp.value=kv.v}else if(kv.ix>0&&kv.ix<inp.options.length){inp.selectedIndex=kv.ix}}else{inp.value=kv}}
+  var kv=keep[key];if(kv!=null&&kv!==""){if(f.type==="select"){if((key==="service"||key==="teach")&&kv.v){if(has(inp,kv.v))inp.value=kv.v}else if(kv.ix>0&&kv.ix<inp.options.length){inp.selectedIndex=kv.ix}}else{inp.value=kv}}
   if(f.hint)w.insertBefore(inp,w.querySelector(".hint"));else w.appendChild(inp);
   w.appendChild(er);box.appendChild(w);
  });
