@@ -63,3 +63,23 @@ content:
         label: السعر الإجمالي لمستوى C1 بالدولار (اختياري، يظهر فقط إن أُدخل)
         type: number
         required: false
+      - name: int_a1
+        label: سعر الدورة المكثفة A1 بالدولار للدورة كاملة
+        type: number
+        required: false
+      - name: int_a2
+        label: سعر الدورة المكثفة A2 بالدولار للدورة كاملة
+        type: number
+        required: false
+      - name: int_b1
+        label: سعر الدورة المكثفة B1 بالدولار للدورة كاملة
+        type: number
+        required: false
+      - name: int_b2
+        label: سعر الدورة المكثفة B2 بالدولار للدورة كاملة
+        type: number
+        required: false
+      - name: int_c1
+        label: سعر الدورة المكثفة C1 بالدولار للدورة كاملة
+        type: number
+        required: false

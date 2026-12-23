@@ -14,7 +14,9 @@
     var h=c.querySelector('h3 .de');
     if(h&&h.textContent.trim()===l){var n=c.querySelector('.n');if(n)n.textContent=v+' $';
      /* السعر الإجمالي: يظهر فقط إذا أدخلته الإدارة في لوحة التحكم (total_a1…)، ولا يُحسب تلقائياً */
-     var tv=Number(s['total_'+l.toLowerCase()]),tp=c.querySelector('.tot');if(tp&&tv>0&&tv<10000){tp.querySelector('b').textContent=tv;tp.hidden=false}}
+     var tv=Number(s['total_'+l.toLowerCase()]),tp=c.querySelector('.tot');if(tp&&tv>0&&tv<10000){tp.querySelector('b').textContent=tv;tp.hidden=false}
+     /* سعر الدورة المكثفة كاملة (int_a1…) من لوحة التحكم، وإلا يبقى المكتوب في الصفحة */
+     var iv=Number(s['int_'+l.toLowerCase()]),ip=c.querySelector('.int b');if(ip&&iv>0&&iv<10000)ip.textContent=iv;}
    });
   });
   var box=document.getElementById('notice');
