@@ -61,7 +61,7 @@ ex:["Ich frage mich, ob das richtig ist.|أتساءل إن كان هذا صحي�
 q:[["Können Sie mir sagen, wo der Bahnhof ___ ?",["ist","ist er","sein"],"الفعل في الآخر."],["Ich weiß nicht, ___ er Zeit hat.",["ob","wenn","dass"],"نعم/لا: ob."]]},
 
 {id:"b1-zweiteilig",l:"B1",t:"أدوات الربط الثنائية",d:"Zweiteilige Konnektoren",
-x:`<p><b class="de">sowohl … als auch</b>: كلٌّ من … و. <b class="de">weder … noch</b>: لا … ولا. <b class="de">entweder … oder</b>: إما … أو. <b class="de">nicht nur … sondern auch</b>: ليس فقط … بل أيضاً. <b class="de">zwar … aber</b>: صحيح أنّ … لكن. <b class="de">je … desto</b>: كلما … كلما (je + جملة فرعية، desto + فعل مباشرة).</p>`,
+x:`<p><b class="de">sowohl … als auch</b>: كلٌّ من … و. <b class="de">weder … noch</b>: لا … ولا. <b class="de">entweder … oder</b>: إما … أو. <b class="de">nicht nur … sondern auch</b>: ليس فقط … بل أيضاً. <b class="de">zwar … aber</b>: صحيح أنّ … لكن. <b class="de">je … desto</b>: كلما … كلما (je + جملة فرعية والفعل في آخرها، ثم desto أو umso + الصفة المقارنة + الفعل مباشرة).</p>`,
 tb:[["الأداة","مثال"],["sowohl … als auch","Er spricht sowohl Deutsch als auch Englisch."],["weder … noch","Ich habe weder Zeit noch Lust."],["entweder … oder","Entweder komme ich heute oder morgen."],["zwar … aber","Das Auto ist zwar alt, aber es fährt gut."],["je … desto","Je mehr ich übe, desto besser spreche ich."]],
 ex:["Sie ist nicht nur klug, sondern auch fleißig.|هي ليست ذكية فقط، بل مجتهدة أيضاً."],
 q:[["Ich trinke ___ Kaffee noch Tee.",["weder","sowohl","entweder"],"لا … ولا."],["Je länger ich warte, ___ nervöser werde ich.",["desto","als","so"],"je … desto."],["Er ist zwar müde, ___ er arbeitet weiter.",["aber","sondern","oder"],"zwar … aber."]]},

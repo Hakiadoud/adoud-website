@@ -716,7 +716,7 @@ Unendlichkeit;f;Unendlichkeiten;لانهاية
 Geldgeber;m;Geldgeber;مموّل
 Erforschung;f;Erforschungen;استكشاف
 Untertasse;f;Untertassen;صحن الفنجان
-Schnitzel;m;Schnitzel;شنيتسل;A1
+Schnitzel;n;Schnitzel;شنيتسل;A1
 Dickschädel;m;Dickschädel;عنيد
 Baumarkt;m;Baumärkte;متجر أدوات البناء;B1
 Heiligtum;n;Heiligtümer;مقدّس، حرم

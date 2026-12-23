@@ -334,7 +334,7 @@ Liebesaffäre;f;Liebesaffären;علاقة غرامية
 Mordprozess;m;Mordprozesse;محاكمة جريمة قتل
 Kontaktaufnahme;f;Kontaktaufnahmen;التواصل الأول
 Teekessel;m;Teekessel;غلاية شاي
-Legat;m;Legaten;مندوب بابوي؛ وصية
+Legat;m;Legaten;مندوب بابوي (der)؛ أما الوصية بمال فهي das Legat، والجمع Legate
 Hampelmann;m;Hampelmänner;دمية متحركة؛ شخص مطواع
 Zentralbank;f;Zentralbanken;البنك المركزي
 Staatsgrenze;f;Staatsgrenzen;حدود الدولة

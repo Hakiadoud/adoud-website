@@ -223,7 +223,7 @@ tippen;tippt;tippte;hat getippt;يكتب على لوحة المفاتيح؛ يخ
 töten;tötet;tötete;hat getötet;يقتل;
 trainieren;trainiert;trainierte;hat trainiert;يتدرّب؛ يدرّب;
 träumen;träumt;träumte;hat geträumt;يحلم;von + Dat
-trocknen;trocknet;trocknete;hat getrocknet;يجفّف؛ يجفّ;
+trocknen;trocknet;trocknete;hat/ist getrocknet;يجفّف (hat)؛ يجفّ (ist);
 überfahren;überfährt;überfuhr;hat überfahren;يدهس؛ يتجاوز (إشارة);
 übergeben;übergibt;übergab;hat übergeben;يسلّم;
 übertreiben;übertreibt;übertrieb;hat übertrieben;يبالغ;

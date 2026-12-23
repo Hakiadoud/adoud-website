@@ -177,7 +177,7 @@ verdrängen;verdrängt;verdrängte;hat verdrängt;يزيح؛ يكبت;
 vereinfachen;vereinfacht;vereinfachte;hat vereinfacht;يبسّط;
 verfassen;verfasst;verfasste;hat verfasst;يؤلّف، يكتب;
 verkörpern;verkörpert;verkörperte;hat verkörpert;يجسّد;
-verlaufen;verläuft;verlief;ist verlaufen;يجري (حدث)؛ (sich) يضلّ الطريق;
+verlaufen;verläuft;verlief;ist/hat verlaufen;يجري (حدث) (ist)؛ (sich) يضلّ الطريق (hat);
 verringern;verringert;verringerte;hat verringert;يقلّل;
 verschärfen;verschärft;verschärfte;hat verschärft;يشدّد، يفاقم;
 versäumen;versäumt;versäumte;hat versäumt;يفوّت، يقصّر في;

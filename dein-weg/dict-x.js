@@ -342,7 +342,7 @@ solange;konj;الفعل في الآخر;طالما
 falls;konj;الفعل في الآخر;في حال
 sodass;konj;الفعل في الآخر;بحيث، لدرجة أنّ
 indem;konj;الفعل في الآخر;عن طريق، بأن
-je … desto;konj;;كلما … كلما
+je … desto;konj;أو je … umso، بالمعنى نفسه;كلما … كلما
 weder … noch;konj;;لا … ولا
 sowohl … als auch;konj;;كلٌّ من … و
 entweder … oder;konj;;إما … أو

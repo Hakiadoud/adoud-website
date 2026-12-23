@@ -144,7 +144,7 @@ Motel;n;Motels;فندق طريق (موتيل)
 Football;m;Footballs;كرة القدم الأمريكية
 Whisky;m;Whiskys;ويسكي
 Heroin;n;;هيروين
-Single;m;Singles;أعزب؛ أغنية منفردة;B1
+Single;m;Singles;أعزب (der)؛ أما الأغنية المنفردة فهي die Single;B1
 Socken;m;Socken;جوارب (جمع نادر)
 Drama;n;Dramen;دراما;B1
 Gangster;m;Gangster;رجل عصابة

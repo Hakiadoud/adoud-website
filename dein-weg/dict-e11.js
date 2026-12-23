@@ -98,7 +98,7 @@ Automobil;n;Automobile;سيارة
 Sperma;n;Spermen;منيّ
 Roséwein;m;Roséweine;نبيذ وردي
 Konsonant;m;Konsonanten;حرف ساكن (صامت)
-Tsunami;f;Tsunamis;تسونامي
+Tsunami;m;Tsunamis;تسونامي
 Bajonett;n;Bajonette;حربة البندقية
 Billard;n;Billarde;بلياردو
 Rückgrat;n;Rückgrate;العمود الفقري
@@ -121,7 +121,7 @@ Archipel;m;Archipele;أرخبيل
 Etymologie;f;Etymologien;علم أصول الكلمات;C1
 Wodka;m;Wodkas;فودكا
 Anarchie;f;Anarchien;فوضى، غياب السلطة
-Spargel;f;Spargel;هليون
+Spargel;m;Spargel;هليون
 Elixier;n;Elixiere;إكسير
 Meteorit;m;Meteoriten;نيزك
 Stahlbeton;m;Stahlbetone;خرسانة مسلحة

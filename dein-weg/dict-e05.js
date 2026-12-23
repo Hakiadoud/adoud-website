@@ -387,7 +387,7 @@ Halt die Ohren steif!;phr;;اصمد!;B2
 Das ist nicht mein Ding.;phr;;هذا ليس من اهتماماتي.
 Ich bin fix und fertig.;phr;;أنا منهك تماماً.
 Das liegt mir am Herzen.;phr;;هذا عزيز على قلبي.;B2
-Es ist höchste Zeit.;phr;;حان الوقت تماماً.
+Es ist höchste Zeit.;phr;;آن الأوان، ولم يعد التأجيل ممكناً.
 Unter vier Augen;phr;;على انفراد
 Auf dem Laufenden bleiben;phr;;البقاء على اطلاع
 Den Kopf verlieren;phr;;يفقد أعصابه

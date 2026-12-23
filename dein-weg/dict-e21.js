@@ -57,7 +57,7 @@ Planänderung;f;Planänderungen;تغيير الخطة
 Aufseher;m;Aufseher;مشرف، حارس
 Horde;f;Horden;حشد، قطيع
 Doppelgänger;m;Doppelgänger;شبيه
-Treff;n;Treffs;ملتقى
+Treff;m;Treffs;ملتقى
 Gesindel;n;;رعاع
 Vorwarnung;f;Vorwarnungen;إنذار مسبق
 Dorfbewohner;m;Dorfbewohner;قروي

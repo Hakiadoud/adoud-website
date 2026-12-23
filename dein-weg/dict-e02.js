@@ -3,8 +3,8 @@ abbestellen;bestellt ab;bestellte ab;hat abbestellt;يلغي الاشتراك/ا
 abbilden;bildet ab;bildete ab;hat abgebildet;يصوّر، يمثّل;;
 abfragen;fragt ab;fragte ab;hat abgefragt;يستجوب، يختبر بالأسئلة;;
 abgleichen;gleicht ab;glich ab;hat abgeglichen;يطابق;;B2
-abheben;hebt ab;hob ab;hat abgehoben;يسحب (مالاً)؛ يرفع السماعة؛ يقلع;Geld;A2
-abkühlen;kühlt ab;kühlte ab;hat abgekühlt;يبرّد؛ يبرد;;
+abheben;hebt ab;hob ab;hat/ist abgehoben;يسحب (مالاً)؛ يرفع السماعة (hat)؛ يقلع (ist);Geld;A2
+abkühlen;kühlt ab;kühlte ab;hat/ist abgekühlt;يبرّد (hat)؛ يبرد (ist);;
 ablaufen;läuft ab;lief ab;ist abgelaufen;تنتهي صلاحيته؛ يجري;;
 ablegen;legt ab;legte ab;hat abgelegt;يضع جانباً؛ يؤدي (امتحاناً)؛ يخلع;eine Prüfung;
 abreisen;reist ab;reiste ab;ist abgereist;يغادر (في سفر);;A2
@@ -434,7 +434,7 @@ umbenennen;benennt um;benannte um;hat umbenannt;يعيد تسمية;;
 umbringen;bringt um;brachte um;hat umgebracht;يقتل;;
 umfallen;fällt um;fiel um;ist umgefallen;يسقط، ينقلب;;
 umformulieren;formuliert um;formulierte um;hat umformuliert;يعيد الصياغة;;
-umkehren;kehrt um;kehrte um;ist umgekehrt;يعود أدراجه؛ يعكس;;
+umkehren;kehrt um;kehrte um;ist/hat umgekehrt;يعود أدراجه (ist)؛ يعكس (hat);;
 umkippen;kippt um;kippte um;ist/hat umgekippt;ينقلب؛ يقلب؛ يُغمى عليه;;
 umleiten;leitet um;leitete um;hat umgeleitet;يحوّل المسار;;
 umrechnen;rechnet um;rechnete um;hat umgerechnet;يحوّل (عملة/وحدة);in;

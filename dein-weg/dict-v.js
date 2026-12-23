@@ -84,7 +84,7 @@ bilden;bildet;bildete;hat gebildet;يشكّل، يكوّن;
 bitten;bittet;bat;hat gebeten;يطلب من، يرجو;jdn. um + Akk
 bleiben;bleibt;blieb;ist geblieben;يبقى;
 brauchen;braucht;brauchte;hat gebraucht;يحتاج;
-brechen;bricht;brach;hat gebrochen;يكسر؛ ينكسر;
+brechen;bricht;brach;hat/ist gebrochen;يكسر (hat)؛ ينكسر (ist);
 brennen;brennt;brannte;hat gebrannt;يحترق؛ يشتعل;
 bringen;bringt;brachte;hat gebracht;يجلب، يحضر؛ يوصل;
 buchen;bucht;buchte;hat gebucht;يحجز;
@@ -317,7 +317,7 @@ verbessern;verbessert;verbesserte;hat verbessert;يحسّن؛ يصحّح;
 verbieten;verbietet;verbot;hat verboten;يمنع، يحظر;
 verbinden;verbindet;verband;hat verbunden;يربط؛ يوصل (هاتفياً)؛ يضمّد;
 verbringen;verbringt;verbrachte;hat verbracht;يقضي (وقتاً);
-verdienen;verdient;verdiente;hat verdient;يكسب (مالاً)؛ يستحق؛ يكسب؛ يستحق;
+verdienen;verdient;verdiente;hat verdient;يكسب (مالاً)؛ يستحق;
 vergessen;vergisst;vergaß;hat vergessen;ينسى;
 vergleichen;vergleicht;verglich;hat verglichen;يقارن;mit + Dat
 verhalten;verhält sich;verhielt sich;hat sich verhalten;(sich) يتصرّف;

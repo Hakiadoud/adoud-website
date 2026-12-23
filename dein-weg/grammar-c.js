@@ -33,7 +33,7 @@ q:[["Er bekam die Stelle nicht, ___ er keine Erfahrung hatte.",["zumal","darübe
 
 {id:"c1-wortbildung",l:"C1",t:"بناء الكلمات: البادئات واللواحق",d:"Wortbildung",
 x:`<p>فهم بناء الكلمة يضاعف المفردات. <b>بادئات أفعال تغيّر المعنى</b>: ver- (خطأ أو تغيير: sich verlaufen، verschlafen)، er- (الإنجاز: erreichen، erkämpfen)، zer- (التدمير: zerbrechen)، ent- (الإزالة: entfernen، entkommen)، miss- (الخطأ: missverstehen).</p><p><b>لواحق الأسماء</b>: ‎-ung‎ (الحدث)، ‎-heit/-keit‎ (الصفة)، ‎-schaft‎ (الجماعة / الحالة)، ‎-tum‎. <b>لواحق الصفات</b>: ‎-bar‎ (يمكن)، ‎-los‎ (بلا)، ‎-reich‎ (كثير)، ‎-haft‎، ‎-ig‎، ‎-lich‎.</p>`,
-tb:[["الأصل","الكلمة الجديدة","المعنى"],["schlafen","verschlafen","يفوته الموعد بسبب النوم"],["brechen","zerbrechen","يتحطّم"],["arbeiten","arbeitslos","عاطل عن العمل"],["erfolg","erfolgreich","ناجح"],["verstehen","missverstehen","يسيء الفهم"],["frei","die Freiheit","الحرية"]],
+tb:[["الأصل","الكلمة الجديدة","المعنى"],["schlafen","verschlafen","يفوته الموعد بسبب النوم"],["brechen","zerbrechen","يتحطّم"],["arbeiten","arbeitslos","عاطل عن العمل"],["der Erfolg","erfolgreich","ناجح"],["verstehen","missverstehen","يسيء الفهم"],["frei","die Freiheit","الحرية"]],
 ex:["Ich habe heute verschlafen.|نمت اليوم وفاتني الموعد."],
 q:[["Das Glas ist auf den Boden gefallen und ___ .",["zerbrochen","verbrochen","erbrochen"],"zer- = تحطّم."],["Ohne Hoffnung = ___",["hoffnungslos","hoffnungsbar","hoffnungsreich"],"‎-los‎ = بلا."],["Man kann es waschen. Es ist ___ .",["waschbar","waschlos","waschlich"],"‎-bar‎ = يمكن."]]},
 

@@ -88,7 +88,7 @@ q:[['هل يحتوي التقرير على كلام مباشر؟',['لا','نع�
 
 {id:'g5-brief',l:'G56',t:'الرسالة الشخصية والرسمية',d:'Persönlicher und sachlicher Brief, E-Mail',
 x:'<p>يتعلم التلميذ الفرق بين الرسالة <b>الشخصية</b> (لصديق) و<b>الرسمية</b> (لمدرسة أو شركة أو جهة).</p>',
-tb:[['الجزء','شخصية','رسمية'],['المكان والتاريخ','Speyer, 17.12.2026','Speyer, 17.12.2026 (يميناً)'],['الموضوع','—','Betreff: Anfrage … (بلا كلمة Betreff مكتوبة غالباً)'],['التحية','Liebe Sara, / Lieber Tim,','Sehr geehrte Damen und Herren,'],['المخاطبة','du, dich, dein','Sie, Ihnen, Ihr (كبيرة)'],['الختام','Viele Grüße / Bis bald','Mit freundlichen Grüßen'],['التوقيع','الاسم الأول','الاسم الكامل']],
+tb:[['الجزء','شخصية','رسمية'],['المكان والتاريخ','Speyer, 17.12.2026','Speyer, 17.12.2026 (يميناً)'],['الموضوع','—','Anfrage … (سطر الموضوع بخط عريض، بلا كلمة «Betreff» وفق DIN 5008)'],['التحية','Liebe Sara, / Lieber Tim,','Sehr geehrte Damen und Herren,'],['المخاطبة','du, dich, dein','Sie, Ihnen, Ihr (كبيرة)'],['الختام','Viele Grüße / Bis bald','Mit freundlichen Grüßen'],['التوقيع','الاسم الأول','الاسم الكامل']],
 ex:['Sehr geehrte Frau Becker,|بعد التحية فاصلة، والسطر التالي يبدأ بحرف صغير'],
 q:[['أي تحية رسمية؟',['Sehr geehrte Damen und Herren,','Hallo Leute,','Liebe Frau,'],'رسمية.'],['ماذا يأتي بعد التحية؟',['فاصلة، ثم حرف صغير','نقطة','علامة تعجب دائماً'],'Komma.'],['ما الختام الرسمي؟',['Mit freundlichen Grüßen','Tschüss','Viele Küsse'],'MfG.']]},
 

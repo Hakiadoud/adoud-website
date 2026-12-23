@@ -231,7 +231,7 @@ unterwegs;adv;;في الطريق
 vorhin;adv;;قبل قليل
 vorwiegend;adv;;في الغالب
 wenigstens;adv;;على الأقل
-zufolge;adv;;وفقاً لـ
+zufolge;präp;+ Dat (بعد الاسم: dem Bericht zufolge);وفقاً لـ
 zumindest;adv;;على الأقل
 zunächst;adv;;أولاً، في البداية
 schließlich;adv;;أخيراً؛ في نهاية المطاف
