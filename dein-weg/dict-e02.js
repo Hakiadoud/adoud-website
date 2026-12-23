@@ -14,7 +14,7 @@ abschneiden;schneidet ab;schnitt ab;hat abgeschnitten;يقطع؛ يحقق نتي
 absperren;sperrt ab;sperrte ab;hat abgesperrt;يقفل؛ يطوّق;;
 abstellen;stellt ab;stellte ab;hat abgestellt;يضع؛ يوقف (جهازاً);;
 abwischen;wischt ab;wischte ab;hat abgewischt;يمسح;;A2
-abziehen;zieht ab;zog ab;hat abgezogen;يخصم؛ ينزع؛ ينسحب;von;
+abziehen;zieht ab;zog ab;hat/ist abgezogen;يخصم؛ ينزع؛ ينسحب;von;
 anbraten;brät an;briet an;hat angebraten;يحمّر (في المقلاة);;
 anfragen;fragt an;fragte an;hat angefragt;يستفسر;bei;
 angeln;angelt;angelte;hat geangelt;يصطاد بالصنارة;;

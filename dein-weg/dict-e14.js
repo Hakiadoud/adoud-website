@@ -558,7 +558,8 @@ Amtszeit;f;Amtszeiten;مدة الولاية
 Steward;m;Stewards;مضيف طيران
 Wirtshaus;n;Wirtshäuser;حانة، مطعم شعبي
 Wohltätigkeit;f;Wohltätigkeiten;عمل خيري
-Heide;m;Heiden;أرض الخلنج؛ وثني
+Heide;f;Heiden;أرض الخلنج (البراري)
+Heide;m;Heiden;الوثني
 Safari;f;Safaris;رحلة سفاري
 Wachhund;m;Wachhunde;كلب حراسة
 Vorschule;f;Vorschulen;روضة تحضيرية

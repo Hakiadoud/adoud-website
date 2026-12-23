@@ -139,7 +139,7 @@ kreischen;kreischt;kreischte;hat gekreischt;يصيح بحدة;
 ausliefern;liefert aus;lieferte aus;hat ausgeliefert;يسلّم;
 vorsprechen;spricht vor;sprach vor;hat vorgesprochen;يتقدم لتجربة أداء؛ يراجع دائرة;
 kreisen;kreist;kreiste;ist gekreist;يدور;
-anhängen;hängt an;hing an;hat angehangen;يُلحق، يُرفق;
+anhängen;hängt an;hängte an;hat angehängt;يُلحق، يُرفق;
 knallen;knallt;knallte;hat geknallt;يدوّي، يفرقع;
 genügen;genügt;genügte;hat genügt;يكفي;;B1
 rauschen;rauscht;rauschte;hat gerauscht;يحفّ، يخرخر;
@@ -626,7 +626,7 @@ ausstrecken;streckt aus;streckte aus;hat ausgestreckt;يمدّ;
 anpacken;packt an;packte an;hat angepackt;يتولّى، يباشر;
 aufschließen;schließt auf;schloss auf;hat aufgeschlossen;يفتح بالمفتاح;
 auftragen;trägt auf;trug auf;hat aufgetragen;يدهن؛ يكلّف;
-überziehen;zieht über;zog über;hat übergezogen;يغطّي؛ يتجاوز رصيده;
+überziehen;überzieht;überzog;hat überzogen;يغطّي؛ يتجاوز رصيده;
 basieren;basiert;basierte;hat basiert;يستند إلى;
 inspizieren;inspiziert;inspizierte;hat inspiziert;يفتّش;
 fasten;fastet;fastete;hat gefastet;يصوم;

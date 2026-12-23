@@ -155,7 +155,8 @@ Kokain;n;;كوكايين
 Gräfin;f;Gräfinnen;كونتيسة
 Genosse;m;Genossen;رفيق
 Episode;f;Episoden;حلقة (مسلسل)
-Golf;m;Golfe;غولف؛ خليج
+Golf;m;Golfe;الخليج
+Golf;n;;رياضة الغولف
 Dinner;n;Dinners;عشاء (رسمي)
 Jubel;m;;هتاف فرح
 Abschaum;m;;حثالة

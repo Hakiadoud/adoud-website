@@ -25,7 +25,7 @@ ex:["Ich würde gern in Berlin leben.|كنت أودّ أن أعيش في برل�
 q:[["Wenn ich du ___, würde ich das nicht machen.",["wäre","bin","würde"],"sein → wäre."],["___ du mir das Salz geben?",["Könntest","Konntest","Kannst gern"],"طلب مهذب: könntest."],["Ich ___ gern Arzt.",["wäre","war","würde"],"أمنية مع sein: wäre."]]},
 
 {id:"b1-passiv",l:"B1",t:"المبني للمجهول (الحاضر والماضي)",d:"Passiv (Präsens, Präteritum, Perfekt)",
-x:`<p>عندما يهم الحدث أكثر من الفاعل. <b class="de">werden + Partizip II</b>. الفاعل الحقيقي (إن ذُكر) يأتي مع <b class="de">von + Dativ</b>.</p>`,
+x:`<p>عندما يهم الحدث أكثر من الفاعل. <b class="de">werden + Partizip II</b>. الفاعل الحقيقي (إن ذُكر) يأتي مع <b class="de">von + Dativ</b>. وليس كل werden مجهولاً: <b class="de">werden</b> + مصدر = المستقبل (Ich werde kommen)، و<b class="de">werden</b> + اسم أو صفة بمعنى «يصبح» (Er wird Arzt).</p>`,
 tb:[["الزمن","مثال"],["Präsens","Das Haus wird gebaut."],["Präteritum","Das Haus wurde gebaut."],["Perfekt","Das Haus ist gebaut worden."],["مع فعل مساعد","Das Haus muss gebaut werden."]],
 ex:["Der Brief wird morgen geschickt.|ستُرسل الرسالة غداً.","Die Stadt wurde 1945 zerstört.|دُمّرت المدينة عام 1945.","Das Fenster wurde von dem Kind geöffnet.|فتح الطفلُ النافذة."],
 q:[["Hier ___ Deutsch gesprochen.",["wird","ist","hat"],"Passiv Präsens: wird."],["Die Prüfung ist schon korrigiert ___ .",["worden","geworden","werden"],"Passiv Perfekt: worden."],["Der Antrag muss ausgefüllt ___ .",["werden","wird","worden"],"مع müssen: werden في الآخر."]]},

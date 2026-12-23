@@ -129,7 +129,7 @@ finanzieren;finanziert;finanzierte;hat finanziert;يموّل;
 fließen;fließt;floss;ist geflossen;يتدفّق;
 flüstern;flüstert;flüsterte;hat geflüstert;يهمس;
 fortsetzen;setzt fort;setzte fort;hat fortgesetzt;يواصل;
-frieren;friert;fror;hat gefroren;يشعر بالبرد؛ يتجمّد;
+frieren;friert;fror;hat/ist gefroren;يشعر بالبرد؛ يتجمّد;
 füllen;füllt;füllte;hat gefüllt;يملأ;
 füttern;füttert;fütterte;hat gefüttert;يطعم (حيواناً أو طفلاً);
 garantieren;garantiert;garantierte;hat garantiert;يضمن;

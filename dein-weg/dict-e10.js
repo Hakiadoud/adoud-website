@@ -33,7 +33,9 @@ Präsident;m;Präsidenten;رئيس;A2
 Armee;f;Armeen;جيش
 Schlag;m;Schläge;ضربة
 Bord;n;Borde;متن (سفينة أو طائرة)
-Band;n;Bänder;شريط؛ مجلّد (der Band)
+Band;n;Bänder;الشريط
+Band;m;Bände;المجلّد (جزء من كتاب)
+Band;f;Bands;الفرقة الموسيقية
 Monster;n;Monster;وحش
 Mission;f;Missionen;مهمة
 Stopp;m;Stopps;توقف;A2
@@ -315,7 +317,8 @@ Pfeife;f;Pfeifen;صفارة؛ غليون
 Nadel;f;Nadeln;إبرة
 Sorte;f;Sorten;نوع، صنف
 Bezug;m;Bezüge;صلة؛ غطاء
-Marsch;f;Marschen;مسيرة
+Marsch;m;Märsche;المسيرة؛ المارش العسكري
+Marsch;f;Marschen;الأرض الساحلية المنخفضة (المستنقعية)
 Brett;n;Bretter;لوح
 Reiter;m;Reiter;فارس
 Schuppen;m;Schuppen;سقيفة؛ قشور (Schuppen pl.)

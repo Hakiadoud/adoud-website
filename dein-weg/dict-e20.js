@@ -1,5 +1,5 @@
 window.DADD=window.DADD||[];window.DADD.push({t:"v",lv:"B2",d:`
-abhauen;haut ab;hieb ab;hat abgehauen;يهرب (عامية);
+abhauen;haut ab;haute ab;ist abgehauen;يهرب (عامية);
 spazieren;spaziert;spazierte;ist spaziert;يتنزه;;A2
 verarschen;verarscht;verarschte;hat verarscht;يسخر من (عامية);
 jagen;jagt;jagte;hat gejagt;يصطاد، يطارد;
@@ -26,7 +26,7 @@ hochziehen;zieht hoch;zog hoch;hat hochgezogen;يرفع، يسحب للأعلى;
 rausbekommen;bekommt raus;bekam raus;hat rausbekommen;يكتشف، يخرج;
 reinstecken;steckt rein;steckte rein;hat reingesteckt;يُدخل;
 weiterziehen;zieht weiter;zog weiter;ist weitergezogen;يواصل الرحيل;
-zusammenziehen;zieht zusammen;zog zusammen;hat zusammengezogen;ينتقل للسكن معاً؛ ينكمش;
+zusammenziehen;zieht zusammen;zog zusammen;ist/hat zusammengezogen;ينتقل للسكن معاً؛ ينكمش;
 hochkommen;kommt hoch;kam hoch;ist hochgekommen;يصعد;
 gebieten;gebeutst;gebot;hat geboten;يأمر، يفرض;
 pokern;pokert;pokerte;hat gepokert;يلعب البوكر؛ يخاطر;
@@ -148,7 +148,7 @@ managen;managt;managte;hat gemanagt;يدير;
 drosseln;drosselst;drosselte;hat gedrosselt;يخفّض، يكبح;
 abbeißen;beißt ab;biss ab;hat abgebissen;يقضم;
 gegenüberstehen;steht gegenüber;stand gegenüber;hat gegenübergestanden;يقف مقابل؛ يواجه;
-unterlaufen;unterläuft;unterlief;hat unterlaufen;يحدث خطأً؛ يتحايل;
+unterlaufen;unterläuft;unterlief;ist/hat unterlaufen;يحدث خطأً؛ يتحايل;
 pochen;pocht;pochte;hat gepocht;يدق؛ يصرّ على;auf
 schnauben;schnaubt;schnaubte;hat geschnaubt;ينفخ بغضب;
 überladen;überlädt;überlud;hat überladen;يُثقل;
@@ -298,7 +298,7 @@ besinnen;besinnt;besann;hat besonnen;يتذكر، يعيد التفكير;
 zusammengehören;gehört zusammen;gehörte zusammen;hat zusammengehört;ينتميان لبعضهما;
 faszinieren;fasziniert;faszinierte;hat fasziniert;يسحر;
 abtrennen;trennt ab;trennte ab;hat abgetrennt;يفصل;
-zuziehen;zieht zu;zog zu;hat zugezogen;يسحب (ستارة)؛ ينتقل للسكن;
+zuziehen;zieht zu;zog zu;hat/ist zugezogen;يسحب (ستارة)؛ ينتقل للسكن;
 vergreifen;vergreift;vergriff;hat vergriffen;يعتدي؛ يخطئ الاختيار;
 niederschlagen;schlägt nieder;schlug nieder;hat niedergeschlagen;يقمع؛ يطرح أرضاً;
 mitschreiben;schreibt mit;schrieb mit;hat mitgeschrieben;يدوّن;
