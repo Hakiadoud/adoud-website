@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i);
-const WA={toString(){return "https://wa.me/"+(window.WA_NUM||"491795944229")+"?text="}};
-document.querySelectorAll('.wa-link').forEach(a=>a.href=WA+encodeURIComponent("مرحباً، جرّبت التمارين المجانية وأريد التسجيل في دورة اللغة الألمانية."));
+const WA={toString(){return "https://wa.me/"+(window.WA_NUM||"491795944229")}};
+document.querySelectorAll('.wa-link').forEach(a=>a.href=""+WA);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bi=t=>{t=esc(t);return /[\u0600-\u06FF]/.test(t)?t.replace(/[A-Za-zÄÖÜäöüß„(][^\u0600-\u06FF]*[A-Za-zÄÖÜäöüß0-9.!?…“)]/g,m=>`<span class="de">${m}</span>`):t};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('dwnd-'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('dwnd-'+k,JSON.stringify(v))}catch(e){}}};
@@ -93,7 +93,7 @@ Rami</div></div>
   EX.lesen.forEach(([t,st],k)=>st.forEach(([s,r],j)=>{const id=`l${k}_${j}`,g=el.querySelector(`[data-g="${id}"]`);g.querySelectorAll('[data-v]').forEach(b=>{b.classList.toggle('ok',+b.dataset.v===r);b.classList.toggle('no',ans[id]===+b.dataset.v&&+b.dataset.v!==r)});if(ans[id]===r)l++}));
   EX.form.f.forEach(([,,ok],k)=>{const v=norm($('ff'+k).value),good=ok.some(o=>v===o||v.includes(o));if(good)f++;$('fr'+k).innerHTML=good?'<span class="ok-t">✓</span>':'<span class="no-t">✗</span>'});
   const tot=h+l+f,max=16,pc=Math.round(tot/max*100);
-  $('exres').innerHTML=`<div class="score" style="margin-top:14px">${pc}%</div><p>الاستماع ${h}/4 · القراءة ${l}/7 · الاستمارة ${f}/5</p><p><b>${pc>=60?"أحسنت! أنت على الطريق الصحيح. في الدورة نكمل الكتابة والمحادثة ونتدرب على امتحانات كاملة.":"تحتاج إلى تدريب أكثر قبل الامتحان. دورة لم الشمل A1 تحضّرك خلال شهرين ونصف."}</b></p><a class="btn wa" href="${WA+encodeURIComponent('مرحباً، حصلت على '+pc+'% في الامتحان التجريبي A1 على موقعكم، وأريد التسجيل في دورة لم الشمل.')}">سجّل في دورة لم الشمل</a>`;
+  $('exres').innerHTML=`<div class="score" style="margin-top:14px">${pc}%</div><p>الاستماع ${h}/4 · القراءة ${l}/7 · الاستمارة ${f}/5</p><p><b>${pc>=60?"أحسنت! أنت على الطريق الصحيح. في الدورة نكمل الكتابة والمحادثة ونتدرب على امتحانات كاملة.":"تحتاج إلى تدريب أكثر قبل الامتحان. دورة لم الشمل A1 تحضّرك خلال شهرين ونصف."}</b></p><a class="btn wa" href="${WA}">سجّل في دورة لم الشمل</a>`;
   store.set('exam',{pc,at:new Date().toLocaleDateString('ar')});
  };
 }
@@ -220,7 +220,7 @@ function selfCheck(level,task,txt,out,btn){
  tips.push(low?`<span class="no-t">✗</span> ${low} جملة تبدأ بحرف صغير.`:'<span class="ok-t">✓</span> كل الجمل تبدأ بحرف كبير.');
  if(!/[.!?]$/.test(t))tips.push('<span class="no-t">✗</span> ضع نقطة في آخر النص.');
  if(/[\u0600-\u06FF]/.test(t))tips.push('<span class="no-t">✗</span> في نصك كلمات عربية. اكتب بالألمانية فقط.');
- const wa=WA+encodeURIComponent(`مرحباً أستاذ حقي، هذا نصي للتصحيح (المستوى ${level}).\nالمهمة: ${task}\n\n${t}`);
+ const wa=WA+"?text="+encodeURIComponent(`مرحباً أستاذ حقي، هذا نصي للتصحيح (المستوى ${level}).\nالمهمة: ${task}\n\n${t}`);
  out.innerHTML=`<h3 style="margin-top:14px">فحص سريع</h3><div class="rule">${tips.join('<br>')}</div>
 <h3>راجع نصك بنفسك</h3><p class="prog">اقرأ نصك مرة أخرى، وتأكد من كل نقطة:</p>${CHK[lv].map((c,i)=>`<label class="rule" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" style="margin-top:5px"> <span>${c}</span></label>`).join('')}
 <div class="row2"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">أرسل نصي للمدرّس على واتساب</a></div><p class="note">يصل نصك إلى الأستاذ حقي كما هو، ويصحّحه بنفسه.</p>`;

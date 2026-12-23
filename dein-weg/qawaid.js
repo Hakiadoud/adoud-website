@@ -5,7 +5,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('dwnd-'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('dwnd-'+k,JSON.stringify(v))}catch(e){}}};
 const bi=t=>{t=esc(t);return /[\u0600-\u06FF]/.test(t)?t.replace(/[A-Za-zÄÖÜäöüß„(][^\u0600-\u06FF]*[A-Za-zÄÖÜäöüß0-9.!?…“)]/g,m=>`<span class="de">${m}</span>`):t};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-document.querySelectorAll('.wa-link').forEach(a=>a.href="https://wa.me/491795944229?text="+encodeURIComponent("مرحباً، أتعلّم من دليل القواعد على موقعكم وأريد التسجيل في دورة."));
+document.querySelectorAll('.wa-link').forEach(a=>a.href="https://wa.me/491795944229");
 let deVoice=null;const pv=()=>{try{const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
 if('speechSynthesis' in window){pv();speechSynthesis.onvoiceschanged=pv}
 const tt=null;

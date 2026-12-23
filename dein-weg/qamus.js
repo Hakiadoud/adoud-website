@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('dwnd-'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('dwnd-'+k,JSON.stringify(v))}catch(e){}}};
-document.querySelectorAll('.wa-link').forEach(a=>a.href="https://wa.me/491795944229?text="+encodeURIComponent("مرحباً، أستعمل القاموس على موقعكم وأريد التسجيل في دورة."));
+document.querySelectorAll('.wa-link').forEach(a=>a.href="https://wa.me/491795944229");
 let deVoice=null;const pv=()=>{try{const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
 if('speechSynthesis' in window){pv();speechSynthesis.onvoiceschanged=pv}
 const tt=null;
