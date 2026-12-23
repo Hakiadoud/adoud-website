@@ -28,7 +28,7 @@ function pick(i,user){
  cur=i;var s=D[i],p=pts[i];
  W.style.transform='translate('+p.x+'px,'+p.y+'px)';W.removeAttribute('transform');
  [].forEach.call(G.children,function(g,k){g.setAttribute('aria-pressed',k===i?'true':'false')});
- var n=dn[s.l]||0,t=TOT[s.l],pc=Math.round(n/t*100);
+ var t=TOT[s.l]||0,n=Math.min(dn[s.l]||0,t),pc=t?Math.round(n/t*100):0;
  P.innerHTML='<div class="lvl"><b>'+s.l+'</b><div><h3 style="margin:0">المستوى '+s.t+'</h3><span class="prog">المدة التقريبية: '+s.m+'</span></div></div>'+
  '<p style="margin:10px 0 0;font-weight:600">في هذا المستوى تستطيع:</p><ul>'+s.can.map(function(x){return '<li>'+bdi(x)+'</li>'}).join('')+'</ul>'+
  (s.g?'<p class="note" style="margin-top:0">'+bdi(s.g)+'</p>':'')+

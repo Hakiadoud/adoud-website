@@ -423,6 +423,8 @@ function frames(){
 
 /* ---------- review: spaced repetition of mistakes ---------- */
 function review(){
+ /* الإجابة المقبولة من البيانات الحالية، حتى لا تُرفض بدائل أضيفت بعد حفظ السؤال في المراجعة */
+ const curA=it=>{if(it.k!=='typed')return it.a;for(const [D,c] of [[window.GAP,2],[window.TRANS,1]])for(const k in D||{})for(const x of D[k])if(x[0]===it.q)return x[c];return it.a};
  const el=$('sec-review');
  const isDe=t=>/[A-Za-zÄÖÜäöüß]/.test(t)&&!/[\u0600-\u06FF]/.test(t);
  const start=(early)=>{
@@ -436,10 +438,10 @@ function review(){
     `<p class="q de" dir="ltr" style="text-align:left">${esc(it.q).replace('___','<b>_____</b>')}${it.h?` <small class="prog">(${esc(it.h)})</small>`:''}</p><div class="row2"><input type="text" class="de" id="rvi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="الجواب" style="flex:1;min-width:0"><button class="btn nx" id="rvc">تحقّق من جوابي</button></div>`)+
     `<p class="fb" role="status" aria-live="polite"></p><button class="btn nx" id="rvn" hidden>السؤال التالي</button>`;
    const fin=ok=>{if(ok)sc++;if(!early||!ok)REV.grade(it.id,ok);const fb=box.querySelector('.fb');
-    fb.innerHTML=(ok?'<span class="ok-t">صحيح!</span> ':'<span class="no-t">خطأ.</span> الجواب: <bdi class="de">'+esc(it.a.split('|')[0])+'</bdi>. يعود إليك غداً. ')+(it.x?esc(it.x):'');
+    fb.innerHTML=(ok?'<span class="ok-t">صحيح!</span> ':'<span class="no-t">خطأ.</span> الجواب: <bdi class="de">'+esc(curA(it).split('|')[0])+'</bdi>. يعود إليك غداً. ')+(it.x?esc(it.x):'');
     const n=$('rvn');n.hidden=false;n.onclick=()=>{i++;draw()};n.focus()};
    if(it.k==='mc')box.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;box.querySelectorAll('[data-v]').forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add('ok')});const ok=b.textContent===it.a;if(!ok)b.classList.add('no');fin(ok)};
-   else{const inp=$('rvi'),go=()=>{if(!inp.value.trim()||inp.disabled)return;inp.disabled=true;$('rvc').disabled=true;fin(okAns(inp.value,it.a))};$('rvc').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};inp.focus()}
+   else{const inp=$('rvi'),go=()=>{if(!inp.value.trim()||inp.disabled)return;inp.disabled=true;$('rvc').disabled=true;fin(okAns(inp.value,curA(it)))};$('rvc').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};inp.focus()}
   };
   draw();
  };

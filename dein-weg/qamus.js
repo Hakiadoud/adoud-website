@@ -19,7 +19,7 @@ const vseen=new Set();lines(window.DICT_V).concat(lines(window.DICT_V2),lines(wi
 const xseen=new Set();lines(window.DICT_X).concat(lines(window.DICT_X2)).forEach(l=>{const [w,t,inf,ar]=l.split(';');if(xseen.has(w+'|'+t))return;xseen.add(w+'|'+t);E.push({w,t,inf,ar,say:w.replace('…','')});seen.add(w.toLowerCase())});
 /* extra words from the course vocabulary */
 const V=window.VOC||{};Object.keys(V).forEach(lv=>lines(V[lv]).forEach(l=>{let [de,ar]=l.split('|');if(!de||!ar)return;const m=de.match(/^(der|die|das) (.+)$/);const head=(m?m[2]:de).toLowerCase();if(seen.has(head)||seen.has(de.toLowerCase()))return;seen.add(head);
- if(m)E.push({w:m[2],t:'n',g:{der:'m',die:'f',das:'n'}[m[1]],pl:'',ar,say:de,lv});else E.push({w:de,t:/[.?!]$/.test(de)||de.includes(' ')?'phr':'x',ar,say:de,lv})}));
+ if(m)E.push({w:m[2],t:'n',g:{der:'m',die:'f',das:'n'}[m[1]],pl:'',ar,say:de,lv});else E.push({w:de,t:/[.?!]$/.test(de)||de.includes(' ')?'phr':'x',ar,say:de,lv,voc:1})}));
 TY.x='كلمة';
 const fold=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[()…!?.,;]/g,'').trim();
 const arFold=s=>s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -31,11 +31,17 @@ E.forEach(e=>{if(e.lv)return;e.lv=LVM[e.w]||((e.t==='n'&&N3.has(e.w))||(e.t==='v
 E.forEach((e,i)=>{e.i=i;e.k=fold(e.w);e.ka=arFold(e.ar)});
 E.sort((a,b)=>a.k.localeCompare(b.k,'de'));
 /* extra dictionary parts, loaded after the page shows */
+const REN={};
+const remapFav=()=>{if(!Object.keys(REN).length)return;let F,live=true;try{F=fav}catch(e){live=false;F=store.get('dfav',[])}
+ if(!Array.isArray(F))return;let ch=false;F=F.map(k=>{const r=REN[k];if(r&&!F.includes(r)){ch=true;return r}return k});if(ch){if(live)fav=F;store.set('dfav',F)}};
 const ingest=()=>{const A=window.DADD||[];let n=0;while(A.length){const c=A.shift();lines(c.d).forEach(l=>{const p=l.split(';');let e;
  if(c.t==='n'){const [w,g,pl,ar,lv]=p;if(!ar)return;const key=w+'|'+g+'|'+pl;if(nseen.has(key))return;nseen.add(key);e={w,t:'n',g,pl,ar,say:(ART[g]||'')+' '+w,lv:lv||LVM[w]||c.lv}}
  else if(c.t==='v'){const [w,p3,prt,pf,ar,rk,lv]=p;if(!ar||vseen.has(w+'|'+prt))return;vseen.add(w+'|'+prt);e={w,t:'v',p3,prt,pf,ar,rk,say:w,lv:lv||LVM[w]||c.lv}}
  else{const [w,t,inf,ar,lv]=p;if(!ar||xseen.has(w+'|'+t))return;xseen.add(w+'|'+t);e={w,t,inf,ar,say:w.replace('…',''),lv:lv||LVM[w]||c.lv}}
+ /* كلمة من مفردات الدورة لها مدخل أغنى في ملف لاحق: يبقى المدخل الأغنى وحده، وتنتقل علامة الحفظ إليه */
+ if(e.t!=='n'){const lw=e.w.toLowerCase(),j=E.findIndex(x=>x.voc&&x.w.toLowerCase()===lw);if(j>=0){const o=E.splice(j,1)[0];REN[o.w+'|'+o.t]=e.w+'|'+e.t}}
  e.k=fold(e.w);e.ka=arFold(e.ar);E.push(e);seen.add(e.w.toLowerCase());n++})}
+ remapFav();
  if(n&&!window.DICT_DEFER_SORT){E.sort((a,b)=>a.k.localeCompare(b.k,'de'));E.forEach((e,i)=>e.i=i)}return n};
 ingest();
 
@@ -49,8 +55,10 @@ $('dm').innerHTML=`<div class="box" style="margin-bottom:16px"><label for="dq" c
 <div id="dr"></div>`;
 $('dq').value=q;
 const al=x=>x.replace(/^(وال|بال|لل|ال)(?=..)/,'');
+/* صيغة مصرّفة مطابقة تماماً (الجمع، Präteritum، Perfekt، er/sie) تأتي بعد الكلمة نفسها مباشرة؛ تُحسب مرة واحدة لكل مدخل */
+const FX=e=>e._f||(e._f=[e.pl,e.prt,e.pf,e.p3].filter(Boolean).map(x=>fold(x).replace(/^(hat|ist|hat\/ist|ist\/hat) /,'')));
 const rank=(e,qq,qa,isAr)=>{if(isAr){const a=al(qa),parts=e.ka.split(/[؛;]/).map(x=>x.trim()),first=parts[0].split(/[،,(]/)[0].trim();if(e.ka===qa||al(first)===a)return 0;const tk=e.ka.split(/[،,؛;()\s]+/).map(al);if(tk.includes(a))return tk.indexOf(a)<2?1:2;if(e.ka.includes(qa)||e.ka.includes(a))return 3;return 9}
- if(e.k===qq)return 0;if(e.k.startsWith(qq))return 1;if(e.k.split(' ').some(x=>x.startsWith(qq)))return 2;if(e.k.includes(qq))return 3;if(e.pl&&fold(e.pl).startsWith(qq))return 4;if(e.p3&&fold(e.p3).includes(qq))return 5;if(e.pf&&fold(e.pf).includes(qq))return 5;if(e.prt&&fold(e.prt).includes(qq))return 5;return 9};
+ if(e.k===qq)return 0;if(FX(e).includes(qq))return 0.5;if(e.k.startsWith(qq))return 1;if(e.k.split(' ').some(x=>x.startsWith(qq)))return 2;if(e.k.includes(qq))return 3;if(e.pl&&fold(e.pl).startsWith(qq))return 4;if(e.p3&&fold(e.p3).includes(qq))return 5;if(e.pf&&fold(e.pf).includes(qq))return 5;if(e.prt&&fold(e.prt).includes(qq))return 5;return 9};
 const card=e=>{
  const isF=fav.includes(e.w+'|'+e.t);
  let head='',meta='';

@@ -26,7 +26,7 @@ if(hint&&!sessionStorage.getItem("adoud-hint")){
  hint.querySelectorAll(".x").forEach(function(x){x.addEventListener("click",function(){hint.hidden=true;try{sessionStorage.setItem("adoud-hint","1")}catch(e){}})});
 }
 // Year
-D.querySelectorAll("[data-year]").forEach(function(el){el.textContent=el.textContent.replace("{year}",new Date().getFullYear())});
+D.querySelectorAll("[data-year]").forEach(function(el){el.textContent=el.textContent.replace(/\{year\}|\b20\d\d\b/,new Date().getFullYear())});
 // Clear stored language (cookie page)
 D.querySelectorAll("[data-clear-storage]").forEach(function(b){b.addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}var s=b.parentNode.querySelector(".clear-status");if(s)s.textContent="✓"})});
 // Site search
@@ -37,11 +37,13 @@ if(sf){var q=sf.querySelector("input"),out=D.getElementById("results"),cnt=D.get
   var bare=function(w){return w.length>4?w.replace(/^ال/,""):w},has=function(h,w){w=bare(w);var u=w.replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u");if(u!==w&&w.length>3&&h.indexOf(u)>-1)return true;if(w.length>3)return h.indexOf(w)>-1;return new RegExp("(^|[^\\p{L}])(?:وال|بال|لل|ال|و|ب|ل)?"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}])","u").test(h)};
   // Rangfolge (Audit 12/2026): exakter Titel/Bereichsname > Titel > Marken-/Schlagwort > Zwischenüberschrift > Beschreibung > Text; Startseite ohne Vorrang
   var exact=function(x){return x.split(/\s*[·–|]\s*/).some(function(y){return bare(y)===bare(t)})},sc=function(p){var T=norm(p.t),W=norm(p.w||""),Hh=norm(p.h||""),Dd=norm(p.d),s=0;
-   if(exact(T)||exact(W))s+=200;else if(has(T,t))s+=80;else if(has(W,t))s+=60;
+   if(exact(T)||exact(W))s+=200;else if(has(T,t))s+=80;else if(has(W,t))s+=60;else if(exact(Hh))s+=20;
    terms.forEach(function(w){s+=has(T,w)?12:has(W,w)?10:has(Hh,w)?6:has(Dd,w)?4:1});if(p.home)s-=30;
    // Absicht: Rechtsseiten nur vorn, wenn gezielt danach gesucht wird; sonst Bereich > Kurs > Werkzeug > Artikel
    if(p.c==="legal"){if(!(exact(W)||has(W,t)))s-=120}else s+=({service:14,course:10,tool:3,article:1,info:0}[p.c]||0);return s};
-  var hits=idx.filter(function(p){var h=norm(p.t+" "+p.d+" "+p.k+" "+(p.w||"")+" "+(p.h||""));return terms.every(function(w){return has(h,w)})}).map(function(p,i){return [sc(p),i,p]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]}).map(function(x){return x[2]}).filter(function(p,i,A){return A.findIndex(function(o){return o.u===p.u})===i});
+  // «الخصوصية» وحدها = Datenschutz؛ «الدروس الخصوصية» صفة لا تُحتسب تطابقاً إلا إذا كتب المستخدم «دروس/حصص» أيضاً
+  var COL=/(^|\s)(?:وال|بال|لل|ال|و|ب|ل)?(?:دروس|حصص|دوره|دورات|معلم|مدرس)\s+(?:ال)?خصوصي[هة]?/g,col=!/(دروس|حصص|دوره|دورات|معلم|مدرس)/.test(t);
+  var hits=idx.filter(function(p){var h=norm(p.t+" "+p.d+" "+p.k+" "+(p.w||"")+" "+(p.h||""));if(col)h=h.replace(COL," ");return terms.every(function(w){return has(h,w)})}).map(function(p,i){return [sc(p),i,p]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]}).map(function(x){return x[2]}).filter(function(p,i,A){return A.findIndex(function(o){return o.u===p.u})===i});
   cnt.textContent=hits.length?sf.dataset.count.replace("{n}",new Intl.NumberFormat(root.lang).format(hits.length)):sf.dataset.none;
   if(!hits.length&&sf.dataset.sugg){sf.dataset.sugg.split(";").forEach(function(x){var p=x.split("|"),li=D.createElement("li"),a=D.createElement("a"),s=D.createElement("strong");a.href=p[1];s.textContent=p[0];a.appendChild(s);li.className="sugg";li.appendChild(a);out.appendChild(li)})}
   hits.forEach(function(p){var li=D.createElement("li"),a=D.createElement("a"),s=D.createElement("strong"),sp=D.createElement("span");a.href=p.u;s.textContent=p.t;sp.textContent=p.d;a.appendChild(s);a.appendChild(sp);li.appendChild(a);out.appendChild(li)});

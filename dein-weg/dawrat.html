@@ -189,10 +189,10 @@ function result(){
  let lv=-1;for(let b=0;b<P.sc.length;b++){if(P.sc[b]>=7)lv=b;else break}
  const names=["A1","A2","B1","B2","C1"];
  const got=lv<0?"مبتدئ":names[lv];
- const next=lv<0?"A1":lv>=4?"C1+":names[lv+1];
+ const next=lv<0?"A1":lv>=4?"تحضير متقدم للامتحانات أو دروس فردية حسب الهدف":names[lv+1];
  const total=P.sc.reduce((a,b)=>a+b,0);
  const min=Math.max(1,Math.round((Date.now()-P.t0)/60000));
- const rec=lv<0?"ابدأ معنا من A1، وخلال 3 أشهر تقريباً تكون جاهزاً لامتحان لم الشمل.":lv>=4?"مستواك متقدم جداً. يناسبك تحضير مكثف لامتحان DSH أو TestDaF أو دروس فردية.":`أنت تتقن ${got}. يناسبك الانضمام إلى مجموعة ${next}.`;
+ const rec=lv<0?"ابدأ معنا من A1، وخلال 3 أشهر تقريباً تكون جاهزاً لامتحان لم الشمل.":lv>=4?"مستواك متقدم جداً. نقترح لك تحضيراً متقدماً للامتحانات أو دروساً فردية حسب الهدف.":`أنت تتقن ${got}. يناسبك الانضمام إلى مجموعة ${next}.`;
  const txt=`مرحباً، أنهيت اختبار تحديد المستوى على الموقع.\nالنتيجة: ${got} (${total} من ${P.sc.length*10})\nالمستوى المقترح للبدء: ${next}\nهدفي: ${P.goal}`;
  pt.innerHTML=`<p class="prog">نتيجتك التقريبية</p><div class="lvres de" lang="de">${lv<0?"A0":got}</div><p style="font-size:19px;margin:12px 0 4px"><b>${rec}</b></p><p class="prog">${total} إجابة صحيحة من ${P.sc.length*10} · ${min} دقيقة · هدفك: ${P.goal}</p>
 <div class="rows">${names.map((n,b)=>`<div class="row"><b class="de" lang="de">${n}</b><div class="bar"><i style="width:${b<P.sc.length?P.sc[b]/10*100:0}%"></i></div><span>${b<P.sc.length?P.sc[b]+"/10":"—"}</span></div>`).join('')}</div>
@@ -217,6 +217,8 @@ pt.addEventListener('click',e=>{
  const g=e.target.closest('[data-g]');
  if(g){P.goal=g.dataset.g;P.t0=Date.now();save();drawPT();pt.scrollIntoView({block:'start'});return}
  const b=e.target.closest('[data-a]');if(!b)return;
+ /* نقرة مزدوجة سريعة لا تُحتسب جواباً للسؤال التالي */
+ const now=Date.now();if(now-(pt._t||0)<400)return;pt._t=now;
  if(P.sc.length<=P.b)P.sc.push(0);
  if(+b.dataset.a===ans(P.b,P.i))P.sc[P.b]++;
  P.ord=null;P.i++;
@@ -227,9 +229,9 @@ pt.addEventListener('click',e=>{
   else P.b++;
  }
  save();drawPT();
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 });
 drawPT();
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 
 
 }
