@@ -534,7 +534,7 @@ Wachmann;m;Wachmänner;الحارس
 Sicherheitsmitarbeiter;m;Sicherheitsmitarbeiter;موظف الأمن
 Feuerwehrmann;m;Feuerwehrmänner;رجل الإطفاء
 Polizistin;f;Polizistinnen;الشرطية;A2
-Beamter;m;Beamte;الموظف الحكومي (der Beamte / ein Beamter)
+Beamte;m;Beamten;الموظف الحكومي (يُصرَّف تصريف الصفة: ein Beamter، die Beamten)
 Beamtin;f;Beamtinnen;الموظفة الحكومية
 Arbeiter;m;Arbeiter;العامل;A2
 Arbeiterin;f;Arbeiterinnen;العاملة;A2

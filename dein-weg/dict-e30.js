@@ -132,11 +132,11 @@ Strahlentherapie;f;Strahlentherapien;العلاج الإشعاعي
 Strahlenschutz;m;;الحماية من الإشعاع
 Strichmännchen;n;Strichmännchen;رسم إنسان بالخطوط
 Erdmännchen;n;Erdmännchen;السرقاط (حيوان)
-Zollbeamter;m;Zollbeamte;موظف جمارك (der Zollbeamte / ein Zollbeamter)
-Verwaltungsbeamter;m;Verwaltungsbeamte;موظف إداري (der Verwaltungsbeamte / ein Verwaltungsbeamter)
-Staatsbeamter;m;Staatsbeamte;موظف دولة (der Staatsbeamte / ein Staatsbeamter)
-Polizeibeamter;m;Polizeibeamte;شرطي (موظف شرطة) (der Polizeibeamte / ein Polizeibeamter)
-Grenzbeamter;m;Grenzbeamte;موظف حدود (der Grenzbeamte / ein Grenzbeamter)
+Zollbeamte;m;Zollbeamten;موظف جمارك (يُصرَّف تصريف الصفة: ein Zollbeamter، die Zollbeamten)
+Verwaltungsbeamte;m;Verwaltungsbeamten;موظف إداري (يُصرَّف تصريف الصفة: ein Verwaltungsbeamter، die Verwaltungsbeamten)
+Staatsbeamte;m;Staatsbeamten;موظف دولة (يُصرَّف تصريف الصفة: ein Staatsbeamter، die Staatsbeamten)
+Polizeibeamte;m;Polizeibeamten;شرطي (موظف شرطة) (يُصرَّف تصريف الصفة: ein Polizeibeamter، die Polizeibeamten)
+Grenzbeamte;m;Grenzbeamten;موظف حدود (يُصرَّف تصريف الصفة: ein Grenzbeamter، die Grenzbeamten)
 Expertenkommission;f;Expertenkommissionen;لجنة خبراء
 Liebeskomödie;f;Liebeskomödien;كوميديا رومانسية
 Olivenernte;f;Olivenernten;قطاف الزيتون

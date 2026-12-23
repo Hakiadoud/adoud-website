@@ -104,7 +104,7 @@ Bart;m;Bärte;اللحية
 Bau;m;Bauten;البناء؛ ورشة البناء
 Bauch;m;Bäuche;البطن
 Baum;m;Bäume;الشجرة
-Beamte;m;Beamten;الموظف الحكومي
+Beamte;m;Beamten;الموظف الحكومي (يُصرَّف تصريف الصفة: ein Beamter، die Beamten)
 Bedarf;m;;الحاجة، الطلب
 Bedeutung;f;Bedeutungen;المعنى؛ الأهمية
 Bedingung;f;Bedingungen;الشرط

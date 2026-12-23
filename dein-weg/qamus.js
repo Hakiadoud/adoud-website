@@ -32,6 +32,8 @@ E.forEach((e,i)=>{e.i=i;e.k=fold(e.w);e.ka=arFold(e.ar)});
 E.sort((a,b)=>a.k.localeCompare(b.k,'de'));
 /* extra dictionary parts, loaded after the page shows */
 const REN={};
+/* أسماء تُصرَّف تصريف الصفة صُحِّحت كلمتها (Zollbeamter ← Zollbeamte): تنتقل علامة الحفظ القديمة، ويبقى البحث بالصيغة القديمة ممكناً */
+const ADJN={Beamter:'Beamte',Zollbeamter:'Zollbeamte',Verwaltungsbeamter:'Verwaltungsbeamte',Staatsbeamter:'Staatsbeamte',Polizeibeamter:'Polizeibeamte',Grenzbeamter:'Grenzbeamte'},ALT={};Object.keys(ADJN).forEach(o=>{REN[o+'|n']=ADJN[o]+'|n';ALT[ADJN[o]]=o});
 const remapFav=()=>{if(!Object.keys(REN).length)return;let F,live=true;try{F=fav}catch(e){live=false;F=store.get('dfav',[])}
  if(!Array.isArray(F))return;let ch=false;F=F.map(k=>{const r=REN[k];if(r&&!F.includes(r)){ch=true;return r}return k});if(ch){if(live)fav=F;store.set('dfav',F)}};
 const ingest=()=>{const A=window.DADD||[];let n=0;while(A.length){const c=A.shift();lines(c.d).forEach(l=>{const p=l.split(';');let e;
@@ -56,7 +58,7 @@ $('dm').innerHTML=`<div class="box" style="margin-bottom:16px"><label for="dq" c
 $('dq').value=q;
 const al=x=>x.replace(/^(وال|بال|لل|ال)(?=..)/,'');
 /* صيغة مصرّفة مطابقة تماماً (الجمع، Präteritum، Perfekt، er/sie) تأتي بعد الكلمة نفسها مباشرة؛ تُحسب مرة واحدة لكل مدخل */
-const FX=e=>e._f||(e._f=[e.pl,e.prt,e.pf,e.p3].filter(Boolean).map(x=>fold(x).replace(/^(hat|ist|hat\/ist|ist\/hat) /,'')));
+const FX=e=>e._f||(e._f=[e.pl,e.prt,e.pf,e.p3,e.t==='n'&&ALT[e.w]].filter(Boolean).map(x=>fold(x).replace(/^(hat|ist|hat\/ist|ist\/hat) /,'')));
 const rank=(e,qq,qa,isAr)=>{if(isAr){const a=al(qa),parts=e.ka.split(/[؛;]/).map(x=>x.trim()),first=parts[0].split(/[،,(]/)[0].trim();if(e.ka===qa||al(first)===a)return 0;const tk=e.ka.split(/[،,؛;()\s]+/).map(al);if(tk.includes(a))return tk.indexOf(a)<2?1:2;if(e.ka.includes(qa)||e.ka.includes(a))return 3;return 9}
  if(e.k===qq)return 0;if(FX(e).includes(qq))return 0.5;if(e.k.startsWith(qq))return 1;if(e.k.split(' ').some(x=>x.startsWith(qq)))return 2;if(e.k.includes(qq))return 3;if(e.pl&&fold(e.pl).startsWith(qq))return 4;if(e.p3&&fold(e.p3).includes(qq))return 5;if(e.pf&&fold(e.pf).includes(qq))return 5;if(e.prt&&fold(e.prt).includes(qq))return 5;return 9};
 const card=e=>{
