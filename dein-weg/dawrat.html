@@ -185,7 +185,8 @@ const save=()=>{try{localStorage.setItem('dwnd-pt',JSON.stringify(P))}catch(e){}
 try{const o=JSON.parse(localStorage.getItem('dwnd-pt')||'null');if(o&&o.v===2)P=o}catch(e){}
 window.claude?.hot?.snapshot?.(()=>P);
 function result(){
- let lv=-1;for(let b=0;b<P.sc.length;b++){if(P.sc[b]>=7)lv=b;else break}
+ /* شرط النجاح 7 من 10؛ ومرحلة نتيجتها 6 تُحسب إذا نجح الطالب في المرحلة التي بعدها مباشرة (قرار 23.12.2026) */
+ let lv=-1,comp=false;for(let b=0;b<P.sc.length;b++){if(P.sc[b]>=7)lv=b;else if(P.sc[b]===6&&P.sc[b+1]>=7){lv=b;comp=true}else break}
  const names=["A1","A2","B1","B2","C1"];
  const got=lv<0?"مبتدئ":names[lv];
  const next=lv<0?"A1":lv>=4?"تحضير متقدم للامتحانات أو دروس فردية حسب الهدف":names[lv+1];
@@ -194,7 +195,7 @@ function result(){
  const rec=lv<0?"ابدأ معنا من A1، وخلال 3 أشهر تقريباً تكون جاهزاً لامتحان لم الشمل.":lv>=4?"مستواك متقدم جداً. نقترح لك تحضيراً متقدماً للامتحانات أو دروساً فردية حسب الهدف.":`أنت تتقن ${got}. يناسبك الانضمام إلى مجموعة ${next}.`;
  pt.innerHTML=`<p class="prog">نتيجتك التقريبية</p><div class="lvres de" lang="de">${lv<0?"A0":got}</div><p style="font-size:19px;margin:12px 0 4px"><b>${rec}</b></p><p class="prog">${total} إجابة صحيحة من ${P.sc.length*10} · ${min} دقيقة · هدفك: ${P.goal}</p>
 <div class="rows">${names.map((n,b)=>`<div class="row"><b class="de" lang="de">${n}</b><div class="bar"><i style="width:${b<P.sc.length?P.sc[b]/10*100:0}%"></i></div><span>${b<P.sc.length?P.sc[b]+"/10":"—"}</span></div>`).join('')}</div>
-${lv<4&&P.sc[lv+1]===6?`<p class="note"><b>أنت قريب جداً من اجتياز ${names[lv+1]} (6 من 10).</b> نتأكد من مستواك في لقاء التعارف، فقد تبدأ معنا من مستوى أعلى.</p>`:""}<p class="note">نجتاز المرحلة بـ7 إجابات من 10. هذه نتيجة تقريبية للقواعد والمفردات والقراءة، ونكملها بالاستماع والمحادثة في لقاء التعارف.</p>
+${lv<4&&P.sc[lv+1]===6?`<p class="note"><b>أنت قريب جداً من اجتياز ${names[lv+1]} (6 من 10).</b> نتأكد من مستواك في لقاء التعارف، فقد تبدأ معنا من مستوى أعلى.</p>`:""}${comp?`<p class="note">حُسبت لك مرحلة نتيجتها 6 من 10 لأنك اجتزت المرحلة التي بعدها. نؤكد مستواك في لقاء التعارف.</p>`:""}<p class="note">نجتاز المرحلة بـ7 إجابات من 10، وتُحسب لك المرحلة بـ6 إذا اجتزت المرحلة التي بعدها. هذه نتيجة تقريبية للقواعد والمفردات والقراءة، ونكملها بالاستماع والمحادثة في لقاء التعارف.</p>
 <div class="cta" style="margin:16px 0 0"><a class="btn wa" href="${WA}">احجز لقاء التعارف على واتساب</a><button class="btn nx" id="re">أعد الاختبار</button></div>`;
  document.getElementById('re').onclick=()=>{P={v:2,goal:"",b:0,i:0,sc:[],ord:null,t0:0,end:false};save();drawPT()};
 }
