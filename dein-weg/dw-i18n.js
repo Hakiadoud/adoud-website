@@ -125,7 +125,7 @@ function done(){try{D.querySelectorAll(".de:not([lang])").forEach(function(e){e.
 function init(){
  langLinks();topLink();switcher();legalLinks();parentLink();
  if(lang==="ar"){done();return}
- var s=D.createElement("script");s.src="dw-i18n-"+lang+".js?v=4e31f653";
+ var s=D.createElement("script");s.src="dw-i18n-"+lang+".js?v=0026a686";
  s.onload=function(){DICT=window.DW_I18N||{};try{apply()}catch(e){}done()};
  s.onerror=done;D.head.appendChild(s);
  setTimeout(done,2500);

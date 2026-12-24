@@ -373,3 +373,7 @@ ul.opts{list-style:none;padding:0}ul.opts li{margin:0}ul.opts .opt{width:100%}
 /* Persisch: verbundene Schrift ohne Sperrung und Großschreibung; Ukrainisch: lange Wörter umbrechen */
 html:lang(fa) .area .brand,html:lang(fa) .ftr h2{letter-spacing:0;text-transform:none}
 html:lang(uk) :is(h1,h2,h3,.btn,.brand,.kicker){overflow-wrap:break-word}
+
+.wa-qr{margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.wa-qr img{width:148px;height:148px;border:1px solid #d8e2e0;border-radius:12px;background:#fff}
+.wa-qr figcaption{flex:1 1 130px;font-size:.95rem}
