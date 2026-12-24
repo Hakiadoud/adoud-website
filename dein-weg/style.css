@@ -540,3 +540,19 @@ nav .w{max-width:1400px}
 #ak-today:empty{min-height:280px}@media (max-width:700px){#ak-today:empty{min-height:880px}}
 /* main-minh: Fußzeile beim ersten Aufbau unter dem sichtbaren Bereich halten (CLS) */
 body>main{min-height:100vh}
+
+/* Kopfzeile am Handy: Name des Bereichs vollständig (bis zwei Zeilen); „Jetzt anmelden“ darunter und im geöffneten Menü (23.12.2026) */
+.dw-cta{display:none}
+@media(max-width:520px){
+ nav:has(>.w) .w{flex-wrap:nowrap;gap:8px}
+ nav.open .w{flex-wrap:wrap}
+ .logo{overflow:visible}
+ .logo>span{white-space:normal;overflow:visible;line-height:1.25;text-wrap:balance}
+ nav .w>.btn.wa{display:none}
+ nav.open .w>.btn.wa{display:flex;justify-content:center;order:10;flex:1 0 100%;margin-bottom:12px}
+ .dw-lang{margin-inline-start:0}
+ .dw-cta{display:block;padding:10px 20px 0}
+ nav.open~.dw-cta{display:none}
+ .dw-cta .btn{display:flex;justify-content:center;min-height:44px;padding:8px 16px;font-size:15px;box-shadow:none}
+}
+@media(max-width:340px){nav:has(>.w) .w{gap:6px}.logo{gap:6px}.menu-btn{padding:6px 10px}}
