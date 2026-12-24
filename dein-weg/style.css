@@ -560,3 +560,8 @@ body>main{min-height:100vh}
 .final .mail-alt a{color:#fff;display:inline-block;padding:6px 0;white-space:nowrap}
 .final .wa-qr{margin:20px auto 0;color:#d8ecea;font-size:15px}
 .final .wa-qr img{display:block;margin:0 auto 8px;width:148px;height:148px;border-radius:12px;background:#fff}
+.site-foot .social{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.site-foot .social a{display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid #ffffff59}
+.site-foot .social a:hover{color:#f5b800;border-color:#f5b800}
+.site-foot .social svg{width:20px;height:20px}
+@media(max-width:860px){.site-foot .w:not(.fbase) .fcol:last-child{grid-column:1/-1}}

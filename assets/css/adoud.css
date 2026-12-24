@@ -377,3 +377,10 @@ html:lang(uk) :is(h1,h2,h3,.btn,.brand,.kicker){overflow-wrap:break-word}
 .wa-qr{margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .wa-qr img{width:148px;height:148px;border:1px solid #d8e2e0;border-radius:12px;background:#fff}
 .wa-qr figcaption{flex:1 1 130px;font-size:.95rem}
+
+.social{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;color:var(--petrol-900)}
+.social svg{width:20px;height:20px}
+.ftr .social{display:flex;gap:10px;margin-top:16px}
+.ftr .social a{color:#eef5f2;border-color:rgba(255,255,255,.35)}
+.ftr .social a:hover{color:var(--gold);border-color:var(--gold)}
