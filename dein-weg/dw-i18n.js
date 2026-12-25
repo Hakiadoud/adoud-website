@@ -91,7 +91,10 @@ function look(k){
    o=o.split("{"+kd[0]+kd[1]+"}").join(g)}
   return o}
  return null}
+/* [data-ar]: arabischer Erklärtext, bleibt als Ganzes unübersetzt (sonst werden einzelne Wörter darin ersetzt) */
+function keepAr(e){return !!(e&&e.closest&&e.closest("[data-ar]"))}
 function trText(n){
+ if(keepAr(n.parentNode))return;
  var raw=n.nodeValue;if(!AR.test(raw))return;
  var k=raw.replace(/\s+/g," ").trim(),v=look(k);
  if(v!=null){var lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0];if(!tail&&n.nextSibling&&n.nextSibling.nodeType===1&&(/[,;:،؛]$/.test(v)||/[\s،]و$/.test(raw)))tail=" ";if(/^\s*[,.;:،؛؟!](\s|$)/.test(v)){lead="";v=v.replace(/^\s+/,"")}n.nodeValue=lead+v+tail}
@@ -99,6 +102,7 @@ function trText(n){
 }
 /* Titel mit deutschen Wörtern dazwischen („النفي بـ <nicht> و<kein>“): als Ganzes übersetzen, nicht Stück für Stück */
 function trMixed(el){
+ if(keepAr(el))return;
  if(!el.firstElementChild||el.childElementCount>12||!/^(H[1-4]|A|P|SPAN|B|LI|SUMMARY|BUTTON)$/.test(el.nodeName))return;
  for(var c=el.firstElementChild;c;c=c.nextElementSibling)if(c.firstElementChild||!(c.nodeName==="BDI"||c.classList.contains("de"))||c.dataset.say)return;
  var k=el.textContent.replace(/\s+/g," ").trim();if(k.length>240||!AR.test(k))return;
@@ -125,7 +129,7 @@ function done(){try{D.querySelectorAll(".de:not([lang])").forEach(function(e){e.
 function init(){
  langLinks();topLink();switcher();legalLinks();parentLink();
  if(lang==="ar"){done();return}
- var s=D.createElement("script");s.src="dw-i18n-"+lang+".js?v=8c6bbeca";
+ var s=D.createElement("script");s.src="dw-i18n-"+lang+".js?v=397d95aa";
  s.onload=function(){DICT=window.DW_I18N||{};try{apply()}catch(e){}done()};
  s.onerror=done;D.head.appendChild(s);
  setTimeout(done,2500);
