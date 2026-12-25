@@ -51,11 +51,12 @@ function reveal(){var els=document.querySelectorAll('.rv');if(!('IntersectionObs
 
 /* remember where the learner stopped (this device only) */
 var PAGES={'qawaid.html':'دليل القواعد','fach.html':'الألمانية كمادة مدرسية','qamus.html':'القاموس','tamarin.html':'التمارين'};
-function track(){var f=(location.pathname.split('/').pop()||'index.html');if(!PAGES[f])return;
+function track(){var f=(location.pathname.split('/').pop()||'index.html');var ls=/^qawaid-/.test(f),P=ls?PAGES['qawaid.html']:PAGES[f];if(!P)return;
  setTimeout(function(){var h=location.hash.slice(1),t='';
+  if(ls){var q=document.querySelector('#gm h1');t=q?q.dataset.t:'';h=''}
   if(h){var g=document.querySelector('#gm h1');if(g&&(f==='qawaid.html'||f==='fach.html'))t=g.textContent.trim();
    if(!t){var a=document.querySelector('a[href="#'+h+'"]');if(a)t=a.textContent.replace(/\(\d+\)/,'').trim()}}
-  try{localStorage.setItem('dwnd-last',JSON.stringify({u:f+(h?'#'+h:''),p:PAGES[f],t:t,at:Date.now()}))}catch(e){}},500)}
+  try{localStorage.setItem('dwnd-last',JSON.stringify({u:f+(h?'#'+h:''),p:P,t:t,at:Date.now()}))}catch(e){}},500)}
 function init(){render();watch();reveal();track();addEventListener('hashchange',track)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.DWP={award:award,state:function(){return S},goal:GOAL,today:today,live:function(){var d=today();return S.last&&(S.last===d||dayDiff(S.last,d)===1)?S.streak:0}};

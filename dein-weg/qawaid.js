@@ -10,6 +10,9 @@ let deVoice=null;const pv=()=>{try{const v=speechSynthesis.getVoices();deVoice=v
 if('speechSynthesis' in window){pv();speechSynthesis.onvoiceschanged=pv}
 const tt=null;
 const say=t=>{if(tt){tt.speak(t,{language:"de",rate:0.85}).catch(()=>{});return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+/* دروس لها صفحة مستقلة: المعرّف ← qawaid-<slug>.html (من tools/lesson_pages.js) */
+const PG={"a2-perfekt":"perfekt","a1-artikel":"der-die-das","a1-sein-haben":"sein-haben","a1-praesens":"praesens","a1-akkusativ":"akkusativ","a2-dativ":"dativ","b1-genitiv":"genitiv","a1-negation":"nicht-kein","a1-satzbau":"satzbau","a1-modalverben":"modalverben","a1-trennbar":"trennbare-verben","a2-praep-dat-akk":"praepositionen","a2-wechsel":"wechselpraepositionen","b1-adjektiv-tabelle":"adjektivdeklination","a2-nebensatz":"weil-dass-wenn","a2-zeitformen":"zeitformen","b1-praeteritum":"praeteritum","b1-konjunktiv2":"konjunktiv-2","b1-passiv":"passiv","b1-starke-verben":"starke-verben"};
+const url=id=>K==='g'&&PG[id]?`qawaid-${PG[id]}.html`:'#'+id;
 let done=store.get(K+'done',{}),flt=store.get(K+'lv','all'),qs='';if(flt!=='all'&&!LV.includes(flt))flt='all';
 
 function list(){
@@ -24,7 +27,7 @@ function list(){
   const L=G.filter(x=>(flt==='all'||x.l===flt)&&(!q||(x.t+' '+x.d+' '+x.x.replace(/<[^>]+>/g,'')).toLowerCase().includes(q)));
   const nd=G.filter(x=>done[x.id]).length;
   $('gp').textContent=`أنهيت ${nd} من ${G.length} درساً`;
-  $('gl').innerHTML=L.length?LV.filter(l=>L.some(x=>x.l===l)).map(l=>`<h2 class="${lcls(l)}" style="margin-top:24px">${esc(lname(l))}</h2>${q?'':`<div class="box" style="padding:14px 18px;margin:0 0 16px"><div class="row2" style="justify-content:space-between"><span>اختبر ذاكرتك: 10 أسئلة مختلطة من دروس هذا المستوى، دون النظر إلى الشرح.</span><button class="btn nx" data-mix="${l}">ابدأ الاختبار المختلط</button></div><div id="mx_${l}"></div></div>`}<div class="grid">${L.filter(x=>x.l===l).map(x=>`<a class="card tool" href="#${x.id}"><span class="tag de" style="color:var(--mute);font-weight:400">${esc(x.d)}</span><h3>${bi(x.t)}</h3><span>${done[x.id]?'✓ أنهيته':'ادرس ←'}</span></a>`).join('')}</div>`).join(''):'<p>لم نجد درساً بهذه الكلمة. جرّب كلمة أخرى، مثل <bdi class="de">Dativ</bdi> أو «المجهول».</p>';
+  $('gl').innerHTML=L.length?LV.filter(l=>L.some(x=>x.l===l)).map(l=>`<h2 class="${lcls(l)}" style="margin-top:24px">${esc(lname(l))}</h2>${q?'':`<div class="box" style="padding:14px 18px;margin:0 0 16px"><div class="row2" style="justify-content:space-between"><span>اختبر ذاكرتك: 10 أسئلة مختلطة من دروس هذا المستوى، دون النظر إلى الشرح.</span><button class="btn nx" data-mix="${l}">ابدأ الاختبار المختلط</button></div><div id="mx_${l}"></div></div>`}<div class="grid">${L.filter(x=>x.l===l).map(x=>`<a class="card tool" href="${url(x.id)}"><span class="tag de" style="color:var(--mute);font-weight:400">${esc(x.d)}</span><h3>${bi(x.t)}</h3><span>${done[x.id]?'✓ أنهيته':'ادرس ←'}</span></a>`).join('')}</div>`).join(''):'<p>لم نجد درساً بهذه الكلمة. جرّب كلمة أخرى، مثل <bdi class="de">Dativ</bdi> أو «المجهول».</p>';
  };
  $('gl').onclick=e=>{const b=e.target.closest('[data-mix]');if(b)mixQuiz($('mx_'+b.dataset.mix),b.dataset.mix)};
  $('gs').oninput=e=>{qs=e.target.value;draw()};
@@ -41,7 +44,7 @@ function mixQuiz(el,l){
   el.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const j=+b.dataset.o;
    el.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o==='0')x.classList.add('ok')});
    if(j===0)sc++;else{b.classList.add('no');if(window.REV)REV.add({id:REV.id('g',q+o[0]),k:'mc',q,o,a:o[0],x:exp||'',src:L.t})}
-   el.querySelector('.fb').innerHTML=(j===0?'<span class="ok-t">صحيح!</span> ':'<span class="no-t">ليس هذا.</span> الصحيح: <span class="de">'+esc(o[0])+'</span>. <a href="#'+L.id+'">راجع الدرس</a>. ')+bi(exp||'');
+   el.querySelector('.fb').innerHTML=(j===0?'<span class="ok-t">صحيح!</span> ':'<span class="no-t">ليس هذا.</span> الصحيح: <span class="de">'+esc(o[0])+'</span>. <a href="'+url(L.id)+'">راجع الدرس</a>. ')+bi(exp||'');
    const n=$('mxn');n.hidden=false;n.onclick=()=>{k++;draw()};n.focus()};
  };
  draw();el.scrollIntoView({block:'nearest'});
@@ -61,8 +64,15 @@ function lesson(L){
 ${ex?`<h3 style="margin-top:24px">أمثلة</h3>${ex}`:''}
 ${L.src?`<p class="note">مرجع: ${L.src.map(([t,u])=>`<a href="${u}">${esc(t)}</a>`).join('، ')}</p>`:''}
 <div class="box" style="margin-top:24px"><h3>تمرّن</h3><div id="gq"></div></div>
-<div class="row2" style="justify-content:space-between;margin-top:20px">${next?`<a class="btn nx" href="#${next.id}">الدرس التالي: ${bi(next.t)}</a>`:'<span></span>'}${prev?`<a href="#${prev.id}">الدرس السابق</a>`:''}</div>
+<div class="row2" style="justify-content:space-between;margin-top:20px">${next?`<a class="btn nx" href="${url(next.id)}"><span>الدرس التالي: ${bi(next.t)}</span></a>`:'<span></span>'}${prev?`<a href="${url(prev.id)}">الدرس السابق</a>`:''}</div>
 <p class="soft-cta">هل تحتاج إلى مدرّس يشرح لك هذه القاعدة؟ <a href="dawrat.html">تعرّف على دوراتنا المباشرة</a></p>`;
+ bind(L);
+}
+
+/* الأزرار والتمرين: للدرس المعروض هنا وللصفحات المستقلة */
+function bind(L){
+ const m=$('gm'),fb=m.querySelector('[data-fav]');
+ fb.setAttribute('aria-pressed',isFav(L.id));fb.textContent=isFav(L.id)?'★ في مفضلتك':'☆ أضف إلى المفضلة';
  m.onclick=e=>{const v=e.target.closest('[data-fav]');if(v){toggleFav(L);v.setAttribute('aria-pressed',isFav(L.id));v.textContent=isFav(L.id)?'★ في مفضلتك':'☆ أضف إلى المفضلة';return}const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)};
  const el=$('gq');let items=shuffle(L.q),k=0,sc=0;
  const draw=()=>{
@@ -81,9 +91,10 @@ ${L.src?`<p class="note">مرجع: ${L.src.map(([t,u])=>`<a href="${u}">${esc(t)
 function route(){
  const h=decodeURIComponent(location.hash.slice(1)),L=G.find(x=>x.id===h);
  try{speechSynthesis.cancel()}catch(e){}
+ if(L&&url(h)[0]!=='#'){location.replace(url(h)+(window.DW_LANG?'?lang='+window.DW_LANG:''));return}
  if(L)lesson(L);else list();
  scrollTo({top:0});
 }
-addEventListener('hashchange',route);route();
+if(CF.page)bind(G[0]);else{addEventListener('hashchange',route);route()}
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
